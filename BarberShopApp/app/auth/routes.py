@@ -1,10 +1,41 @@
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask_login import login_required, login_user, logout_user
+from .forms import LoginForm, RegisterationForm
+from models.data_classes import User
+from models.database import Database
+from app.auth import auth_bp
 
+db = Database()
 
+@auth_bp.route('/Login', methods=['GET', 'POST'])
 def login():
-    return
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = db.get_user(form.email.data)
+        if user and db.verify_password(form.email.data, form.password.data):
+            login_user(user)
+            flash('Login successful', 'success')
+            return redirect(url_for('main.Home'))
+        else:
+            flash('Invalid credentials.', 'danger')
+    return render_template('Login.html', form=form)
 
+
+@auth_bp.route('/Logout', methods=['GET', 'POST'])
 def logout():
-    return
+   logout_user()
+   flash('You have been logged out', 'info')
+   return redirect(url_for('main.Home'))
 
+
+@auth_bp.route('/Register', methods=['GET', 'POST'])
 def register():
-    return
+    form = RegisterationForm()
+    if form.validate_on_submit():
+        if db.register_user(form.name.data, form.phone.data, form.email.data, form.description.data, form.password.data):
+            flash('Registeration successfull, please login', 'success')
+            return redirect(url_for('auth.login'))
+        else:
+            flash('Username already exists', 'danger')
+    return render_template('Register.html', form = form)
+
