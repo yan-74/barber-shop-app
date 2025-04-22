@@ -109,5 +109,5 @@ class Database:
         """ Verifies user credentials """
         user = self.get_user(email)
         if user:
-            return bcrypt.check_password_hash(user[3], password)
+            return bcrypt.check_password_hash(user[3], password) #user[3] is supposed to be the hashed password, might not be correct and number might need to be swiched
         return False  
