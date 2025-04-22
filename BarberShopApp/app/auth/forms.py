@@ -7,12 +7,12 @@ class RegisterationForm(FlaskForm):
     phone = StringField('phone', validators=[DataRequired(), Length(min=10, max=10)]) # xxx-xxx-xxxx if we're doing phone numbers
     email = StringField('email', validators=[DataRequired(), Length(min=3, max=50)])
     description = StringField('description', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired(), Length(min=6)])
+    password = PasswordField('password', validators=[DataRequired(), Length(min=6)])
     confirm_password = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
     submit = SubmitField('Register')
 
 
 class LoginForm(FlaskForm):
-    email = StringField('Username', validators=[DataRequired()])
-    password = PasswordField('Password', validators=[DataRequired()])
+    email = StringField('email', validators=[DataRequired()])
+    password = PasswordField('password', validators=[DataRequired()])
     submit = SubmitField('Login')

@@ -6,6 +6,66 @@ from models.data_classes import User
 
 bcrypt = Bcrypt()
 class Database:
+    def __init__(self, autocommit=True):
+        self.__connection = self.__connect()
+        self.__connection.autocommit = autocommit
+        self.cursor = self.__connection.cursor()
+
+    def __connect(self):
+        conf = Config()
+        return psycopg2.connect(dbname=conf.DATABASE_NAME, user=conf.DATABASE_USER, password=conf.DATABASE_PASSWORD, host=conf.DATABASE_HOST)
+
+    def __reconnect(self):
+        try:
+            self.close()
+        except psycopg2.Error as f:
+            pass
+        self.__connection = self.__connect()
+     # ----------------------------------
+    def  db_conn (self): 
+        return self.__connection
+     # ----------------------------------
+    def close(self):
+        '''Closes the connection'''
+        if self.__connection is not None:
+            self.__connection.close()
+            self.__connection = None
+     # ----------------------------------
+    def get_cursor(self):
+            for i in range(3):
+                try:
+                    return self.__connection.cursor()
+                except Exception as e:
+                    # Might need to reconnect
+                    self.__reconnect()
+     # ----------------------------------
+     # -----------------------------------
+    def __run_file(self, file_path):
+        statement_parts = []
+        with self.__connection.cursor() as cursor:
+            # pdb.set_trace()
+            with open(file_path, 'r') as f:
+                for line in f:
+                    if line[:2]=='--': continue
+                    statement_parts.append(line)
+                    if line.strip('\n').strip('\n\r').strip().endswith(';'):
+                        statement = "".join( statement_parts).strip().rstrip(';')
+                        if statement:
+                            try:
+                                # pdb.set_trace()
+                                cursor.execute(statement)
+                            except Exception as e:
+                                print(e)
+                        statement_parts = []
+     # ----------------------------------
+    def run_sql_script(self, sql_filename):
+        if os.path.exists(sql_filename):
+            self.__connect()
+            self.__run_file(sql_filename)
+            self.close()
+        else:
+            print('Invalid Path')
+
     def register_user(self,name, phone, email, description, password):
             """ Registers a new user """
             hashed_password = bcrypt.generate_password_hash(password, rounds=12).decode('utf-8')
