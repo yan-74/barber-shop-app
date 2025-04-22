@@ -66,13 +66,13 @@ class Database:
         else:
             print('Invalid Path')
 
-    def register_user(self,name, phone, email, description, password):
+    def register_user(self,name, phone, address, email, description, password):
             """ Registers a new user """
             hashed_password = bcrypt.generate_password_hash(password, rounds=12).decode('utf-8')
-            qry = "INSERT INTO users (name, phone, email, description, password) VALUES (%s, %s, %s, %s, %s, %s)"
+            qry = "INSERT INTO users (name, phone, address, email, description, password) VALUES (%s, %s, %s, %s, %s, %s)"
             with self.__connection.cursor() as curr:
                 try:
-                    curr.execute(qry, (name, phone, email, description, hashed_password))
+                    curr.execute(qry, (name, phone, address, email, description, hashed_password))
                     return True
                 except Exception as e:
                     print(e)

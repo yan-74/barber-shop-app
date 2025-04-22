@@ -32,7 +32,7 @@ def logout():
 def register():
     form = RegisterationForm()
     if form.validate_on_submit():
-        if db.register_user(form.name.data, form.phone.data, form.email.data, form.description.data, form.password.data):
+        if db.register_user(form.name.data, form.phone.data, form.address.data, form.email.data, form.description.data, form.password.data):
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))
         else:
