@@ -23,7 +23,7 @@ CREATE TABLE appointments(
     PROFESSIONAL_ID INTEGER REFERENCES members(USER_ID),
     APPOINTMENT_DATE DATE,
     TIME_SLOT VARCHAR,
-    STATUS TEXT
+    STATUS BOOLEAN -- Open = True & Closed = False
 );
 
 CREATE TABLE reports(
