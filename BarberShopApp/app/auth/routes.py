@@ -11,8 +11,8 @@ db = Database()
 def login():
     form = LoginForm()
     if form.validate_on_submit():
-        user = db.get_user(form.username.data)
-        if user and user.check_password(form.password.data):
+        user = db.get_user(form.email.data)
+        if user and db.verify_password(form.email.data, form.password.data):
             login_user(user)
             flash('Login successful', 'success')
             return redirect(url_for('main.Home'))
