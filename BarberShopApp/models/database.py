@@ -2,7 +2,7 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from models.data_classes import User
+from data_classes import User, Report
 
 bcrypt = Bcrypt()
 class Database:
@@ -110,4 +110,72 @@ class Database:
         user = self.get_user(email)
         if user:
             return bcrypt.check_password_hash(user[3], password) #user[3] is supposed to be the hashed password, might not be correct and number might need to be swiched
-        return False  
+        return False
+    
+
+    def add_report(self, report):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO reports (appointment_id, postdate, title, score, feedback)
+                VALUES (%s, %s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                report.appointment_id,
+                report.date,
+                report.title,
+                report.score,
+                report.feedback
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
+
+    def get_reports(self):
+        try:
+            qry = """
+                SELECT report_id, appointment_id, postdate, title, score, feedback
+                FROM reports;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                reports = []
+                for row in res:
+                    report = Report(
+                        report_id=row[0],
+                        appointment_id=row[1],
+                        date=row[2],
+                        title=row[3],
+                        score=row[4],
+                        feedback=row[5]
+                    )
+                    reports.append(report)
+                return reports
+        except Exception as e:
+            print(f"Error fetching reports: {e}")
+            return []
+
+    def get_report(self, report_id):
+        try:
+            qry = """
+                SELECT report_id, appointment_id, postdate, title, score, feedback
+                FROM reports
+                WHERE report_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (report_id,))
+                row = curr.fetchone()
+                return Report(
+                    report_id=row[0],
+                    appointment_id=row[1],
+                    date=row[2],
+                    title=row[3],
+                    score=row[4],
+                    feedback=row[5]
+                ) if row else None
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+
+db = Database()
