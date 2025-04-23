@@ -1,6 +1,11 @@
+from flask import Blueprint, render_template
 
+main_bp = Blueprint('main', __name__, static_folder='static', template_folder='templates')
+
+@main_bp.route("/")
 def home():
-    return
+    return render_template('home.html')
 
-def Profile():
-    return
+@main_bp.route("/about")
+def about():
+    return render_template('about.html')
