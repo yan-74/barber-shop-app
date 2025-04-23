@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block root %}
+    <link href = "{{ url_for('main.static', filename='styles/page.css') }}" rel = "stylesheet"> 
+    <section id="button-image">
+        <a id="btn" href=""> Make an Appointment </a>
+    </section>
+    <section id ="location-hours"> 
+        <h1> Location & Hours</h1>
+        <div id="wrapper-location-hours"> 
+        <div id="wrapper-location">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11186.029851248963!2d-73.5816921128418!3d45.499862300000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cc91b95aea21151%3A0x69daf3f043a201af!2sGentlemen007%20Barber%20Shop!5e0!3m2!1sen!2sca!4v1745350733818!5m2!1sen!2sca" 
+            width="600"
+            height="450"
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div id="wrapper-hours"> 
+            <h2> Opening Hours </h2>
+            <ul>
+                <li> Sunday: CLOSED </li>
+                <li> Monday: CLOSED </li>
+                <li> Tuesday: 10 AM - 6 PM</li>
+                <li> Wednesday: 10 AM - 7 PM </li>
+                <li> Thursday: 10 AM - 7 PM</li>
+                <li> Friday: 10 AM - 5 PM </li>
+                <li> Saturday: CLOSED </li>
+            </ul>
+        </div>
+        </div>
+    </section>
+    <div id="pattern-separation">
+        <img src="{{ url_for('main.static', filename='images/pattern.png') }}" alt="Pattern to separate sections" id="pattern">
+    </div>
+    <section id="price-list">  
+        <div id="picture-col"> 
+            <img src="{{ url_for('main.static', filename='images/gallery.png') }}" alt="" id="gallery">
+        </div>
+        <h1> Price List </h1>
+        <div id ="price-column"> 
+            <table>
+                <h4> OUR SERVICES </h4>
+                <tbody>
+                    <tr>
+                      <td> Adult Haircut </td>
+                      <td> 35$ </td>
+                    </tr> 
+                    <tr> 
+                      <td> Haircut, Wash & Style </td>
+                      <td> 40$ </td>                        </tr>
+                    <tr> 
+                      <td> Haircut with Blade </td>
+                      <td> 32$ </td>
+                    </tr>
+                    <tr> 
+                      <td> Color & Cut </td>
+                      <td> 50$ </td>
+                    </tr>
+                    <tr> 
+                      <td>Bear Trim </td>
+                      <td> 15$ </td>
+                    </tr>
+                    <tr> 
+                       <td> Hot Towel Shave</td>
+                       <td> 20$ </td>
+                    </tr>
+                    <tr> 
+                      <td> Hot Towel Shave & Facial</td>
+                      <td> 45$ </td>
+                    </tr>
+              </tbody>                    
+            </table>
+        </div>
+    </section>
+    <script src="{{ url_for('main.static', filename='js/hours.js') }}"></script>
+    {% endblock %}
