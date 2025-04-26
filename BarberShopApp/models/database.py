@@ -2,7 +2,7 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from data_classes import User, Report, Appointment
+from models.data_classes import User, Report, Appointment
 
 bcrypt = Bcrypt()
 class Database:

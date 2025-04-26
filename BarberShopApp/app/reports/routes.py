@@ -1,11 +1,11 @@
 from flask import render_template, abort, flash, redirect, url_for
 from .forms import *
-from models import db
+from models.database import db
 from models.data_classes import Report
-from reports import report
+from app.reports import reports_bp
 from datetime import datetime
 
-@report.route('/reports', methods=['GET', 'POST'])
+@reports_bp.route('/reports', methods=['GET', 'POST'])
 def list_reports():
     form = ReportsForm()
     reports = db.get_reports()
@@ -32,7 +32,7 @@ def list_reports():
     return render_template('./reports.html', form=form, reports=reports)
        
 
-@report.route('/reports/<int:report_id>', methods=['GET'])
+@reports_bp.route('/reports/<int:report_id>', methods=['GET'])
 def report_detail(report_id):
         report = db.get_report(f"report_id = '{report_id}'")
         

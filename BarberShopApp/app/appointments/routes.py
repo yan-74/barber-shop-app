@@ -1,10 +1,10 @@
 from flask import render_template, abort, flash, redirect, url_for
 from .forms import *
-from models import db
+from models.database import db
 from models.data_classes import Appointment
-from appointments import appointment
+from app.appointments import appointments_bp
 
-@appointment.route('/appointments', methods=['GET', 'POST'])
+@appointments_bp.route('/appointments', methods=['GET', 'POST'])
 def list_appointments():
     form = AppointmentForm()
     appointments = db.get_appointments()
@@ -30,5 +30,11 @@ def list_appointments():
 
     return render_template('./appointments.html', form=form, appointments=appointments)
 
-def appointment():
-    return
+@appointments_bp.route('/appointments/<int:appointment_id>', methods=['GET'])
+def appointment_detail(appointment_id):
+        appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
+        
+        if appointment:
+            return render_template('./appointment.html', appointment=appointment)
+        else:
+            abort(404, description=f"Appointment with ID {appointment_id} not found.")

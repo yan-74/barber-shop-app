@@ -9,7 +9,7 @@ db = Database()
 
 def create_app():
     app = Flask(__name__)
-    app.config.from_object("Config.config")
+    app.config.from_object("Config.Config")
 
     login_manager = LoginManager()
     login_manager.init_app(app)
