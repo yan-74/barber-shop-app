@@ -2,7 +2,7 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from data_classes import User, Report
+from models.data_classes import User, Report, Appointment
 
 bcrypt = Bcrypt()
 class Database:
@@ -173,6 +173,72 @@ class Database:
                     title=row[3],
                     score=row[4],
                     feedback=row[5]
+                ) if row else None
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+        
+
+    def add_appointment(self, appointment):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO appointments (client_id, professional_id, appointment_date, time_slot, status)
+                VALUES (%s, %s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                appointment.client_id,
+                appointment.professional_id,
+                appointment.appointment_date,
+                appointment.time_slot,
+                appointment.status
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
+
+    def get_appointments(self):
+        try:
+            qry = """
+                SELECT appointment_id, client_id, professional_id, appointment_date, time_slot, status
+                FROM appointments;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                appointments = []
+                for row in res:
+                    appointment = Appointment(
+                        appointment_id=row[0],
+                        client_id=row[1],
+                        professional_id=row[2],
+                        appointment_date=row[3],
+                        time_slot=row[4],
+                        status=row[5]
+                    )
+                    appointments.append(appointment)
+                return appointments
+        except Exception as e:
+            print(f"Error fetching reports: {e}")
+            return []
+
+    def get_appointment(self, appointment_id):
+        try:
+            qry = """
+                SELECT appointment_id, client_id, professional_id, appointment_date, time_slot, status
+                FROM appointments
+                WHERE appointment_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (appointment_id,))
+                row = curr.fetchone()
+                return Appointment(
+                    appointment_id=row[0],
+                    client_id=row[1],
+                    professional_id=row[2],
+                    appointment_date=row[3],
+                    time_slot=row[4],
+                    status=row[5]
                 ) if row else None
         except Exception as e:
             print(f"Error fetching report: {e}")

@@ -1,5 +1,5 @@
 from flask import Blueprint
 
-appointment = Blueprint('appointment', __name__, template_folder='./templates')
+appointments_bp = Blueprint('appointment', __name__, template_folder='./templates')
 
-from . import routes
+from app.appointments import routes
