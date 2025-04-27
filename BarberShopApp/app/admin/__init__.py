@@ -1,5 +1,5 @@
 from flask import Blueprint
 
-admin_bp = Blueprint('admin', __name__,  template_folder='./templates')
+admin_bp = Blueprint('admin', __name__, template_folder='templates')
 
-from . import routes
+from app.admin import routes

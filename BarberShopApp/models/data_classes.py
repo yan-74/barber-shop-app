@@ -10,12 +10,12 @@ class Report:
 
 # appointment class
 class Appointment:
-    def __init__(self, client_id, professional_id, date, timeslot, status, appointment_id=None):
+    def __init__(self, client_id, professional_id, appointment_date, time_slot, status, appointment_id=None):
         self.appointment_id = appointment_id
         self.client_id = client_id
         self.professional_id = professional_id
-        self.data = date
-        self.timeslot = timeslot
+        self.appointment_date = appointment_date
+        self.time_slot = time_slot
         self.status = status
 
 # user class
