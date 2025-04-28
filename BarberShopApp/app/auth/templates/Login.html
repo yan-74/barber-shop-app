@@ -3,7 +3,7 @@
 {%block title%}Login{%endblock%}
 
 {%block root%}
-    <div class="form">
+    <div class="form-group">
         <h1>Login</h1>
         <form method="POST">
             {{ form.hidden_tag() }}
@@ -13,7 +13,7 @@
         </form>
     </div>
 
-    <div class="registerbtn">
+    <div class="form-group">
         <p>Don't have an account? </p>
         <a href="{{ url_for('auth.register', user_type='client') }}">Register here if you are a Client!!</a>
         <a href="{{ url_for('auth.register', user_type='prof') }}">Register here if you are a Professional!!</a>

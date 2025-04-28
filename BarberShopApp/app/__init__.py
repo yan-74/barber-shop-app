@@ -28,7 +28,7 @@ def create_app():
     app.register_blueprint(main_bp)
     app.register_blueprint(reports_bp)
     app.register_blueprint(appointments_bp)
-    app.register_blueprint(admin_bp)
+    app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(auth_bp)
 
     return app  
