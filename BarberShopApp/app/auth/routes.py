@@ -1,6 +1,6 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required, login_user, logout_user
-from .forms import LoginForm, RegisterationForm
+from .forms import LoginForm, RegisterationClientForm, RegisterationProfessionalForm
 from models.data_classes import User
 from models.database import Database
 from app.auth import auth_bp
@@ -30,12 +30,22 @@ def logout():
 
 @auth_bp.route('/Register', methods=['GET', 'POST'])
 def register():
-    form = RegisterationForm()
-    if form.validate_on_submit():
-        if db.register_user(form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, form.user_type.data):
-            flash('Registeration successfull, please login', 'success')
-            return redirect(url_for('auth.login'))
-        else:
-            flash('Username already exists', 'danger')
+    user_type = request.args.get('user_type')
+    if user_type == "prof":
+        form = RegisterationProfessionalForm()
+        if form.validate_on_submit():
+            if db.register_user(form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, form.user_type.data):
+                flash('Registeration successfull, please login', 'success')
+                return redirect(url_for('auth.login', user_type='prof'))
+            else:
+                flash('Username already exists', 'danger')
+    else:
+        form = RegisterationClientForm()
+        if form.validate_on_submit():
+            if db.register_user(form.name.data, form.phone.data, form.email.data, form.address.data, form.password.data, form.description.data, form.user_type.data):
+                flash('Registeration successfull, please login', 'success')
+                return redirect(url_for('auth.login', user_type='client'))
+            else:
+                flash('Username already exists', 'danger')
     return render_template('Register.html', form = form)
 
