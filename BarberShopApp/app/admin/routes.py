@@ -6,7 +6,7 @@ from app.admin import admin_bp
 @admin_bp.route('/user_dashboard')
 # @accesslvl_required(2)
 def user_dashboard():
-    pass
+    return render_template("user_dashboard.html")
 
 @admin_bp.route('/appointment_dashboard')
 # @accesslvl_required(1)
