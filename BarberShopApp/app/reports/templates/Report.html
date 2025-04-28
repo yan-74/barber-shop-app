@@ -1,1 +1,41 @@
 {% extends "base.html" %}
+
+{% block root %}
+<script src="{{ url_for('main.static', filename='js/form-utils.js') }}"></script>
+
+<div class="single-report-wrapper">
+
+    <h1 class="header-single-rep">{{ report.title }}</h1>
+
+    <div class="single-report-card">
+        <p><strong>Score:</strong> 
+            {% for _ in range(report.score) %}
+                <i class="fas fa-star" style="color: #D9BC80;"></i>
+            {% endfor %}
+            {% for _ in range(5 - report.score) %}
+                <i class="far fa-star" style="color: #D9BC80;"></i>
+            {% endfor %}
+        </p>
+
+        <p><strong>Feedback:</strong></p>
+        <p class="full-feedback">{{ report.feedback }}</p>
+        <p><strong>Date:</strong> {{ report.date.strftime('%Y-%m-%d') }}</p>
+        <hr>
+
+        <div class="helpful-section">
+            <p>Was this review helpful?</p>
+            <div class="thumb-buttons">
+                <button class="helpful-btn" id="thumbs-up">
+                    <i class="fas fa-thumbs-up"></i> <span id="up-count">0</span>
+                </button>
+                <button class="helpful-btn" id="thumbs-down">
+                    <i class="fas fa-thumbs-down"></i> <span id="down-count">0</span>
+                </button>
+            </div>
+        </div>
+        
+
+    </div>
+
+</div>
+{% endblock %}
