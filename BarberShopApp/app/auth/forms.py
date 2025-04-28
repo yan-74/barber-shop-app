@@ -10,7 +10,6 @@ class RegisterationClientForm(FlaskForm):
     phone = StringField('phone', validators=[DataRequired(), Length(min=10, max=10)]) # xxx-xxx-xxxx if we're doing phone numbers
     address = StringField('address', validators=[DataRequired(), Length(min=3, max=100)])
     #pay rate will appear only for professionals, use javascript to hide if client is chosen
-    
     email = StringField('email', validators=[DataRequired(), Length(min=3, max=50)])
     description = StringField('description', validators=[DataRequired()])
     password = PasswordField('password', validators=[DataRequired(), Length(min=6)])

@@ -42,7 +42,7 @@ def register():
     else:
         form = RegisterationClientForm()
         if form.validate_on_submit():
-            if db.register_user(form.name.data, form.phone.data, form.email.data, form.address.data, form.password.data, form.description.data, form.user_type.data):
+            if db.register_user(form.name.data, form.phone.data, form.email.data, None,  form.address.data, form.password.data, form.description.data, form.user_type.data):
                 flash('Registeration successfull, please login', 'success')
                 return redirect(url_for('auth.login', user_type='client'))
             else:
