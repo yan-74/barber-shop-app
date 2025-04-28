@@ -92,8 +92,20 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
             return new_user
+        
+    def get_all_users(self):
+        qry = 'SELECT * FROM users'
+        users_obj_list = []
+        with self.__connection.cursor() as curr:
+            curr.execute(qry)
+            users_list = curr.fetchall()
+            for user_column in users_list:
+                users_obj_list.append(User(user_column[0], user_column[1], user_column[2], user_column[3], user_column[4], 
+                                           user_column[5], user_column[6], user_column[7], user_column[8], user_column[9]))
+            return users_obj_list
+
         
     def get_user_by_id(self, user_id):
         qry = "SELECT * FROM users WHERE user_id = %s"
@@ -102,7 +114,7 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
 
 
     def verify_password(self, email, password):
