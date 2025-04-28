@@ -1,11 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=Inconsolata:wght@200..900&family=Ruthie&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inconsolata', sans-serif;
 }
 
 header {
@@ -15,15 +11,8 @@ header {
     background-color: #141414;
 }
 
-body {
-    background-color: #222222;
-    background-image: radial-gradient(#2a2a2a 1.3px, transparent 1.3px);
-    background-size: 20px 20px;
-}
-
-
 #logoimg {
-    width: 130px;
+    width: 150px;
     height: auto; 
 }
 
@@ -127,28 +116,4 @@ footer{
 #col-three ul li a {
     font-size: 1.5rem;
     transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.flash-container {
-    margin: 20px auto;
-    max-width: 600px;
-    text-align: center;
-}
-
-.alert {
-    padding: 12px 18px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 1rem;
-}
-
-.alert-success {
-    background-color: #2e7d32;
-    color: white;
-}
-
-.alert-danger {
-    background-color: #c62828;
-    color: white;
 }

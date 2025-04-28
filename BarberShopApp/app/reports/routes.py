@@ -11,36 +11,33 @@ def list_reports():
     reports = db.get_reports()
 
     if form.validate_on_submit():
-        try:
-            new_report = Report(
-                report_id=None,
-                appointment_id=form.appointment_id.data,
-                date=datetime.utcnow().date(),
-                title=form.title.data,
-                feedback=form.feedback.data,
-                score=int(form.score.data)
-            )
-            db.add_report(new_report)
-            flash('Review successfully submitted!', 'success')
-            return redirect(url_for('report.list_reports'))
-        
-        except ValueError as e:
-            flash(str(e), 'danger')
+        appointment_id = form.appointment_id.data
+        title = form.title.data
+        score = form.score.data
+        feedback = form.feedback.data
+        date = datetime.now()
 
-        except Exception as e:
-            flash(f"Error: {e}", 'danger')
-        
+        new_report = Report(
+            appointment_id=appointment_id,
+            date=date,
+            title=title,
+            feedback=feedback,
+            score=score
+        )
 
-    return render_template('reports.html', form=form, reports=reports)
-       
-
-@reports_bp.route('/reports/<int:report_id>')
-def report_detail(report_id):
-    report = db.get_report(report_id)
-    if report:
-        return render_template('report.html', report=report)
-    else:
-        flash("Review not found.", "error")
+        db.add_report(new_report)
+        flash(f'Report "{title}" successfully added!', 'success')
         return redirect(url_for('report.list_reports'))
 
+    return render_template('./reports.html', form=form, reports=reports)
+       
+
+@reports_bp.route('/reports/<int:report_id>', methods=['GET'])
+def report_detail(report_id):
+        report = db.get_report(f"report_id = '{report_id}'")
+        
+        if report:
+            return render_template('./report.html', report=report)
+        else:
+            abort(404, description=f"Report with ID {report_id} not found.")
 

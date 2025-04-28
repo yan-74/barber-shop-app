@@ -128,9 +128,6 @@ class Database:
                 report.feedback
             ))
             self.__connection.commit()
-        except psycopg2.IntegrityError as e: # looked this up
-            self.__connection.rollback()
-            raise ValueError("Appointment not found. Please try again.")
         except Exception as e:
             print(f"Error adding report: {e}")
 
