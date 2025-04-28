@@ -3,22 +3,22 @@ from wtforms import PasswordField, StringField, DecimalField, SelectField, Submi
 from wtforms.validators import DataRequired, Length, EqualTo, NumberRange
 import decimal
 
-class RegisterationForm(FlaskForm):
+class RegisterationClientForm(FlaskForm):
     user_type = SelectField('user type', choices=[('client', 'Client'), ('prof', 'Professional')], validators=[DataRequired()])
     
     name = StringField('name', validators=[DataRequired(), Length(min=3, max=20)])
     phone = StringField('phone', validators=[DataRequired(), Length(min=10, max=10)]) # xxx-xxx-xxxx if we're doing phone numbers
     address = StringField('address', validators=[DataRequired(), Length(min=3, max=100)])
     #pay rate will appear only for professionals, use javascript to hide if client is chosen
-    pay_rate = DecimalField('pay rate', validators=[DataRequired(), NumberRange(min=16.10)], places=2, rounding=decimal.ROUND_HALF_UP) #2 decimal places, rounding up
-    
     email = StringField('email', validators=[DataRequired(), Length(min=3, max=50)])
     description = StringField('description', validators=[DataRequired()])
     password = PasswordField('password', validators=[DataRequired(), Length(min=6)])
     confirm_password = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
     submit = SubmitField('Register')
 
-
+class RegisterationProfessionalForm(RegisterationClientForm):
+    pay_rate = DecimalField('pay rate', validators=[DataRequired(), NumberRange(min=16.10)], places=2, rounding=decimal.ROUND_HALF_UP) #2 decimal places, rounding up
+    
 class LoginForm(FlaskForm):
     email = StringField('email', validators=[DataRequired()])
     password = PasswordField('password', validators=[DataRequired()])
