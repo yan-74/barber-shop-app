@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial scale=1.0">
 		<link href = "{{ url_for('main.static', filename='styles/base.css') }}" rel = "stylesheet"> 
+        <link href="{{ url_for('main.static', filename='styles/form.css') }}" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
         {% block title %}<title> Stylish Barbershop </title>{% endblock %}
     </head>
@@ -16,10 +17,30 @@
 			<ul>
                 <li> <a href = "{{ url_for('main.home') }}"> Home </a> </li> 
                 <li> <a href = "{{ url_for('main.about') }}"> About </a> </li>
-                <li> <a href = ""> Reviews </a> </li>
-				<li> <a href = ""> Login </a> </li>
+                <li> <a href = "{{ url_for('report.list_reports') }}"> Reviews </a> </li>
+				<li> <a href = "{{ url_for('auth.login') }}"> Login </a> </li>
+                {% if current_user.is_authenticated %}
+                <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
+                {% endif %}
+            </ul>
          </nav>
+         
         </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+
+
         <main>
             <div id="root">
                 {% block root %}
