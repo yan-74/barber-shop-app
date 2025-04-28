@@ -2,18 +2,52 @@
 
 {%block title%}Register{%endblock%}
 
-{%block content%}
-    <div class="form">
-        <h1>Register</h1>
-        <form method="POST">
-            {{ form.hidden_tag() }}
-            <p> {{form.name.label}} {{form.name()}} </p>
-            <p> {{form.email.label}} {{form.email()}} </p>
-            <p> {{form.phone.label}} {{form.phone()}} </p>
-            <p> {{form.description.label}} {{form.description()}} </p>
-            <p> {{form.password.label}} {{form.password()}} </p>
-            <p> {{form.confirm_password.label}} {{form.confirm_password()}} </p>
-            <p> {{form.submit()}} </p>
-        </form>
+{%block root%}
+    <h1 class="header">Register</h1>
+        {%if user_type == "client"%}
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    <p> {{form.name.label}} {{form.name()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.email.label}} {{form.email()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.pay_rate.label}} {{form.pay_rate()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.address.label}} {{form.address()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.phone.label}} {{form.phone()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.description.label}} {{form.description()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.password.label}} {{form.password()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.confirm_password.label}} {{form.confirm_password()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.submit()}} </p>
+                </div>
+                
+            </form>
+        {%else%}
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <p> {{form.name.label}} {{form.name()}} </p>
+                <p> {{form.email.label}} {{form.email()}} </p>
+                <p> {{form.phone.label}} {{form.phone()}} </p>
+                <p> {{form.address.label}} {{form.address()}} </p>
+                <p> {{form.description.label}} {{form.description()}} </p>
+                <p> {{form.password.label}} {{form.password()}} </p>
+                <p> {{form.confirm_password.label}} {{form.confirm_password()}} </p>
+                <p> {{form.submit()}} </p>
+            </form>
+        {%endif%}
     </div>
 {%endblock%}

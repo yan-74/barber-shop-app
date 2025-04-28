@@ -9,3 +9,8 @@ def home():
 @main_bp.route("/about")
 def about():
     return render_template('about.html')
+
+@main_bp.errorhandler(404)
+def page_not_found(e):
+    '''renders 404.html template when invalid note or course is provided'''
+    return render_template('404.html', e=e), 404
