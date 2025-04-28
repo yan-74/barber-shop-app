@@ -32,6 +32,9 @@ class User:
         self.__access_lvl = access_lvl
         self.__user_role = user_role
 
+    def __str__(self):
+        return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
+
     def get_user_id(self):
         return self.__user_id
     
