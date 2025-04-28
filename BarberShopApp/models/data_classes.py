@@ -19,4 +19,23 @@ class Appointment:
         self.status = status
 
 # user class
-class User:pass
+class User:
+    def __init__(self, name, phone, address, pay_rate, email, description, password, user_type, user_id=None):
+        self.user_id = user_id
+        self.name = name
+        self.phone = phone
+        self.address = address
+        self.pay_rate = pay_rate
+        self.email = email
+        self.description = description
+        self.password = password
+        self.user_type = user_type
+    
+    def __init__(self, name, phone, address, email, description, user_type, user_id=None):
+        self.user_id = user_id
+        self.name = name
+        self.phone = phone
+        self.address = address
+        self.email = email
+        self.description = description
+        self.user_type = user_type
