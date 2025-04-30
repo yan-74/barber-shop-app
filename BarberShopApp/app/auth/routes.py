@@ -35,7 +35,7 @@ def register():
     if form.validate_on_submit():
         if db.register_user(form.name.data, form.phone.data, form.email.data, form.address.data, None, form.password.data, form.description.data, user_type):
             flash('Registeration successfull, please login', 'success')
-            return redirect(url_for('auth.login', user_type='client'))
+            return redirect(url_for('auth.login'))
         else:
             flash('Email already exists', 'danger')
     return render_template('Register.html', form = form)
@@ -47,7 +47,7 @@ def register_professional():
     if form.validate_on_submit():
         if db.register_user(form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, user_type):
             flash('Registeration successfull, please login', 'success')
-            return redirect(url_for('auth.login', user_type='professional'))
+            return redirect(url_for('auth.login'))
         else:
             flash('Email already exists', 'danger')
     return render_template('Register.html', form = form)
