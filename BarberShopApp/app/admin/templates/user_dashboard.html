@@ -9,7 +9,7 @@
         <table>
             <tr>
                 {% for user in list_of_users %}
-                    <td> {{user}} </td>
+                    <td> <a href="{{ url_for('admin.user_details', id=user.get_user_id()) }}"> {{user}} </a></td>
                 {% endfor %}
             </tr>
         </table>
