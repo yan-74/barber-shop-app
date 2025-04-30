@@ -19,6 +19,8 @@
                 <li> <a href = "{{ url_for('main.about') }}"> About </a> </li>
                 <li> <a href = "{{ url_for('report.list_reports') }}"> Reviews </a> </li>
 				<li> <a href = "{{ url_for('auth.login') }}"> Login </a> </li>
+                <li> <a href = "{{ url_for('auth.register') }}"> Register </a> </li>
+                <li> <a href = "{{ url_for('auth.register_professional') }}"> Register Professional </a> </li>
                 {% if current_user.is_authenticated %}
                 <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
                 {% endif %}

@@ -20,7 +20,7 @@ class Appointment:
 
 # user class
 class User:
-    def __init__(self, name, phone, address, pay_rate, email, description, password, user_type, user_id=None):
+    def __init__(self, name, phone, address, pay_rate, email, password, description, user_id=None):
         self.user_id = user_id
         self.name = name
         self.phone = phone
@@ -29,13 +29,9 @@ class User:
         self.email = email
         self.description = description
         self.password = password
-        self.user_type = user_type
-    
-    def __init__(self, name, phone, address, email, description, user_type, user_id=None):
-        self.user_id = user_id
-        self.name = name
-        self.phone = phone
-        self.address = address
-        self.email = email
-        self.description = description
-        self.user_type = user_type
+        self.user_type = "Client"
+
+class Professional(User):
+    def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
+        super().__init__(name, phone, address, pay_rate, email, description, password, user_id)
+        self.user_type = "Professional"
