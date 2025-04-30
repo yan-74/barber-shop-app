@@ -1,7 +1,7 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import login_required, login_user, logout_user
 from .forms import LoginForm, RegisterationClientForm, RegisterationProfessionalForm
-from models.data_classes import User
+from models.data_classes import User, Professional
 from models.database import Database
 from app.auth import auth_bp
 
@@ -34,6 +34,8 @@ def register():
     user_type = "Client"
     if form.validate_on_submit():
         if db.register_user(form.name.data, form.phone.data, form.email.data, form.address.data, None, form.password.data, form.description.data, user_type):
+            new_client = User(form.name.data, form.phone.data, form.email.data, form.address.data, None, form.password.data, form.description.data, user_type)
+            db.add_user(new_client)
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))
         else:
@@ -46,6 +48,8 @@ def register_professional():
     user_type = "Professional"
     if form.validate_on_submit():
         if db.register_user(form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, user_type):
+            new_professional = Professional(form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, user_type)
+            db.add_user(new_professional)
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))
         else:

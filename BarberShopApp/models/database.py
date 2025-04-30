@@ -112,6 +112,47 @@ class Database:
             return bcrypt.check_password_hash(user[7], password) #user[3] is supposed to be the hashed password, might not be correct and number might need to be swiched
         return False
     
+    def add_user(self, user):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO users (name, phone, address, pay_rate, email, description, password, user_type)
+                VALUES (%s, %s, %s, %s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                user.name,
+                user.phone,
+                user.address,
+                None,
+                user.email,
+                user.description,
+                user.password,
+                user.user_type
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding user: {e}")
+    
+    def add_professional(self, professional):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO users (name, phone, address, pay_rate, email, description, password, user_type)
+                VALUES (%s, %s, %s, %s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                professional.name,
+                professional.phone,
+                professional.address,
+                professional.pay_rate,
+                professional.email,
+                professional.description,
+                professional.password,
+                professional.user_type
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding user: {e}")
 
     def add_report(self, report):
         try:
