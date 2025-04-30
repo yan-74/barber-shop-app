@@ -1,3 +1,5 @@
+from flask_login import UserMixin
+
 # report class
 class Report:
     def __init__(self, appointment_id, date, title, feedback, score, report_id=None):
@@ -25,7 +27,7 @@ class Appointment:
                 '''
         
 # user class
-class User:
+class User(UserMixin):
     def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role):
         self.__user_id = user_id
         self.__name = name
@@ -36,12 +38,12 @@ class User:
         self.__description = description
         self.__password = password
         self.__access_lvl = access_lvl
-        self.__user_role = "Client"
+        self.__user_role = user_role
 
     def __str__(self):
         return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
 
-    def get_user_id(self):
+    def get_id(self):
         return self.__user_id
     
     def get_name(self):
@@ -70,8 +72,3 @@ class User:
     
     def get_user_role(self):
         return self.__user_role
-
-class Professional(User):
-    def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
-        super().__init__(name, phone, address, pay_rate, email, description, password, user_id)
-        self.user_type = "Professional"

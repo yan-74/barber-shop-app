@@ -68,10 +68,9 @@ class Database:
 
 
     def get_user(self, email):
-        username = username.strip()
-        qry = "SELECT * FROM users WHERE LOWER(email) = LOWER(%s)"
+        qry = "SELECT * FROM users WHERE email = %s"
         with self.__connection.cursor() as curr:
-            curr.execute("SELECT username FROM users")
+            curr.execute(qry, (email,))
             all_users = curr.fetchall()
             print("Usernames in DB:", all_users)
 
@@ -110,27 +109,28 @@ class Database:
         """ Verifies user credentials """
         user = self.get_user(email)
         if user:
-            return bcrypt.check_password_hash(user[7], password) 
+            return bcrypt.check_password_hash(user.get_password(), password) 
         return False
     
     def add_user(self, user):
         try:
-            hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
+            hashed_password = bcrypt.generate_password_hash(user.get_password(), rounds=12).decode('utf-8')
             
             query = """
-                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_role)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
             with self.__connection.cursor() as curr:
                 curr.execute(query, (
-                    user.name,
-                    user.phone,
-                    user.address,
-                    user.pay_rate,
-                    user.email,
-                    user.description,
+                    user.get_name(),
+                    user.get_phone(),
+                    user.get_email(),
+                    user.get_pay_rate(),
+                    user.get_address(),
                     hashed_password,
-                    user.user_type
+                    user.get_description(),
+                    user.get_access_lvl(),
+                    user.get_user_role()
                 ))
                 return True
         except Exception as e:
