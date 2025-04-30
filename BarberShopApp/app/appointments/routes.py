@@ -12,11 +12,11 @@ def list_appointments():
     if form.validate_on_submit():
         try:
             new_appointment = Appointment(
-                client_id=form.client_id.data, #form needs to get client id somehow
+                client_id=form.current_user.id, #gets client id from current_user
                 professional_id=form.professional_id.data,  #form currently is select field
                 appointment_date=form.appointment_date.data,
                 time_slot=form.time_slot.data, #not implemented
-                status=form.status.data, #get status from form somehow
+                status=True #status of new appointment is set to open
             )
             db.add_appointment(new_appointment)
             flash(f'Appointment successfully created!', 'success')

@@ -1,3 +1,5 @@
+from flask_login import UserMixin
+
 # report class
 class Report:
     def __init__(self, appointment_id, date, title, feedback, score, report_id=None):
@@ -19,7 +21,7 @@ class Appointment:
         self.status = status
 
 # user class
-class User:
+class User(UserMixin):
     def __init__(self, name, phone, address, pay_rate, email, password, description, user_id=None):
         self.user_id = user_id
         self.name = name
