@@ -66,17 +66,6 @@ class Database:
         else:
             print('Invalid Path')
 
-    def register_user(self,name, phone, email, pay_rate, address, password, description, user_type):
-            """ Registers a new user """
-            hashed_password = bcrypt.generate_password_hash(password, rounds=12).decode('utf-8')
-            qry = "INSERT INTO members (FULLNAME, PHONE, EMAIL, PAY_RATE, ADDRESS, PASSWORD, DESCRIPTION, USER_TYPE) VALUES (%s, %s, %s, %s, %s, %s)"
-            with self.__connection.cursor() as curr:
-                try:
-                    curr.execute(qry, (name, phone, email, pay_rate, address, hashed_password, description, user_type))
-                    return True
-                except Exception as e:
-                    print(e)
-                    return False
 
     def get_user(self, email):
         username = username.strip()
@@ -86,7 +75,7 @@ class Database:
             all_users = curr.fetchall()
             print("Usernames in DB:", all_users)
 
-            curr.execute(qry, (username,))
+            curr.execute(qry, (email,))
             res = curr.fetchone()
             print("Query result:", res)
 
@@ -121,8 +110,32 @@ class Database:
         """ Verifies user credentials """
         user = self.get_user(email)
         if user:
-            return bcrypt.check_password_hash(user[3], password) #user[3] is supposed to be the hashed password, might not be correct and number might need to be swiched
+            return bcrypt.check_password_hash(user[7], password) 
         return False
+    
+    def add_user(self, user):
+        try:
+            hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
+            
+            query = """
+                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_role)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+            """
+            with self.__connection.cursor() as curr:
+                curr.execute(query, (
+                    user.name,
+                    user.phone,
+                    user.address,
+                    user.pay_rate,
+                    user.email,
+                    user.description,
+                    hashed_password,
+                    user.user_type
+                ))
+                return True
+        except Exception as e:
+            print(f"Error adding user: {e}")
+            return False
     
 
     def add_report(self, report):

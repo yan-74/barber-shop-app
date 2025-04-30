@@ -36,7 +36,7 @@ class User:
         self.__description = description
         self.__password = password
         self.__access_lvl = access_lvl
-        self.__user_role = user_role
+        self.__user_role = "Client"
 
     def __str__(self):
         return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
@@ -70,3 +70,8 @@ class User:
     
     def get_user_role(self):
         return self.__user_role
+
+class Professional(User):
+    def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
+        super().__init__(name, phone, address, pay_rate, email, description, password, user_id)
+        self.user_type = "Professional"

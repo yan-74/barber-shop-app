@@ -1,7 +1,8 @@
-{% macro render_field(field) %}
+{# add **kwargs to allow special class for datepicker for calendar #}
+{% macro render_field(field, additional_classes='') %}
     <div class="form-group">
         {{ field.label(class="form-label") }}
-        {{ field(class="form-render-control") }}
+        {{ field(class="form-render-control" + additional_classes) }}
 
         {% if field.errors %}
             <div class="form-error">
