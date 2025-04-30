@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %} <title> User Admin Dashboard </title> {% endblock %}
+
+{% block root %} 
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <h1> List of all Existing Users: </h1>
+    <section class="admin-block">
+        <table>
+            <tr>
+                {% for user in list_of_users %}
+                    <td> <a href="{{ url_for('admin.user_details', id=user.get_user_id()) }}"> {{user}} </a></td>
+                {% endfor %}
+            </tr>
+        </table>
+    </section>
+{% endblock %}

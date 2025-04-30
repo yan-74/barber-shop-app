@@ -18,18 +18,58 @@ class Appointment:
         self.time_slot = time_slot
         self.status = status
 
+    def __str__(self):
+        return f'''
+                ID: {self.appointment_id}, Client: "NAME"({self.client_id})
+                Appointment Date: {self.appointment_date}, STATUS: {self.status}
+                '''
+        
 # user class
 class User:
-    def __init__(self, name, phone, address, pay_rate, email, password, description, user_id=None):
-        self.user_id = user_id
-        self.name = name
-        self.phone = phone
-        self.address = address
-        self.pay_rate = pay_rate
-        self.email = email
-        self.description = description
-        self.password = password
-        self.user_type = "Client"
+    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role):
+        self.__user_id = user_id
+        self.__name = name
+        self.__phone = phone
+        self.__address = address
+        self.__pay_rate = pay_rate
+        self.__email = email
+        self.__description = description
+        self.__password = password
+        self.__access_lvl = access_lvl
+        self.__user_role = "Client"
+
+    def __str__(self):
+        return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
+
+    def get_user_id(self):
+        return self.__user_id
+    
+    def get_name(self):
+        return self.__name
+    
+    def get_phone(self):
+        return self.__phone
+    
+    def get_address(self):
+        return self.__address
+    
+    def get_pay_rate(self):
+        return self.__pay_rate
+    
+    def get_email(self):
+        return self.__email
+    
+    def get_description(self):
+        return self.__description
+    
+    def get_password(self):
+        return self.__password
+    
+    def get_access_lvl(self):
+        return self.__access_lvl
+    
+    def get_user_role(self):
+        return self.__user_role
 
 class Professional(User):
     def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
