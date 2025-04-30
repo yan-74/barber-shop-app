@@ -19,3 +19,12 @@ def appointment_dashboard():
 def createAdmin():
     return
 
+@admin_bp.route('/user_details/<int:id>')
+# @accesslvl_required(2)
+def user_details(id):
+    context = {'id':id}
+    if db.get_user_by_id(id) != None:
+        user = db.get_user_by_id(id)
+        context.update({'name': user.get_name(), 'address': user.get_address(), 'email': user.get_email(), 
+                        'phone': user.get_phone(), 'access_lvl': user.get_access_lvl(), 'role': user.get_user_role()})
+    return render_template('user_details.html', context=context)
