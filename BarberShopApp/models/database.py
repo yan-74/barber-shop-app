@@ -66,17 +66,6 @@ class Database:
         else:
             print('Invalid Path')
 
-    def register_user(self,name, phone, email, pay_rate, address, password, description, user_type):
-            """ Registers a new user """
-            hashed_password = bcrypt.generate_password_hash(password, rounds=12).decode('utf-8')
-            qry = "INSERT INTO members (FULLNAME, PHONE, EMAIL, PAY_RATE, ADDRESS, PASSWORD, DESCRIPTION, USER_TYPE) VALUES (%s, %s, %s, %s, %s, %s)"
-            with self.__connection.cursor() as curr:
-                try:
-                    curr.execute(qry, (name, phone, email, pay_rate, address, hashed_password, description, user_type))
-                    return True
-                except Exception as e:
-                    print(e)
-                    return False
 
     def get_user(self, email):
         username = username.strip()
@@ -86,13 +75,13 @@ class Database:
             all_users = curr.fetchall()
             print("Usernames in DB:", all_users)
 
-            curr.execute(qry, (username,))
+            curr.execute(qry, (email,))
             res = curr.fetchone()
             print("Query result:", res)
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7])
             return new_user
         
     def get_user_by_id(self, user_id):
@@ -102,15 +91,39 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7])
 
 
     def verify_password(self, email, password):
         """ Verifies user credentials """
         user = self.get_user(email)
         if user:
-            return bcrypt.check_password_hash(user[3], password) #user[3] is supposed to be the hashed password, might not be correct and number might need to be swiched
+            return bcrypt.check_password_hash(user[7], password) 
         return False
+    
+    def add_user(self, user):
+        try:
+            hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
+            
+            query = """
+                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_type)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+            """
+            with self.__connection.cursor() as curr:
+                curr.execute(query, (
+                    user.name,
+                    user.phone,
+                    user.address,
+                    user.pay_rate,
+                    user.email,
+                    user.description,
+                    hashed_password,
+                    user.user_type
+                ))
+                return True
+        except Exception as e:
+            print(f"Error adding user: {e}")
+            return False
     
 
     def add_report(self, report):
