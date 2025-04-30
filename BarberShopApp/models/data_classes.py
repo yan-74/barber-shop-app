@@ -18,6 +18,12 @@ class Appointment:
         self.time_slot = time_slot
         self.status = status
 
+    def __str__(self):
+        return f'''
+                ID: {self.appointment_id}, Client: "NAME"({self.client_id})
+                Appointment Date: {self.appointment_date}, STATUS: {self.status}
+                '''
+        
 # user class
 class User:
     def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role):
