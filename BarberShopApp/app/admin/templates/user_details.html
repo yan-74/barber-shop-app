@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %} <title> User#: {{id}} Details Page </title> {% endblock %}
+
+{% block root %} 
+    <section>
+        <h1> User#: {{id}} </h1>
+        <table>
+            <tr>
+                <th> Full Name: </th>
+                <td> {{ context['name'] }} </td>
+            </tr>
+            <tr>
+                <th> Address: </th>
+                <td> {{ context['address'] }} </td>
+            </tr>
+            <tr>
+                <th> Email: </th>
+                <td> {{ context['email'] }} </td>
+            </tr>
+            <tr>
+                <th> Phone Number: </th>
+                <td> {{ context['phone'] }} </td>
+            </tr>
+            <tr>
+                <th> Access Lvl: </th>
+                <td> {{ context['access_lvl'] }} </td>
+            </tr>
+            <tr>
+                <th> User Role: </th>
+                <td> {{ context['role'] }} </td>
+            </tr>
+        </table>
+    </section>
+{% endblock %}

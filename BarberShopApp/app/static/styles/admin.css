@@ -1,0 +1,32 @@
+
+#root{
+    color: white;
+}
+
+table, h1{
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-block{
+    padding: 10px;
+}
+
+h1{
+    padding-top: 30px;
+    text-align: center;
+}
+
+td, td a{
+    color: #d9bc80;
+    text-align: center;
+    vertical-align: middle;
+    border-style: solid;
+    border-color: transparent;
+    text-decoration: none;
+}
+
+td:hover{
+    border-color: #a78c52;
+    cursor: pointer;
+}
