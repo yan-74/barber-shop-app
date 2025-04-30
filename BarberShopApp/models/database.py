@@ -106,7 +106,7 @@ class Database:
             hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
             
             query = """
-                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_type)
+                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_role)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
             """
             with self.__connection.cursor() as curr:
