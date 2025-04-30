@@ -6,13 +6,13 @@ from app.admin import admin_bp
 from app.decorators import accesslvl_required
 
 @admin_bp.route('/user_dashboard')
-# @accesslvl_required(2)
+@accesslvl_required(2)
 def user_dashboard():
     list_of_users = db.get_all_users()
     return render_template("user_dashboard.html", list_of_users=list_of_users)
 
 @admin_bp.route('/appointment_dashboard')
-# @accesslvl_required(1)
+@accesslvl_required(1)
 def appointment_dashboard():
     list_of_appointments = db.get_appointments()
     return render_template('appointment_dashboard.html', list_of_appointments=list_of_appointments)
@@ -20,7 +20,7 @@ def createAdmin():
     return
 
 @admin_bp.route('/user_details/<int:id>')
-# @accesslvl_required(2)
+@accesslvl_required(2)
 def user_details(id):
     context = {'id':id}
     if db.get_user_by_id(id) != None:
