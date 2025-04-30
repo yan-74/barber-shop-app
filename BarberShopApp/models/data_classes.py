@@ -76,4 +76,4 @@ class User(UserMixin):
 class Professional(User):
     def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
         super().__init__(name, phone, address, pay_rate, email, description, password, user_id)
-        self.user_type = "Professional"
+        self.user_role = "Professional"
