@@ -68,10 +68,10 @@ class Database:
 
 
     def get_user(self, email):
-        username = username.strip()
+        email = email.strip()
         qry = "SELECT * FROM users WHERE LOWER(email) = LOWER(%s)"
         with self.__connection.cursor() as curr:
-            curr.execute("SELECT username FROM users")
+            curr.execute("SELECT email FROM users")
             all_users = curr.fetchall()
             print("Usernames in DB:", all_users)
 
@@ -81,8 +81,9 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
             return new_user
+
         
     def get_all_users(self):
         qry = 'SELECT * FROM users'
@@ -103,39 +104,60 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
 
 
     def verify_password(self, email, password):
         """ Verifies user credentials """
         user = self.get_user(email)
+        print(user)
         if user:
-            return bcrypt.check_password_hash(user[7], password) 
+            return bcrypt.check_password_hash(user.description, password) 
         return False
     
     def add_user(self, user):
+        print("Starting add_user method...")
+
         try:
+            print("Hashing password...")
+            print(user.description)
+            print(user.password)
             hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
-            
+            print(f"Password hashed successfully: {hashed_password[:10]}...")
+
+            print("Getting cursor from connection...")
+            cursor = self.get_cursor()
+            if cursor is None:
+                print("Failed to get a database cursor!")
+                return False
+            print("Cursor acquired.")
+
             query = """
-                INSERT INTO users (fullname, phone, address, pay_rate, email, description, password, user_role)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO users (fullname, phone, address, pay_rate, email, password, description, access_lvl, user_role)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
-            with self.__connection.cursor() as curr:
-                curr.execute(query, (
-                    user.name,
-                    user.phone,
-                    user.address,
-                    user.pay_rate,
-                    user.email,
-                    user.description,
-                    hashed_password,
-                    user.user_type
-                ))
-                return True
+            print("Prepared SQL query.")
+
+            cursor.execute(query, (
+                user.name,
+                user.phone,
+                user.address,
+                user.pay_rate,
+                user.email,
+                hashed_password,
+                user.description,
+                user.access_lvl,
+                user.user_role
+            ))
+
+            self.__connection.commit()
+
+            return True
+
         except Exception as e:
             print(f"Error adding user: {e}")
             return False
+
     
 
     def add_report(self, report):

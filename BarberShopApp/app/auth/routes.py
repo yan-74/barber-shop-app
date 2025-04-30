@@ -15,7 +15,7 @@ def login():
         if user and db.verify_password(form.email.data, form.password.data):
             login_user(user)
             flash('Login successful', 'success')
-            return redirect(url_for('main.Home'))
+            return redirect(url_for('main.home'))
         else:
             flash('Invalid credentials.', 'danger')
     return render_template('Login.html', form=form)
@@ -25,14 +25,14 @@ def login():
 def logout():
    logout_user()
    flash('You have been logged out', 'info')
-   return redirect(url_for('main.Home'))
+   return redirect(url_for('main.home'))
 
 
 @auth_bp.route('/Register', methods=['GET', 'POST'])
 def register():
     form = RegisterationClientForm()
     if form.validate_on_submit():
-        new_client = User(form.name.data, form.phone.data, form.email.data, form.address.data, None, form.password.data, form.description.data)
+        new_client = User(form.name.data, form.phone.data, form.email.data, form.address.data, form.password.data, form.description.data)
         if db.add_user(new_client):
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))
