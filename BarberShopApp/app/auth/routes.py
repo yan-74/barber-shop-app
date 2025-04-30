@@ -50,5 +50,5 @@ def register_professional():
             return redirect(url_for('auth.login'))
         else:
             flash('Email already exists', 'danger')
-    return render_template('Register.html', form = form)
+    return render_template('RegisterProfessional.html', form = form)
 
