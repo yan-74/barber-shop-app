@@ -3,7 +3,9 @@
 {% block title %} <title> User Admin Dashboard </title> {% endblock %}
 
 {% block root %} 
-    <section>
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <h1> List of all Existing Users: </h1>
+    <section class="admin-block">
         <table>
             <tr>
                 {% for user in list_of_users %}
