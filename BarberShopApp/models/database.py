@@ -80,8 +80,9 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
             return new_user
+
         
     def get_all_users(self):
         qry = 'SELECT * FROM users'
@@ -102,17 +103,20 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
 
 
     def verify_password(self, email, password):
         """ Verifies user credentials """
         user = self.get_user(email)
+        print(user)
         if user:
             return bcrypt.check_password_hash(user.get_password(), password) 
         return False
     
     def add_user(self, user):
+        print("Starting add_user method...")
+
         try:
             hashed_password = bcrypt.generate_password_hash(user.get_password(), rounds=12).decode('utf-8')
             
@@ -136,6 +140,7 @@ class Database:
         except Exception as e:
             print(f"Error adding user: {e}")
             return False
+
     
 
     def add_report(self, report):

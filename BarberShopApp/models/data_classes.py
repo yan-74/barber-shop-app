@@ -41,7 +41,7 @@ class User(UserMixin):
         self.__user_role = user_role
 
     def __str__(self):
-        return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
+        return f"ID: {self.id}, Full Name: {self.name}, Phone: {self.phone}, Address: {self.address}, Pay Rate: {self.pay_rate}, Email: {self.email}, Desc: {self.description}, Password: {self.password}, Access Lvl: {self.access_lvl}, Role: {self.user_role}"
 
     def get_id(self):
         return self.__user_id
