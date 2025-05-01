@@ -7,10 +7,10 @@
         <div id="slogans-wrapper">
             <h1>Shape your future with every cut. Become your own boss. </h1>
             <p> Earn on your own schedule.</p>
-            <a href="" id="btn"> Get started </a>
-            <a href=""> Been here before? Log in.</a>    
+            <a href="{{ url_for('auth.register_professional') }}" id="btn"> Get started </a>
+            <a href="{{ url_for('auth.login') }}"> Been here before? Log in.</a>    
         </div>
-        <img src="{{ url_for('main.static', filename='images/barberimg.png') }}" alt="Barbershop Logo" id="barberimg">
+        <img src="{{ url_for('main.static', filename='images/barberimg.png') }}" alt="Barber image" id="barberimg">
     </section>
     
     <section id="info"> 
