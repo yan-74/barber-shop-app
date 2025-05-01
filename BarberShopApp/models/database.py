@@ -80,7 +80,7 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
             return new_user
 
         
@@ -103,13 +103,12 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
 
 
     def verify_password(self, email, password):
         """ Verifies user credentials """
         user = self.get_user(email)
-        print(user)
         if user:
             return bcrypt.check_password_hash(user.get_password(), password) 
         return False

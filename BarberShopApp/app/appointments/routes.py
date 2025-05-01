@@ -6,6 +6,7 @@ from models.data_classes import Appointment
 from app.appointments import appointments_bp
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
+@login_required
 def list_appointments():
     form = AppointmentForm()
     appointments = db.get_appointments()
