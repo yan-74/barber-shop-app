@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block root %}
+    <link href="{{ url_for('main.static', filename='styles/barber.css') }}" rel = "stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <section id="slogans">
+        <div id="slogans-wrapper">
+            <h1>Shape your future with every cut. Become your own boss. </h1>
+            <p> Earn on your own schedule.</p>
+            <a href="" id="btn"> Get started </a>
+            <a href=""> Been here before? Log in.</a>    
+        </div>
+        <img src="{{ url_for('main.static', filename='images/barberimg.png') }}" alt="Barbershop Logo" id="barberimg">
+    </section>
+    
+    <section id="info"> 
+        <h2>Why become a barber?</h2>
+        <div id="info-wrapper"> 
+            <div id="info-col-one">
+                <i class="fas fa-calendar-alt"></i>
+                <h3> Set your own hours </h3>
+                <p> As a barber, you have the ultimate freedom to design your schedule. You are no longer tied to a strict 9-to-5. Whether you prefer to work in the mornings, evenings, or weekends, you choose the hours that suit your lifestyle. This flexibility allows you to create a perfect work-life balance and have more time for the things that matter most to you, whether it's spending time with family or pursuing other passions.</p>
+            </div>
+            <div id="info-col-two">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3> Get paid fast </h3>
+                <p> When you become a barber, you get the benefit of instant payment for every service you provide. No more waiting for monthly paychecks or dealing with lengthy processing times. With our platform, you can get paid directly from your clients, often on the spot, ensuring you have a steady cash flow and complete control over your earnings. It's quick, convenient, and hassle-free—just the way you like it.</p>
+            </div>
+            <div id="info-col-three">
+                <i class="fas fa-cut"></i>
+                <h3>Unleash your limits</h3>
+                <p> Barbering is more than just a profession—it's an art. Every client you work with gives you the opportunity to express your creativity and perfect your craft. The more you practice and explore new techniques, the more you grow as a barber. You’re not just cutting hair; you’re shaping your career and transforming your passion into a sustainable business. There are no limits to how far you can go—you define your success.</p>
+            </div>    
+        </div>
+    </section>
+    
+    <section id="requirements">
+        <h2>Steps to Become a Barber</h2>
+        <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Create Your Account</h3>
+            <p>Get started by simply creating your professional account! </p>
+        </div>
+        <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Passion for the craft</h3>
+            <p>Becoming a barber is more than just a job — it's about loving what you do. If you're passionate about hair styling, helping people look and feel their best, and developing your skills, you're already on the right path!</p>
+        </div>
+        <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Acquire your tools</h3>
+            <p> Investing in quality barber tools is crucial. You'll need clippers, scissors, combs, razors, and more to provide excellent service to your clients. As you progress, you’ll refine your kit based on your personal preferences and style.</p>
+        </div>
+        <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Create a portfolio of your work</h3>
+            <p> Don't forget about the importance of personal branding. Take high-quality photos of your work and create a portfolio that will help you attract new clients. Your clients will see the results of your work and decide whether they want to book with you. A good portfolio plays an important role in promotion.</p>
+        </div>
+    </section>        
+
+    <section id="faq-container">
+        <h1> Frequently asked question</h1>
+        <div class="faq-item">
+            <div class="faq-question"> How do I find clients? </div>
+            <div class="faq-answer">
+                Clients can find you by browsing the platform or searching for specific barbers in their area. Your profile will showcase your work, so make sure to upload pictures of your work!
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"> How do I get paid for my work?</div>
+            <div class="faq-answer">
+                You get paid per cut directly from the client. At this stage, the platform does not charge anything for providing its services.   
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"> Can I set my own working hours?</div>
+            <div class="faq-answer">
+            Yes, you can easily set your own schedule according to your conveince. You are your own boss!
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">How do I cancel appointments? </div>
+            <div class="faq-answer">
+                You can cancel appointments directly through your dashboard. However, you may receive a warning for canceling an appointment more than three times, so be careful and don't let your clients down.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"> Do I need special equipment to work as a barber? </div> 
+            <div class="faq-answer">
+            You will need to have your own barbering equipment. Becoming your own boss can bring new responsibilities.          
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll(".faq-question").forEach((question) => {
+            question.addEventListener("click", () => {
+                const answer = question.nextElementSibling; //Note: nextElementSibling returns the next element in the same tree level
+                document.querySelectorAll(".faq-answer").forEach((a) => {
+                    if (a !== answer) a.style.display = "none";
+                });
+                answer.style.display = answer.style.display === "block" ? "none" : "block";
+            });
+        });
+    </script>
+
+{% endblock %}
