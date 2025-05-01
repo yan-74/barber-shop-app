@@ -13,7 +13,7 @@ def create_app():
 
     login_manager = LoginManager()
     login_manager.init_app(app)
-    login_manager.login_view = "auth.Login"
+    login_manager.login_view = "auth.login"
 
     from .main.routes import main_bp
     from .reports.routes import reports_bp

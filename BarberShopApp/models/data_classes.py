@@ -28,22 +28,22 @@ class Appointment:
         
 # user class
 class User(UserMixin):
-    def __init__(self, id,name, phone, email, address, password, description, pay_rate=None):
-        self.id = id
-        self.name = name
-        self.phone = phone
-        self.address = address
-        self.pay_rate = pay_rate
-        self.email = email
-        self.description = description
-        self.password = password
-        self.access_lvl = 3
-        self.user_role = "Client"
+    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role):
+        self.__user_id = user_id
+        self.__name = name
+        self.__phone = phone
+        self.__address = address
+        self.__pay_rate = pay_rate
+        self.__email = email
+        self.__description = description
+        self.__password = password
+        self.__access_lvl = access_lvl
+        self.__user_role = user_role
 
     def __str__(self):
         return f"ID: {self.id}, Full Name: {self.name}, Phone: {self.phone}, Address: {self.address}, Pay Rate: {self.pay_rate}, Email: {self.email}, Desc: {self.description}, Password: {self.password}, Access Lvl: {self.access_lvl}, Role: {self.user_role}"
 
-    def get_user_id(self):
+    def get_id(self):
         return self.__user_id
     
     def get_name(self):
@@ -72,8 +72,3 @@ class User(UserMixin):
     
     def get_user_role(self):
         return self.__user_role
-
-class Professional(User):
-    def __init__(self, name, phone, address, pay_rate, email, description, password, user_id=None):
-        super().__init__(name, phone, address, pay_rate, email, description, password, user_id)
-        self.user_type = "Professional"

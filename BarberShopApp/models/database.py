@@ -68,10 +68,9 @@ class Database:
 
 
     def get_user(self, email):
-        email = email.strip()
-        qry = "SELECT * FROM users WHERE LOWER(email) = LOWER(%s)"
+        qry = "SELECT * FROM users WHERE email = %s"
         with self.__connection.cursor() as curr:
-            curr.execute("SELECT email FROM users")
+            curr.execute(qry, (email,))
             all_users = curr.fetchall()
             print("Usernames in DB:", all_users)
 
@@ -112,48 +111,32 @@ class Database:
         user = self.get_user(email)
         print(user)
         if user:
-            return bcrypt.check_password_hash(user.description, password) 
+            return bcrypt.check_password_hash(user.get_password(), password) 
         return False
     
     def add_user(self, user):
         print("Starting add_user method...")
 
         try:
-            print("Hashing password...")
-            print(user.description)
-            print(user.password)
-            hashed_password = bcrypt.generate_password_hash(user.password, rounds=12).decode('utf-8')
-            print(f"Password hashed successfully: {hashed_password[:10]}...")
-
-            print("Getting cursor from connection...")
-            cursor = self.get_cursor()
-            if cursor is None:
-                print("Failed to get a database cursor!")
-                return False
-            print("Cursor acquired.")
-
+            hashed_password = bcrypt.generate_password_hash(user.get_password(), rounds=12).decode('utf-8')
+            
             query = """
-                INSERT INTO users (fullname, phone, address, pay_rate, email, password, description, access_lvl, user_role)
+                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
-            print("Prepared SQL query.")
-
-            cursor.execute(query, (
-                user.name,
-                user.phone,
-                user.address,
-                user.pay_rate,
-                user.email,
-                hashed_password,
-                user.description,
-                user.access_lvl,
-                user.user_role
-            ))
-
-            self.__connection.commit()
-
-            return True
-
+            with self.__connection.cursor() as curr:
+                curr.execute(query, (
+                    user.get_name(),
+                    user.get_phone(),
+                    user.get_email(),
+                    user.get_pay_rate(),
+                    user.get_address(),
+                    hashed_password,
+                    user.get_description(),
+                    user.get_access_lvl(),
+                    user.get_user_role()
+                ))
+                return True
         except Exception as e:
             print(f"Error adding user: {e}")
             return False

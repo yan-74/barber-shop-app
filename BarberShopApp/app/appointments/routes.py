@@ -1,4 +1,5 @@
 from flask import render_template, abort, flash, redirect, url_for
+from flask_login import login_required
 from .forms import *
 from models.database import db
 from models.data_classes import Appointment
