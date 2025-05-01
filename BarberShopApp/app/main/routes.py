@@ -14,3 +14,7 @@ def about():
 def page_not_found(e):
     '''renders 404.html template when invalid note or course is provided'''
     return render_template('404.html', e=e), 404
+
+@main_bp.route("/become-barber")
+def become_barber():
+    return render_template('barber.html')

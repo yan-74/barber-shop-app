@@ -1,0 +1,225 @@
+/* slogans section */
+#slogans {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 80px 40px;
+    background-color: #171717;
+    color: #fff;
+    gap: 40px;
+    flex-wrap: wrap;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+
+}
+
+#slogans-wrapper {
+    flex: 1;
+    max-width: 600px;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+#slogans-wrapper h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #D9BC80;
+}
+
+#slogans-wrapper p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+#slogans-wrapper a#btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #D9BC80;
+    color: #000;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+#slogans-wrapper a#btn:hover {
+    background-color: #e6c987;
+    transform: scale(1.02);
+    transition: transform 0.3s;
+}
+
+
+/* related to the 'Been here before? Log in" */
+#slogans-wrapper a:not(#btn) {
+    color: #B3B1AA;
+    text-decoration: underline;
+    font-size: 0.95rem;
+}
+
+#barberimg {
+    max-width: 400px;
+    width: 100%;
+    flex: 1;
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* info section */
+#info {
+    padding: 80px 40px;
+    background-color: #1a1a1a;
+    color: #fff;
+    text-align: center;
+}
+
+#info h2 {
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    color: #D9BC80;
+}
+
+#info-wrapper {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+#info-wrapper > div {
+    background-color: #141414;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#info-wrapper > div:hover {
+    transform: translateY(-5px); /* goes 5px up */
+    box-shadow: 0 0 15px #d9bc8033;
+}
+
+#info-wrapper i {
+    font-size: 2.5rem;
+    color: #D9BC80;
+    margin-bottom: 20px;
+}
+
+#info-wrapper h3 {
+    color: #D9BC80;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+#info-wrapper p {
+    color: #ccc;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* step cards//requirements */
+#requirements{
+    padding: 80px 40px;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+#requirements h2{
+    color: #D9BC80;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+}
+
+
+.step-card {
+    background: #1a1a1a;
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 20px;
+    border-left: 4px solid #D9BC80;
+    position: relative;
+    color: #fff;
+}
+
+.step-number {
+    position: absolute;
+    top: 20px;
+    left: -30px;
+    background: #D9BC80;
+    color: #141414;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    line-height: 30px;
+    font-weight: bold;
+}
+
+/* faq section  */
+#faq-container {
+    max-width: 800px; /* max-width because I couldn't make it smaller */
+    padding: 80px 40px;
+    margin: auto;
+}
+
+#faq-container h1{
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    text-align: center;
+    color: #D9BC80;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #141414;
+}
+
+.faq-question {
+    font-weight: bold;
+    padding: 15px;
+    cursor: pointer;
+    background-color: #1a1a1a;
+    color: #d9bc80;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: #2a2a2a;
+}
+
+.faq-answer {
+    padding: 20px;
+    display: none;
+    color: #ccc;
+}
+
+body{
+    background-color: #1E1E1E; 
+    font-family: Roboto;    
+}
