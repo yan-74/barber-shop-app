@@ -17,13 +17,66 @@
 			<ul>
                 <li> <a href = "{{ url_for('main.home') }}"> Home </a> </li> 
                 <li> <a href = "{{ url_for('main.about') }}"> About </a> </li>
-                <li> <a href = "{{ url_for('report.list_reports') }}"> Reviews </a> </li>
-                <li> <a href = "{{ url_for('appointment.list_appointments') }}"> Appointments </a> </li>
-				<li> <a href = "{{ url_for('auth.login') }}"> Login </a> </li>
-                <li> <a href = "{{ url_for('auth.register') }}"> Register </a> </li>
-                <li> <a href = "{{ url_for('auth.register_professional') }}"> Register Professional </a> </li>
+                <li> <a href = "{{ url_for('main.become_barber') }}"> Join Us</a>
+                <li> 
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn"> Reviews </a>
+                        <ul class="dropdown-content">
+                            <li><a href="{{ url_for('report.list_reports') }}"> List Reviews </a></li>
+                            {% if current_user.is_authenticated %}
+                            <li><a href="{{ url_for('report.list_reports') }}"> My Reviews</a></li>
+                            <li><a href=""> Leave Review</a></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                </li>
+                
                 {% if current_user.is_authenticated %}
-                <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
+                <li> 
+                
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn"> Appointments </a>
+                        <ul class="dropdown-content">
+                            
+                            <li><a href="{{ url_for('appointment.list_appointments') }}"> List Appointments </a></li>
+                            <li><a href=""> My Appointments</a></li>
+                            <li><a href=""> New Appointment</a></li>
+                        </ul>
+                    </li>
+                </li>
+                {% endif %}
+
+                {% if current_user.is_authenticated %}
+                <li class="dropdown">
+                    <a href="#" class="dropbtn"> Reviews </a>
+                    <ul class="dropdown-content">
+                        <li><a href="{{ url_for('report.list_reports') }}"> List Reviews </a></li>
+                        {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('report.list_reports') }}"> My Reviews</a></li>
+                        <li><a href=""> Leave Review</a></li>
+                {% endif %}
+                    </ul>
+                </li>
+            </li>
+            {% endif %}
+
+            {% if not current_user.is_authenticated %}
+            <li>                 
+                <li class="dropdown">
+                    <a href="#" class="dropbtn"> Register </a>
+                    <ul class="dropdown-content">
+                        
+                        <li> <a href = "{{ url_for('auth.register') }}"> Register as a Client </a> </li>
+                        <li> <a href = "{{ url_for('auth.register_professional') }}"> Register as a Professional </a> </li>
+                    </ul>
+                </li>
+            </li>
+            {% endif %}
+
+                {% if current_user.is_authenticated %}
+                    <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
+                {% else %}
+                    <li> <a href = "{{ url_for('auth.login') }}"> Login </a> </li>
                 {% endif %}
             </ul>
          </nav>
@@ -40,10 +93,6 @@
     </div>
   {% endif %}
 {% endwith %}
-
-
-
-
         <main>
             <div id="root">
                 {% block root %}
