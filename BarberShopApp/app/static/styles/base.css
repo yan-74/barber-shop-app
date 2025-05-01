@@ -92,6 +92,7 @@ body{
     background-color: #1E1E1E;
 }
 
+/* Footer section */
 footer{
     background-color: #141414;
 }
@@ -169,6 +170,8 @@ footer{
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
+
+/* Flash messages section */
 .flash-container {
     margin: 20px auto;
     max-width: 600px;
