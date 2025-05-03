@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %} <title> User#: {{id}} Details Page </title> {% endblock %}
+{% block title %} <title> User #: {{context['id']}} Details Page </title> {% endblock %}
 
 {% block root %} 
-    <section>
-        <h1> User#: {{id}} </h1>
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <section class="detail_info">
+        <h1> User #: {{context['id']}} </h1>
         <table>
             <tr>
                 <th> Full Name: </th>
