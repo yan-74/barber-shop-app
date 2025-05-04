@@ -6,8 +6,14 @@ from models.data_classes import Appointment, User
 from app.appointments import appointments_bp
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
-@login_required
 def list_appointments():
+    '''renders courses.html template and provides courses list as context'''
+    appointments = db.get_appointments()
+    return render_template('appointments.html', appointments=appointments)
+
+@appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
+@login_required
+def create_appointment():
     professionals = []
     users = db.get_all_users()
     for u in users:
@@ -20,8 +26,6 @@ def list_appointments():
     form.professional_id.choices = [
         (p.get_id(), p.get_name()) for p in professionals
     ]
-
-    appointments = db.get_appointments()
 
     if form.validate_on_submit():
         try:
@@ -42,8 +46,7 @@ def list_appointments():
         except Exception as e:
             flash(f"Error: {e}", 'danger')
 
-
-    return render_template('appointments.html', form=form, appointments=appointments)
+    return render_template('new_appointment.html', form=form)
 
 @appointments_bp.route('/appointments/<int:appointment_id>', methods=['GET'])
 def appointment_detail(appointment_id):
