@@ -18,3 +18,9 @@ class ProfessionalProfileForm(ClientProfileForm):
     #photo browse from computer
     email = StringField('email', validators=[DataRequired(), Length(min=3, max=50)])
     submit = SubmitField('Update Account')
+
+class AdminPanel(FlaskForm):
+    warn_button = SubmitField('WARN')
+    block_button = SubmitField('BLOCK')
+    delete_button = SubmitField('DELETE')
+    
