@@ -30,7 +30,11 @@ td, td a{
     text-decoration: none;
 }
 
-td:hover{
+.admin_button{
+    border-style: solid;
+    border-color: transparent;}
+
+.admin_button:hover, td:hover{
     border-color: #a78c52;
     cursor: pointer;
 }
