@@ -4,6 +4,7 @@ from flask_login import current_user
 from models.data_classes import User
 from app.admin import admin_bp
 from app.decorators import accesslvl_required
+from .forms import AdminPanel
 
 @admin_bp.route('/user_dashboard')
 @accesslvl_required(2)
@@ -19,12 +20,13 @@ def appointment_dashboard():
 def createAdmin():
     return
 
-@admin_bp.route('/user_details/<int:id>')
+@admin_bp.route('/user_details/<int:id>', methods=['GET', 'POST'])
 @accesslvl_required(2)
 def user_details(id):
+    admin_panel = AdminPanel()
     context = {'id':id}
     if db.get_user_by_id(id) != None:
         user = db.get_user_by_id(id)
         context.update({'name': user.get_name(), 'address': user.get_address(), 'email': user.get_email(), 
                         'phone': user.get_phone(), 'access_lvl': user.get_access_lvl(), 'role': user.get_user_role()})
-    return render_template('user_details.html', context=context)
+    return render_template('user_details.html', context=context , admin_panel=admin_panel)

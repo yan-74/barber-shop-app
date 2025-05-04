@@ -35,8 +35,10 @@
     </section>
 
     <section class="admin_controls">
-        <div class="admin_button"> WARN </div>
-        <div class="admin_button"> BLOCK </div>
-        <div class="admin_button"> DELETE </div>
+        <form method="post">
+            <div class="admin_button"> {{ admin_panel.warn_button() }} </div>
+            <div class="admin_button"> {{ admin_panel.block_button() }} </div>
+            <div class="admin_button"> {{ admin_panel.delete_button() }} </div>
+        </form>
     </section>
 {% endblock %}
