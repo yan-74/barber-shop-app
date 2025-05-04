@@ -85,6 +85,7 @@ class Database:
 
         
     def get_all_users(self):
+        self.debug_connection_info()
         qry = 'SELECT * FROM users'
         users_obj_list = []
         with self.__connection.cursor() as curr:
@@ -275,5 +276,20 @@ class Database:
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
+        
+    def debug_connection_info(self):
+        with self.__connection.cursor() as curr:
+            curr.execute("SELECT current_database(), current_user;")
+            print("🧠 Connected to DB:", curr.fetchone())
+
+            curr.execute("SHOW search_path;")
+            print("🔍 Search path:", curr.fetchone())
+
+            curr.execute("""
+                SELECT table_schema, table_name
+                FROM information_schema.tables
+                WHERE table_name = 'users';
+            """)
+            print("📋 Found 'users' table in:", curr.fetchall())
 
 db = Database()
