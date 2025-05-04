@@ -1,5 +1,5 @@
 from flask import render_template, abort, flash, redirect, url_for
-from flask_login import login_required
+from flask_login import login_required, current_user
 from .forms import *
 from models.database import db
 from models.data_classes import Appointment, User
@@ -18,7 +18,7 @@ def list_appointments():
     form = AppointmentForm()
     #set choices for professional_id field
     form.professional_id.choices = [
-        (p.get_user_id(), p.get_name()) for p in professionals
+        (p.get_id(), p.get_name()) for p in professionals
     ]
 
     appointments = db.get_appointments()
@@ -26,7 +26,7 @@ def list_appointments():
     if form.validate_on_submit():
         try:
             new_appointment = Appointment(
-                client_id=form.current_user.id, #gets client id from current_user
+                client_id=current_user.get_id(), #gets client id from current_user
                 professional_id=form.professional_id.data,  #form currently is select field
                 appointment_date=form.appointment_date.data,
                 time_slot=form.time_slot.data, #not implemented
@@ -34,7 +34,7 @@ def list_appointments():
             )
             db.add_appointment(new_appointment)
             flash(f'Appointment successfully created!', 'success')
-            return redirect(url_for('appointments.list_appointments'))
+            return redirect(url_for('appointment.list_appointments'))
         
         except ValueError as e:
             flash(str(e), 'danger')
