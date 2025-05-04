@@ -10,6 +10,6 @@ class AppointmentForm(FlaskForm):
         ('10:00-11:00', '10:00-11:00'), ('11:00-12:00', '11:00-12:00'), ('12:00-13:00', '12:00-13:00'), ('13:00-14:00', '13:00-14:00'),
         ('14:00-15:00', '14:00-15:00'), ('15:00-16:00', '15:00-16:00'), ('16:00-17:00', '16:00-17:00'), ('17:00-18:00', '17:00-18:00'), ('18:00-19:00', '18:00-19:00')
     ], validators=[validators.DataRequired()])
-    chosen_professional = SelectField('Chosen Professional', [validators.DataRequired()])
-    submit = SubmitField('Submit')
+    professional_id = SelectField('Chosen Professional', coerce=int,  validators=[validators.DataRequired()])
+    submit = SubmitField('Book Appointment')
     # TO-DO: Create a custom validator to make sure that dates past current day are errors

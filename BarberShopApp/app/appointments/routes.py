@@ -2,23 +2,35 @@ from flask import render_template, abort, flash, redirect, url_for
 from flask_login import login_required
 from .forms import *
 from models.database import db
-from models.data_classes import Appointment
+from models.data_classes import Appointment, User
 from app.appointments import appointments_bp
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
 @login_required
 def list_appointments():
+    professionals = []
+    users = db.get_all_users()
+    for u in users:
+        print(u.get_name(), u.get_user_role())
+        if u.get_user_role() == "Professional":
+            professionals.append(u)
+    
     form = AppointmentForm()
+    #set choices for professional_id field
+    form.professional_id.choices = [
+        (p.get_user_id(), p.get_name()) for p in professionals
+    ]
+
     appointments = db.get_appointments()
 
     if form.validate_on_submit():
         try:
             new_appointment = Appointment(
-                client_id=form.client_id.data, #form needs to get client id somehow
+                client_id=form.current_user.id, #gets client id from current_user
                 professional_id=form.professional_id.data,  #form currently is select field
                 appointment_date=form.appointment_date.data,
                 time_slot=form.time_slot.data, #not implemented
-                status=form.status.data, #get status from form somehow
+                status=True #status of new appointment is set to open
             )
             db.add_appointment(new_appointment)
             flash(f'Appointment successfully created!', 'success')
