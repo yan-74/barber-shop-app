@@ -2,7 +2,7 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from models.data_classes import User, Report, Appointment
+from models.data_classes import Log, User, Report, Appointment
 
 bcrypt = Bcrypt()
 class Database:
@@ -309,4 +309,61 @@ class Database:
             """)
             print("📋 Found 'users' table in:", curr.fetchall())
 
+    def add_log(self, log):
+        try:
+            with self.__connection.cursor() as curr:
+                qry = "INSERT INTO logs (user_id, user_name, log_date, log_description, user_access_lvl) VALUES (%s, %s, %s, %s, %s);"
+                curr.execute(qry, (
+                    log.get_user_id(),
+                    log.get_user_name(),
+                    log.get_date(),
+                    log.get_description(),
+                    log.get_user_access_lvl()
+                ))
+                self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding log: {e}")
+    
+    def get_logs(self):
+        try:
+            qry = "SELECT * FROM logs;"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                logs = []
+                for row in res:
+                    log = Log(
+                        log_id=row[0],
+                        user_id=row[1],
+                        user_name=row[2],
+                        date=row[3],
+                        description=row[4],
+                        user_access_lvl=row[5]
+                    )
+                    logs.append(log)
+                return logs
+        except Exception as e:
+            print(f"Error fetching logs: {e}")
+            return []
+    
+    def get_log_by_id(self, log_id):
+        try:
+            qry = "SELECT * FROM logs WHERE log_id = %s;"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry, (log_id,))
+                res = curr.fetchone()
+                if res == None:
+                    return None
+                return Log(
+                    log_id=res[0],
+                    user_id=res[1],
+                    user_name=res[2],
+                    date=res[3],
+                    description=res[4],
+                    user_access_lvl=res[5]
+                ) 
+        except Exception as e:
+            print(f"Error fetching log: {e}")
+            return None 
+                
 db = Database()
