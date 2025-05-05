@@ -202,3 +202,7 @@ button.btn:hover, input.btn:hover {
 #edit_form {
     display: none;
 }
+
+#review_form {
+    display: none;
+}

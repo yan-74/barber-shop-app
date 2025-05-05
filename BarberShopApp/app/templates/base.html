@@ -18,18 +18,6 @@
                 <li> <a href = "{{ url_for('main.home') }}"> Home </a> </li> 
                 <li> <a href = "{{ url_for('main.about') }}"> About </a> </li>
                 <li> <a href = "{{ url_for('main.become_barber') }}"> Join Us</a>
-                <li> 
-                    <li class="dropdown">
-                        <a href="#" class="dropbtn"> Reviews </a>
-                        <ul class="dropdown-content">
-                            <li><a href="{{ url_for('report.list_reports') }}"> List Reviews </a></li>
-                            {% if current_user.is_authenticated %}
-                            <li><a href="{{ url_for('report.list_reports') }}"> My Reviews</a></li>
-                            <li><a href=""> Leave Review</a></li>
-                            {% endif %}
-                        </ul>
-                    </li>
-                </li>
                 
                 {% if current_user.is_authenticated %}
                 <li> 
@@ -53,7 +41,6 @@
                         <li><a href="{{ url_for('report.list_reports') }}"> List Reviews </a></li>
                         {% if current_user.is_authenticated %}
                         <li><a href="{{ url_for('report.list_reports') }}"> My Reviews</a></li>
-                        <li><a href=""> Leave Review</a></li>
                 {% endif %}
                     </ul>
                 </li>
