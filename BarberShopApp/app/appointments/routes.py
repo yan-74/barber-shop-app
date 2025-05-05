@@ -6,12 +6,29 @@ from models.data_classes import Appointment, User
 from app.appointments import appointments_bp
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
-@login_required
 def list_appointments():
+    '''renders all appointments'''
+    appointments = db.get_appointments()
+    return render_template('appointments.html', appointments=appointments)
+
+@appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
+@login_required
+def list_my_appointments():
+    '''renders only appointments where the client id = current_user'''
+    appointments = db.get_appointments()
+    my_appointments = []
+    for app in appointments:
+        if app.client_id == current_user.get_id():
+            my_appointments.append(app)
+
+    return render_template('appointments.html', appointments=my_appointments)
+
+@appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
+@login_required
+def create_appointment():
     professionals = []
     users = db.get_all_users()
     for u in users:
-        print(u.get_name(), u.get_user_role())
         if u.get_user_role() == "Professional":
             professionals.append(u)
     
@@ -20,8 +37,6 @@ def list_appointments():
     form.professional_id.choices = [
         (p.get_id(), p.get_name()) for p in professionals
     ]
-
-    appointments = db.get_appointments()
 
     if form.validate_on_submit():
         try:
@@ -42,15 +57,17 @@ def list_appointments():
         except Exception as e:
             flash(f"Error: {e}", 'danger')
 
-
-    return render_template('appointments.html', form=form, appointments=appointments)
+    return render_template('new_appointment.html', form=form)
 
 @appointments_bp.route('/appointments/<int:appointment_id>', methods=['GET'])
 def appointment_detail(appointment_id):
-        appointment = db.get_appointment(f"appointment_id = '{appointment_id}'")
+        appointment = db.get_appointment(appointment_id)
         
         if appointment:
-            return render_template('./appointment.html', appointment=appointment)
+            appointment_client = db.get_user_by_id(appointment.client_id)
+            appointment_professional = db.get_user_by_id(appointment.professional_id)
+
+            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
