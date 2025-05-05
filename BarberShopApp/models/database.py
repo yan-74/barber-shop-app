@@ -292,4 +292,10 @@ class Database:
             """)
             print("📋 Found 'users' table in:", curr.fetchall())
 
+    def delete_user(self, id):
+        '''Deletes a specific user based off the id off the db'''
+        qry = 'DELETE FROM users WHERE USER_ID = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
 db = Database()
