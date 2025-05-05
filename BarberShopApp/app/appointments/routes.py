@@ -4,11 +4,15 @@ from .forms import *
 from models.database import db
 from models.data_classes import Appointment, User
 from app.appointments import appointments_bp
+from datetime import date
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
 def list_appointments():
     '''renders all appointments'''
     appointments = db.get_appointments()
+    for app in appointments:
+        if app.appointment_date < date.today():
+            app.status = False
     return render_template('appointments.html', appointments=appointments)
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
@@ -18,6 +22,8 @@ def list_my_appointments():
     appointments = db.get_appointments()
     my_appointments = []
     for app in appointments:
+        if app.appointment_date < date.today():
+            app.status = False
         if app.client_id == current_user.get_id():
             my_appointments.append(app)
 
