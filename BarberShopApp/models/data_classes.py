@@ -72,3 +72,10 @@ class User(UserMixin):
     
     def get_user_role(self):
         return self.__user_role
+
+class Product:
+    def __init__(self, name, price, description, product_id=None):
+        self.product_id = product_id
+        self.name = name
+        self.price = price
+        self.description = description

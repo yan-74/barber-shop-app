@@ -20,6 +20,7 @@ def create_app():
     from .appointments.routes import appointments_bp
     from .admin.routes import admin_bp
     from .auth.routes import auth_bp
+    from products.routes import products_bp
 
     @login_manager.user_loader
     def load_user(user_id):
@@ -30,5 +31,6 @@ def create_app():
     app.register_blueprint(appointments_bp)
     app.register_blueprint(admin_bp, url_prefix="/admin")
     app.register_blueprint(auth_bp)
+    app.register_blueprint(products_bp)
 
     return app  

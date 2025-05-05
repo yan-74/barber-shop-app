@@ -2,7 +2,7 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from models.data_classes import User, Report, Appointment
+from models.data_classes import Product, User, Report, Appointment
 
 bcrypt = Bcrypt()
 class Database:
@@ -291,5 +291,43 @@ class Database:
                 WHERE table_name = 'users';
             """)
             print("📋 Found 'users' table in:", curr.fetchall())
+
+    def get_products(self):
+        try:
+            qry ="SELECT * FROM products"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                products = []
+                for row in res:
+                    product = Product(
+                        product_id=row[0],
+                        name=row[1],
+                        description=row[2],
+                        price=row[3]
+                    )
+                    products.append(product)
+                return products
+        except Exception as e:
+            print(f"Error fetching reports: {e}")
+            return []
+    
+    def get_product_by_id(self, product_id):
+        try:
+            qry = "SELECT * FROM products WHERE product_id = %s"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry, (product_id,))
+                row = curr.fetchone()
+                if row is None:
+                    return None
+                return Product(
+                    product_id=row[0],
+                    name=row[1],
+                    description=row[2],
+                    price=row[3]
+                ) 
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
 
 db = Database()
