@@ -277,6 +277,23 @@ class Database:
             print(f"Error fetching report: {e}")
             return None
         
+    def edit_appointment(self, new_professional_id, new_appointment_date, new_time_slot, new_status, appointment_id):
+        try:
+            qry = """
+                UPDATE appointments
+                SET professional_id = %s,
+                    appointment_date = %s,
+                    time_slot = %s,
+                    status = %s
+                WHERE appointment_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (new_professional_id, new_appointment_date, new_time_slot, new_status, appointment_id))
+                
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+        
     def debug_connection_info(self):
         with self.__connection.cursor() as curr:
             curr.execute("SELECT current_database(), current_user;")
