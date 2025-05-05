@@ -29,13 +29,19 @@ def user_details(id):
         user = db.get_user_by_id(id)
         context.update({'name': user.get_name(), 'address': user.get_address(), 'email': user.get_email(), 
                         'phone': user.get_phone(), 'access_lvl': user.get_access_lvl(), 'role': user.get_user_role()})
+        
+    if request.method == 'POST':
+        if admin_panel.data['delete_button'] == True:
+            return redirect(url_for('admin.delete_user', id = id))
     return render_template('user_details.html', context=context , admin_panel=admin_panel)
 
 # User Admin Controls
-@admin_bp.route('/delete_user')
+@admin_bp.route('/delete_user/<int:id>')
 @accesslvl_required(2)
 def delete_user(id):
-    pass
+    '''This function deletes a user base off id and redirects to the user dashboard'''
+    db.delete_user(id)
+    return redirect(url_for('admin.user_dashboard'))
 
 @admin_bp.route('/warn_user')
 @accesslvl_required(2)
