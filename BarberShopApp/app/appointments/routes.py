@@ -1,10 +1,11 @@
 from flask import render_template, abort, flash, redirect, url_for
 from flask_login import login_required, current_user
 from .forms import *
+from app.reports.forms import ReportsForm
 from models.database import db
-from models.data_classes import Appointment, User
+from models.data_classes import Appointment, User, Report
 from app.appointments import appointments_bp
-from datetime import date
+from datetime import date, datetime
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
 def list_appointments():
@@ -71,6 +72,8 @@ def appointment_detail(appointment_id):
         (p.get_id(), p.get_name()) for p in professionals
         ]
 
+        reports_form = ReportsForm()
+
         appointment = db.get_appointment(appointment_id)
 
         if edit_form.validate_on_submit():
@@ -86,15 +89,35 @@ def appointment_detail(appointment_id):
 
             except Exception as e:
                 flash(f"Error: {e}", 'danger')
+
+        if reports_form.validate_on_submit():
+            try:
+                new_report = Report(
+                    appointment_id=appointment_id,
+                    date=datetime.utcnow().date(),
+                    title=reports_form.title.data,
+                    feedback=reports_form.feedback.data,
+                    score=int(reports_form.score.data)
+                )
+                db.add_report(new_report)
+                flash('Review successfully submitted!', 'success')
+                return redirect(url_for('report.list_reports'))
+            
+            except ValueError as e:
+                flash(str(e), 'danger')
+
+            except Exception as e:
+                flash(f"Error: {e}", 'danger')
         
         if appointment:
             appointment_client = db.get_user_by_id(appointment.client_id)
             appointment_professional = db.get_user_by_id(appointment.professional_id)
 
-            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form)
+            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
+        
         
 def get_professionals():
     professionals = []

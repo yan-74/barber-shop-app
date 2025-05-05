@@ -18,9 +18,12 @@
         <div class="helpful-section">
             <div class="thumb-buttons">
                 <button class="helpful-btn" id="edit_button">Edit Appointment</button>
+                <button class="helpful-btn" id="review_button">Leave a Review</button>
             </div>
         </div>
     </div>
+
+    <!--FORM FOR EDITING AN APPOINTMENT-->
 
     {% from "_form_error_handler.html" import render_field %}
 
@@ -47,6 +50,32 @@
 
         <div class="form-group">
             {{ render_field(edit_form.submit, additional_classes="btn") }}
+        </div>
+    </form>
+
+    <!--FORM FOR CREATING A REVIEW-->
+
+    {% from "_form_error_handler.html" import render_field %}
+
+    <form method="POST" id="review_form" novalidate>
+        {{ reports_form.hidden_tag() }}
+
+        <h2 class="header">Review our services</h1>
+
+        <div class="form-group">
+            {{ render_field(reports_form.title) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(reports_form.score) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(reports_form.feedback) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(reports_form.submit, additional_classes="btn") }}
         </div>
     </form>
 
