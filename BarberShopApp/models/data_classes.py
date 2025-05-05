@@ -28,7 +28,7 @@ class Appointment:
         
 # user class
 class User(UserMixin):
-    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role):
+    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked):
         self.__user_id = user_id
         self.__name = name
         self.__phone = phone
@@ -39,6 +39,7 @@ class User(UserMixin):
         self.__password = password
         self.__access_lvl = access_lvl
         self.__user_role = user_role
+        self.__is_blocked = is_blocked
 
     def __str__(self):
         return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
@@ -72,3 +73,6 @@ class User(UserMixin):
     
     def get_user_role(self):
         return self.__user_role
+    
+    def get_is_blocked(self):
+        return self.__is_blocked
