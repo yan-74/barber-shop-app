@@ -33,6 +33,9 @@ def user_details(id):
     if request.method == 'POST':
         if admin_panel.data['delete_button'] == True:
             return redirect(url_for('admin.delete_user', id = id))
+        elif admin_panel.data['block_button'] == True:
+             return redirect(url_for('admin.block_user', id = id))
+
     return render_template('user_details.html', context=context , admin_panel=admin_panel)
 
 # User Admin Controls
@@ -49,7 +52,10 @@ def delete_user(id):
 def warn_user(id):
     pass
 
-@admin_bp.route('/block_user')
+@admin_bp.route('/block_user<int:id>')
 @accesslvl_required(2)
 def block_user(id):
-    pass
+    '''This function blocks a user based off user ID'''
+    db.block_user(id)
+    flash(f'User: {id} has been blocked')
+    return redirect(url_for('admin.user_details', id=id))
