@@ -299,4 +299,10 @@ class Database:
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
 
+    def block_user(self, id):
+        '''Updates the is_blocking column in the db to true'''
+        qry = 'UPDATE users SET is_blocked = TRUE WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
 db = Database()
