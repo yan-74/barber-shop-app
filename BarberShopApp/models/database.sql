@@ -16,7 +16,8 @@ CREATE TABLE users(
     DESCRIPTION TEXT,
     ACCESS_LVL INTEGER, -- 1=admin_appoint, 2=admin_user, 3=members (superuser can access everything)
     USER_ROLE TEXT, --i.e: Client or professional or admin
-    IS_BLOCKED BOOLEAN
+    IS_BLOCKED BOOLEAN,
+    NUM_OF_WARNS INTEGER
 );
 
 CREATE TABLE appointments(
