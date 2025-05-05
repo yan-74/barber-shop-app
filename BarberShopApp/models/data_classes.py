@@ -80,3 +80,31 @@ class User(UserMixin):
 
     def get_num_of_warns(self):
         return self.__num_of_warns
+
+
+class Log:
+    def __init__(self, user_id, user_name, date, description, user_access_lvl, log_id=None):
+        self.log_id = log_id
+        self.user_id = user_id
+        self.user_name = user_name
+        self.date = date
+        self.description = description
+        self.user_access_lvl = user_access_lvl
+    
+    def get_user_id(self):
+        return self.user_id
+    
+    def get_user_name(self):
+        return self.user_name
+    
+    def get_date(self):
+        return self.date
+    
+    def get_description(self):
+        return self.description
+    
+    def get_user_access_lvl(self):
+        return self.user_access_lvl
+    
+    def get_log_id(self):
+        return self.log_id

@@ -4,11 +4,15 @@ from .forms import *
 from models.database import db
 from models.data_classes import Appointment, User
 from app.appointments import appointments_bp
+from datetime import date
 
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
 def list_appointments():
     '''renders all appointments'''
     appointments = db.get_appointments()
+    for app in appointments:
+        if app.appointment_date < date.today():
+            app.status = False
     return render_template('appointments.html', appointments=appointments)
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
@@ -18,6 +22,8 @@ def list_my_appointments():
     appointments = db.get_appointments()
     my_appointments = []
     for app in appointments:
+        if app.appointment_date < date.today():
+            app.status = False
         if app.client_id == current_user.get_id():
             my_appointments.append(app)
 
@@ -26,12 +32,8 @@ def list_my_appointments():
 @appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
 @login_required
 def create_appointment():
-    professionals = []
-    users = db.get_all_users()
-    for u in users:
-        if u.get_user_role() == "Professional":
-            professionals.append(u)
-    
+    '''renders page for creating an appointment, gets all professionals and sets them as choices for form field'''
+    professionals=get_professionals()
     form = AppointmentForm()
     #set choices for professional_id field
     form.professional_id.choices = [
@@ -48,7 +50,7 @@ def create_appointment():
                 status=True #status of new appointment is set to open
             )
             db.add_appointment(new_appointment)
-            flash(f'Appointment successfully created!', 'success')
+            flash(f'Appointment {new_appointment.appointment_id} successfully created!', 'success')
             return redirect(url_for('appointment.list_appointments'))
         
         except ValueError as e:
@@ -59,15 +61,45 @@ def create_appointment():
 
     return render_template('new_appointment.html', form=form)
 
-@appointments_bp.route('/appointments/<int:appointment_id>', methods=['GET'])
+@appointments_bp.route('/appointments/<int:appointment_id>', methods=['GET', 'POST'])
 def appointment_detail(appointment_id):
+        '''renders page for a specific appointment, form shows up for editing that appointment'''
+        professionals=get_professionals()
+        
+        edit_form = EditAppointmentForm()
+        edit_form.professional_id.choices = [
+        (p.get_id(), p.get_name()) for p in professionals
+        ]
+
         appointment = db.get_appointment(appointment_id)
+
+        if edit_form.validate_on_submit():
+            try:
+                status_value = edit_form.status.data == 'True'
+                db.edit_appointment(edit_form.professional_id.data, 
+                                    edit_form.appointment_date.data, 
+                                    edit_form.time_slot.data, 
+                                    status_value, 
+                                    appointment_id)
+                flash(f'Appointment {appointment_id} successfully edited!', 'success')
+                return redirect(url_for('appointment.list_appointments'))
+
+            except Exception as e:
+                flash(f"Error: {e}", 'danger')
         
         if appointment:
             appointment_client = db.get_user_by_id(appointment.client_id)
             appointment_professional = db.get_user_by_id(appointment.professional_id)
 
-            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional)
+            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
+        
+def get_professionals():
+    professionals = []
+    users = db.get_all_users()
+    for u in users:
+        if u.get_user_role() == "Professional":
+            professionals.append(u)
+    return professionals
