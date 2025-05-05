@@ -1,4 +1,4 @@
-from flask import render_template, abort, flash, redirect, url_for
+from flask import render_template, abort, flash, redirect, url_for, request
 from models.database import db
 from flask_login import current_user
 from models.data_classes import User
@@ -30,3 +30,19 @@ def user_details(id):
         context.update({'name': user.get_name(), 'address': user.get_address(), 'email': user.get_email(), 
                         'phone': user.get_phone(), 'access_lvl': user.get_access_lvl(), 'role': user.get_user_role()})
     return render_template('user_details.html', context=context , admin_panel=admin_panel)
+
+# User Admin Controls
+@admin_bp.route('/delete_user')
+@accesslvl_required(2)
+def delete_user(id):
+    pass
+
+@admin_bp.route('/warn_user')
+@accesslvl_required(2)
+def warn_user(id):
+    pass
+
+@admin_bp.route('/block_user')
+@accesslvl_required(2)
+def block_user(id):
+    pass
