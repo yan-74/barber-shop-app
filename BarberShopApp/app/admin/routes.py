@@ -28,13 +28,15 @@ def user_details(id):
     if db.get_user_by_id(id) != None:
         user = db.get_user_by_id(id)
         context.update({'name': user.get_name(), 'address': user.get_address(), 'email': user.get_email(), 'phone': user.get_phone(), 
-                        'access_lvl': user.get_access_lvl(), 'role': user.get_user_role(), 'is_blocked': user.get_is_blocked()})
+                        'access_lvl': user.get_access_lvl(), 'role': user.get_user_role(), 'is_blocked': user.get_is_blocked(), 'warnings': user.get_num_of_warns()})
         
     if request.method == 'POST':
         if admin_panel.data['delete_button'] == True:
             return redirect(url_for('admin.delete_user', id = id))
         elif admin_panel.data['block_button'] == True:
              return redirect(url_for('admin.block_user', id = id))
+        elif admin_panel.data['warn_button'] == True:
+             return redirect(url_for('admin.warn_user', id = id))
 
     return render_template('user_details.html', context=context , admin_panel=admin_panel)
 
@@ -47,10 +49,12 @@ def delete_user(id):
     flash(f'User: {id} has been deleted')
     return redirect(url_for('admin.user_dashboard'))
 
-@admin_bp.route('/warn_user')
+@admin_bp.route('/warn_user/<int:id>')
 @accesslvl_required(2)
 def warn_user(id):
-    pass
+    db.add_warn_to_user(id)
+    flash(f'User: {id} has been given a warning')
+    return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/block_user<int:id>')
 @accesslvl_required(2)
