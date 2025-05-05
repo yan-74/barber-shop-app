@@ -80,7 +80,7 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
             return new_user
 
         
@@ -92,8 +92,8 @@ class Database:
             curr.execute(qry)
             users_list = curr.fetchall()
             for user_column in users_list:
-                users_obj_list.append(User(user_column[0], user_column[1], user_column[2], user_column[3], user_column[4], 
-                                           user_column[5], user_column[6], user_column[7], user_column[8], user_column[9], user_column[10]))
+                users_obj_list.append(User(user_column[0], user_column[1], user_column[2], user_column[3], user_column[4], user_column[5], 
+                                           user_column[6], user_column[7], user_column[8], user_column[9], user_column[10], user_column[11]))
             return users_obj_list
 
         
@@ -104,7 +104,7 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
 
 
     def verify_password(self, email, password):
@@ -121,8 +121,8 @@ class Database:
             hashed_password = bcrypt.generate_password_hash(user.get_password(), rounds=12).decode('utf-8')
             
             query = """
-                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked, num_of_warns)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
             with self.__connection.cursor() as curr:
                 curr.execute(query, (
@@ -135,7 +135,8 @@ class Database:
                     user.get_description(),
                     user.get_access_lvl(),
                     user.get_user_role(),
-                    user.get_is_blocked()
+                    user.get_is_blocked(),
+                    user.get_num_of_warns()
                 ))
                 return True
         except Exception as e:
