@@ -1,1 +1,21 @@
 {% extends "base.html" %}
+
+{% block root %}
+<script src="{{ url_for('main.static', filename='js/form-utils.js') }}"></script>
+
+<div class="single-report-wrapper">
+
+    <h1 class="header-single-rep">Appointment #{{ appointment.appointment_id }}:</h1>
+
+    <div class="single-report-card">
+        <p><strong>Client:</strong> {{ client }} </p>
+        <p><strong>Professional:</strong> {{ professional }}</p>
+        <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+        <p><strong>Time Slot:</strong> {{ appointment.time_slot }}</p>
+        <p><strong>Status:</strong> {{ appointment.status }}</p>
+        <hr>
+
+    </div>
+
+</div>
+{% endblock %}
