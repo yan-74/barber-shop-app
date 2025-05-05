@@ -305,5 +305,11 @@ class Database:
         qry = 'UPDATE users SET is_blocked = TRUE WHERE user_id = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
+    
+    def add_warn_to_user(self, id):
+        '''Increments the num_of_users column for the specific user by 1'''
+        qry = 'UPDATE users SET num_of_warns = num_of_warns + 1 WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
 
 db = Database()
