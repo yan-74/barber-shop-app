@@ -41,6 +41,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
+    flash(f'User: {id} has been deleted')
     return redirect(url_for('admin.user_dashboard'))
 
 @admin_bp.route('/warn_user')
