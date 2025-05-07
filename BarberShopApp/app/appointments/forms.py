@@ -3,15 +3,12 @@ from wtforms import SelectField, validators, SubmitField
 from wtforms.validators import DataRequired, ValidationError, InputRequired
 from wtforms.fields import DateField
 from datetime import date
-
-def validate_date_field(form, field):
-    if field.data < date.today():
-        raise ValidationError ("The date cannot be in the past!")
     
 class AppointmentForm(FlaskForm):
     '''Class that represents a appointment form to be used by a member'''
     # Status is open on appointment creation
-    appointment_date = DateField('Appointment Date', format='%Y-%m-%d',validators=[DataRequired(), validate_date_field])
+    # Set default value to today's date
+    appointment_date = DateField('Appointment Date', format='%Y-%m-%d', default=date.today, validators=[InputRequired()], render_kw={"min": date.today().strftime('%Y-%m-%d')})
     time_slot = SelectField('Time Slot', choices=[
         ('10:00-11:00', '10:00-11:00'), ('11:00-12:00', '11:00-12:00'), ('12:00-13:00', '12:00-13:00'), ('13:00-14:00', '13:00-14:00'),
         ('14:00-15:00', '14:00-15:00'), ('15:00-16:00', '15:00-16:00'), ('16:00-17:00', '16:00-17:00'), ('17:00-18:00', '17:00-18:00'), ('18:00-19:00', '18:00-19:00')
@@ -23,7 +20,7 @@ class AppointmentForm(FlaskForm):
 class EditAppointmentForm(AppointmentForm):
     '''Class that represents a form to edit a specific appointment'''
     # HAVE TO RETYPE FORM FIELDS TO CHANGE TEXT OF SUBMIT BUTTON LOL
-    appointment_date = DateField('Appointment Date', format='%Y-%m-%d', validators=[validate_date_field])
+    appointment_date = DateField('Appointment Date', format='%Y-%m-%d', validators=[InputRequired()], render_kw={"min": date.today().strftime('%Y-%m-%d')})
     time_slot = SelectField('Time Slot', choices=[
         ('10:00-11:00', '10:00-11:00'), ('11:00-12:00', '11:00-12:00'), ('12:00-13:00', '12:00-13:00'), ('13:00-14:00', '13:00-14:00'),
         ('14:00-15:00', '14:00-15:00'), ('15:00-16:00', '15:00-16:00'), ('16:00-17:00', '16:00-17:00'), ('17:00-18:00', '17:00-18:00'), ('18:00-19:00', '18:00-19:00')

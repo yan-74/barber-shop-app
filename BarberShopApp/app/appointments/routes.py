@@ -1,4 +1,4 @@
-from flask import render_template, abort, flash, redirect, url_for
+from flask import render_template, abort, flash, redirect, url_for, request
 from flask_login import login_required, current_user
 from .forms import *
 from app.reports.forms import ReportsForm
@@ -52,7 +52,7 @@ def create_appointment():
             )
             db.add_appointment(new_appointment)
             flash(f'Appointment {new_appointment.appointment_id} successfully created!', 'success')
-            return redirect(url_for('appointment.list_appointments'))
+            return redirect(url_for('appointment.my_appointments'))
         
         except ValueError as e:
             flash(str(e), 'danger')
@@ -66,15 +66,26 @@ def create_appointment():
 def appointment_detail(appointment_id):
         '''renders page for a specific appointment, form shows up for editing that appointment'''
         professionals=get_professionals()
-        
-        edit_form = EditAppointmentForm()
-        edit_form.professional_id.choices = [
-        (p.get_id(), p.get_name()) for p in professionals
-        ]
 
         reports_form = ReportsForm()
 
         appointment = db.get_appointment(appointment_id)
+
+        edit_form = EditAppointmentForm()
+        edit_form.professional_id.choices = [
+        (p.get_id(), p.get_name()) for p in professionals
+        ]
+        #set default of date field to the date of the appointment
+        edit_form.appointment_date.default = appointment.appointment_date
+
+        #ensures default values populate the fields
+        if request.method == 'GET':
+            edit_form.process()
+
+        #CHECK IF APPOINTMENT STATUS IS CLOSED, IF IT IS THEN REPORT BUTTON BECOMES AVAILABLE
+        can_make = False
+        if appointment.status == False:
+            can_make = True
 
         if edit_form.validate_on_submit():
             try:
@@ -85,7 +96,7 @@ def appointment_detail(appointment_id):
                                     status_value, 
                                     appointment_id)
                 flash(f'Appointment {appointment_id} successfully edited!', 'success')
-                return redirect(url_for('appointment.list_appointments'))
+                return redirect(url_for('appointment.my_appointments'))
 
             except Exception as e:
                 flash(f"Error: {e}", 'danger')
@@ -113,7 +124,7 @@ def appointment_detail(appointment_id):
             appointment_client = db.get_user_by_id(appointment.client_id)
             appointment_professional = db.get_user_by_id(appointment.professional_id)
 
-            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form)
+            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form, can_make=can_make)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
