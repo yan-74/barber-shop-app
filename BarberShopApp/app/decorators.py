@@ -13,6 +13,6 @@ def accesslvl_required(required_lvl):
                     abort(403, f'Access Denied, this page requires level {required_lvl} access')
             else:
                 abort(401, 'You must be a logged in user with the correct access permission to access this page')
-            return func()
+            return func(*args,**kwargs)
         return wrapper
     return decorator

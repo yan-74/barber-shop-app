@@ -32,7 +32,7 @@ def logout():
 def register():
     form = RegisterationClientForm()
     if form.validate_on_submit():
-        new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client")
+        new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client", False, 0)
         if db.add_user(new_client):
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))
@@ -44,7 +44,7 @@ def register():
 def register_professional():
     form = RegisterationProfessionalForm()
     if form.validate_on_submit():
-        new_professional = User(None, form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, 3, "Professional")
+        new_professional = User(None, form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, 3, "Professional", False, 0)
         if db.add_user(new_professional):
             flash('Registeration successfull, please login', 'success')
             return redirect(url_for('auth.login'))

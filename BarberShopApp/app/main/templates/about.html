@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block root %}
+    <link href = "{{ url_for('main.static', filename='styles/about.css') }}" rel = "stylesheet">
+    <section id="about">
+        <div id="about-header">
+            <h1> About Us</h1>
+        </div>
+        <div id="about-wrapper">
+            <h1> Our Team </h1>
+            <p> We are a small team of independent developers who launched this project as an initiative to support local businesses and barbers!</p>
+            <p> Our startup is in an active stage of development. We strive to make the platform convenient, trasparent, and useful for both clients and professionals.</p>
+            <p> We are constantly improving the service, adding new features and are open to any feedback.</p>
+            <p> Together, we are making the industry more freer, more beautiful and more accessible.</p>
+        </div>
+    </section>
+
+    <section id="stats">
+        <h2>Our achievements</h2>
+        <div class="wrapper"> 
+            <div class="container">
+                <i class = "fas fa-user-check"> </i>
+                <span class="num" data-val="200">000</span>
+                <span class="text">Registered Barbers</span>
+            </div>
+            
+            <div class="container">
+                <i class = "fas fa-smile-beam"> </i>
+                <span class="num" data-val="500">000</span>
+                <span class="text">Satisfied Customers</span>
+            </div>
+
+            <div class="container">
+                <i class = "fas fa-star"> </i>
+                <span class="num" data-val="4">0</span> 
+                <span class="text">Average Rating of Barbers</span>
+            </div>
+
+            <div class="container">
+                <i class = "fas fa-cut"> </i>
+                <span class="num" data-val="800">000</span>
+                <span class="text">Haircuts Done</span>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="faq-container">
+        <h1> Frequently asked question</h1>
+        <div class="faq-item">
+            <div class="faq-question"> How to choose a barber?</div>
+            <div class="faq-answer">
+                You can view reviews, ratings and photos of work to choose the specialist who suits you best.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">How to make an appointment with a barber?</div>
+            <div class="faq-answer">
+                To make an appointment, simply select a barber, choose a free time and confirm the appointment.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question"> How to pay for services? </div>
+            <div class="faq-answer">
+                The payment method is entirely up to you. However, we recommend discussing this with your barber in advance, as our platform is not responsible for the payment of services.
+            </div>
+        </div>
+
+    <script>
+        //Simple script created to implement responsive number counting animation
+        function count(element){
+            let interval = 5000;
+            let startValue = 0;
+            let endValue = parseInt(element.getAttribute("data-val"));
+            let duration = Math.floor(interval / endValue);
+            let counter = setInterval(function () {
+                startValue += 1;
+                element.textContent = startValue;
+                if(startValue >= endValue){
+                    clearInterval(counter);
+                }
+            }, duration)
+        }
+
+        //reference https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+        function handleIntersect(entries, observer){
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    const numElem = entry.target.querySelector('.num');
+                    count(numElem);
+                    observer.unobserve(entry.target);
+                }
+            })
+        }
+        let observer = new IntersectionObserver(handleIntersect, {threshold: 1.0});
+
+        let elements = document.querySelectorAll('.container'); 
+
+        elements.forEach(element => {
+            observer.observe(element);
+        })
+    </script>
+    <script>
+        document.querySelectorAll(".faq-question").forEach((question) => {
+            question.addEventListener("click", () => {
+                const answer = question.nextElementSibling; //Note: nextElementSibling returns the next element in the same tree level
+                document.querySelectorAll(".faq-answer").forEach((a) => {
+                    if (a !== answer) a.style.display = "none";
+                });
+                answer.style.display = answer.style.display === "block" ? "none" : "block";
+            });
+        });
+    </script>
+{% endblock %}

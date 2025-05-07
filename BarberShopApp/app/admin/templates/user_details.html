@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %} <title> User#: {{id}} Details Page </title> {% endblock %}
+{% block title %} <title> User #: {{context['id']}} Details Page </title> {% endblock %}
 
 {% block root %} 
-    <section>
-        <h1> User#: {{id}} </h1>
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <section class="detail_info">
+        <h1> User #: {{context['id']}} </h1>
         <table>
             <tr>
                 <th> Full Name: </th>
@@ -30,6 +31,22 @@
                 <th> User Role: </th>
                 <td> {{ context['role'] }} </td>
             </tr>
+            <tr>
+                <th> Is Blocked?: </th>
+                <td> {{ context['is_blocked'] }} </td>
+            </tr>
+            <tr>
+                <th> Warnings: </th>
+                <td> {{ context['warnings'] }} </td>
+            </tr>
         </table>
+    </section>
+
+    <section class="admin_controls">
+        <form method="post">
+            <div class="admin_button"> {{ admin_panel.warn_button() }} </div>
+            <div class="admin_button"> {{ admin_panel.block_button() }} </div>
+            <div class="admin_button"> {{ admin_panel.delete_button() }} </div>
+        </form>
     </section>
 {% endblock %}
