@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{%title%}Products{%endblock%}
+
+{%block root%}
+    <h1 class = "header">Products</h1>
+
+    <div class="reports-wrapper">
+        {% if current_user.is client %}
+        {% for product in products %}
+        <a href="{{ url_for('product.product_detail', product_id=product.product_id) }}" class="report-link">
+            <div class="report-card"> 
+                <h3>ID: {{ product.product_id }}</h3>
+                <p><strong>Name:</strong> {{ product.name }}</p>
+                <p><strong>Price:</strong> {{ product.price }}</p>
+                <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+            </div>
+        </a>
+
+        
+        {% else %}
+            <p>No products yet.</p>
+        {% endfor %}
+
+        {% if current_user.is_admin %}
+            {% for product in products %}
+            <a href="{{ url_for('product.product_detail', product_id=product.product_id) }}" class="report-link">
+                <div class="report-card"> 
+                    <h3>ID: {{ product.product_id }}</h3>
+                    <p><strong>Name:</strong> {{ product.name }}</p>
+                    <p><strong>Price:</strong> {{ product.price }}</p>
+                    <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+                </div>
+            </a>
+            <button> Delete Product </button>
+            
+            {% else %}
+                <p>No products yet.</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if current_user.is_admin %}
+            <a href="{{ url_for('product.add_product') }}" class="report-link">
+                <div class="report-card"> 
+                    <h3>Add Product</h3>
+                </div>
+            </a>
+        {% endif %}
+    </div>
+
+{%endblock%}

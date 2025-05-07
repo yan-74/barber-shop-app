@@ -329,5 +329,33 @@ class Database:
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
+        
+    def add_product(self, product):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO products (name, price, description, quantity)
+                VALUES (%s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                product.name,
+                product.price,
+                product.description,
+                product.quantity
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
+    
+    def delete_product(self, product_id):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                DELETE FROM products WHERE product_id = %s;
+            """
+            cursor.execute(query, (product_id,))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
 
 db = Database()
