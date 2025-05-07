@@ -14,7 +14,7 @@ def list_appointments():
     for app in appointments:
         if app.appointment_date < date.today():
             app.status = False
-    return render_template('appointments.html', appointments=appointments)
+    return render_template('appointments.html', appointments=appointments, can_edit=False)
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
 @login_required
@@ -28,7 +28,7 @@ def list_my_appointments():
         if app.client_id == current_user.get_id():
             my_appointments.append(app)
 
-    return render_template('appointments.html', appointments=my_appointments)
+    return render_template('appointments.html', appointments=my_appointments, can_edit=True)
 
 @appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
 @login_required

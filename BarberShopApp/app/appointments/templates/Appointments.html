@@ -6,7 +6,10 @@
 
 <div class="reports-wrapper">
     {% for appointment in appointments %}
+    <!--Can only click and view a specific appointment if it is your appointment-->
+    {% if can_edit %} 
     <a href="{{ url_for('appointment.appointment_detail', appointment_id=appointment.appointment_id) }}" class="report-link">
+    {% endif %}
         <div class="report-card"> 
             <h3>ID: {{ appointment.appointment_id }}</h3>
             <p><strong>Client: </strong> {{ appointment.client_id }}</p>
@@ -15,7 +18,9 @@
             <p><strong>Time Slot:</strong> {{ appointment.time_slot }}</p>
             <p><strong>Status:</strong> {{ appointment.status }}</p>
         </div>
+    {% if can_edit %}
     </a>
+    {% endif %}
     
     {% else %}
         <p>No reports yet.</p>
