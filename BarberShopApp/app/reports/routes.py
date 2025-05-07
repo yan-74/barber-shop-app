@@ -4,6 +4,7 @@ from models.database import db
 from models.data_classes import Report
 from app.reports import reports_bp
 from datetime import datetime
+from flask_login import login_required, current_user
 
 @reports_bp.route('/reports', methods=['GET', 'POST'])
 def list_reports():
@@ -21,3 +22,14 @@ def report_detail(report_id):
         return redirect(url_for('report.list_reports'))
 
 
+@reports_bp.route('/my_reports', methods=['GET'])
+@login_required
+def list_my_reports():
+    all_reports = db.get_reports()
+    my_reports = []
+    for report in all_reports:
+        appointment = db.get_appointment(report.appointment_id)
+        if appointment and appointment.client_id == current_user.get_id():
+            my_reports.append(report)
+
+    return render_template('reports.html', reports=my_reports)
