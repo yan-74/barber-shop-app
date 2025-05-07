@@ -20,7 +20,7 @@ def create_app():
     from .appointments.routes import appointments_bp
     from .admin.routes import admin_bp
     from .auth.routes import auth_bp
-    from products.routes import products_bp
+    from .products.routes import products_bp
 
     @login_manager.user_loader
     def load_user(user_id):

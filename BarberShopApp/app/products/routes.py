@@ -3,7 +3,7 @@ from .forms import *
 from models.database import db
 from models.data_classes import Product
 from app.products import products_bp
-from products.forms import ProductForm
+from .forms import ProductForm
 
 @products_bp.route('/products', methods=['GET', 'POST'])
 def list_products():
