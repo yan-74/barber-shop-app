@@ -61,8 +61,13 @@ def warn_user(id):
 @accesslvl_required(2)
 def block_user(id):
     '''This function blocks a user based off user ID'''
-    db.block_user(id)
-    flash(f'User: {id} has been blocked')
+    user = db.get_user_by_id(id)
+    if user.get_is_blocked() == False:
+        db.block_user(id)
+        flash(f'User: {id} has been blocked')
+    else:
+        db.unblock_user(id)
+        flash(f'User: {id} has been unblocked')
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/new_log' )
