@@ -1,0 +1,33 @@
+{%extends "base.html"%}
+
+{%block title%}Add Product{%endblock%}
+
+{%block root%}
+    <h1 class = "header">Add Product</h1>
+
+    {% from "_form_error_handler.html" import render_field %}
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+    
+        <div class="form-group">
+            {{ render_field(form.product_name) }}
+        </div>
+    
+        <div class="form-group">
+            {{ render_field(form.product_price) }}
+        </div>
+    
+        <div class="form-group">
+            {{ render_field(form.product_quantity) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.product_description) }}
+        </div>
+    
+        <div class="form-group">
+            {{ render_field(form.submit, additional_classes="btn") }}
+        </div>
+    </form>
+    
+    {% endblock %}

@@ -2,7 +2,8 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from models.data_classes import Log, User, Report, Appointment
+from models.data_classes import Product, User, Report, Appointment, Log
+
 
 bcrypt = Bcrypt()
 class Database:
@@ -310,6 +311,73 @@ class Database:
                 WHERE table_name = 'users';
             """)
             print("📋 Found 'users' table in:", curr.fetchall())
+
+
+    def get_products(self):
+        try:
+            qry ="SELECT * FROM products"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                products = []
+                for row in res:
+                    product = Product(
+                        product_id=row[0],
+                        name=row[1],
+                        description=row[2],
+                        price=row[3]
+                    )
+                    products.append(product)
+                return products
+        except Exception as e:
+            print(f"Error fetching reports: {e}")
+            return []
+    
+    def get_product_by_id(self, product_id):
+        try:
+            qry = "SELECT * FROM products WHERE product_id = %s"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry, (product_id,))
+                row = curr.fetchone()
+                if row is None:
+                    return None
+                return Product(
+                    product_id=row[0],
+                    name=row[1],
+                    description=row[2],
+                    price=row[3]
+                ) 
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+        
+    def add_product(self, product):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                INSERT INTO products (name, price, description, quantity)
+                VALUES (%s, %s, %s, %s);
+            """
+            cursor.execute(query, (
+                product.name,
+                product.price,
+                product.description,
+                product.quantity
+            ))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
+    
+    def delete_product(self, product_id):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                DELETE FROM products WHERE product_id = %s;
+            """
+            cursor.execute(query, (product_id,))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
 
     def delete_user(self, id):
         '''Deletes a specific user based off the id off the db'''

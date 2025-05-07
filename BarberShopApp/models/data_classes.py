@@ -74,6 +74,7 @@ class User(UserMixin):
     
     def get_user_role(self):
         return self.__user_role
+
     
     def get_is_blocked(self):
         return self.__is_blocked
@@ -108,3 +109,11 @@ class Log:
     
     def get_log_id(self):
         return self.log_id
+
+
+class Product:
+    def __init__(self, name, price, description, product_id=None):
+        self.product_id = product_id
+        self.name = name
+        self.price = price
+        self.description = description
