@@ -40,7 +40,7 @@
                     <ul class="dropdown-content">
                         <li><a href="{{ url_for('report.list_reports') }}"> List Reviews </a></li>
                         {% if current_user.is_authenticated %}
-                        <li><a href="{{ url_for('report.list_reports') }}"> My Reviews</a></li>
+                        <li><a href="{{ url_for('report.list_my_reports') }}"> My Reviews</a></li>
                 {% endif %}
                     </ul>
                 </li>
