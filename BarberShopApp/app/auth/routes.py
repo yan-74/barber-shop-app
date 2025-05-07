@@ -12,7 +12,9 @@ def login():
     form = LoginForm()
     if form.validate_on_submit():
         user = db.get_user(form.email.data)
-        if user and db.verify_password(form.email.data, form.password.data):
+        if user.get_is_blocked() == True:
+            flash('This user is blocked', 'danger')
+        elif user and db.verify_password(form.email.data, form.password.data):
             login_user(user)
             flash('Login successful', 'success')
             return redirect(url_for('main.home'))
