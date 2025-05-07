@@ -1,0 +1,134 @@
+/* about section */
+#about-header{
+    text-align: center;
+    padding: 60px 20px 20px; 
+    background-image: url("../images/backgroundbar.png");
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #D9BC80;
+    font-size: 2.2rem;
+    animation: fadeInUp 1.2s ease-out;
+
+}
+
+
+#about-wrapper{
+    border-top: 1px solid #333;
+    padding-top: 10em;
+    padding-bottom: 10em;
+    flex: 1;
+    color: #ccc;
+    text-align: center;
+    border-bottom: 1px solid #333;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+#about-wrapper h1{
+    color: #D9BC80;
+    font-size: 2.2rem;
+    margin-bottom: 3em;
+    border-bottom: solid 1px #D9BC80;
+    display: inline-block;
+}
+
+#about-wrapper p{
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: large;
+}
+
+
+/* animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* stats section */
+#stats{
+    background-color: #1a1a1a;
+    color: #ccc;
+    padding: 50px 20px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+
+}
+
+#stats h2{
+    font-size: 2.5rem;
+    color: #D9BC80;
+    margin-bottom: 40px;
+}
+
+#stats .wrapper{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding-bottom: 1rem;
+}
+
+#stats .container{
+    background-color: #141414;
+    border: 1px #333;
+    padding: 30px 20px;
+    width: 200px;
+}
+
+#stats .text{
+    font-size: 1rem;
+}
+
+
+/* faq section */
+#faq-container {
+    max-width: 800px; /* max-width because I couldn't make it smaller */
+    padding: 80px 40px;
+    margin: auto;
+}
+
+#faq-container h1{
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    text-align: center;
+    color: #D9BC80;
+}
+
+.faq-item {
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #141414;
+}
+
+.faq-question {
+    font-weight: bold;
+    padding: 15px;
+    cursor: pointer;
+    background-color: #1a1a1a;
+    color: #D9BC80;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background-color: #2a2a2a;
+}
+
+.faq-answer {
+    padding: 20px;
+    display: none;
+    color: #ccc;
+}
