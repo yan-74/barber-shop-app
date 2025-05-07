@@ -3,7 +3,7 @@
 {% block root %}
     <link href = "{{ url_for('main.static', filename='styles/home.css') }}" rel = "stylesheet"> 
     <section id="button-image">
-        <a id="btn" href=""> Make an Appointment </a>
+        <a id="btn" href="{{ url_for('auth.login') }}"> Make an Appointment </a>
     </section>
     <section id ="location-hours"> 
         <h1> Location & Hours</h1>
