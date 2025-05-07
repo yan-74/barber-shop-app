@@ -2,6 +2,7 @@
 DROP TABLE IF EXISTS reports CASCADE;
 DROP TABLE IF EXISTS appointments CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS logs CASCADE;
 
 
 -- CREATE TABLE STATEMENTS
@@ -15,7 +16,9 @@ CREATE TABLE users(
     PASSWORD TEXT,
     DESCRIPTION TEXT,
     ACCESS_LVL INTEGER, -- 1=admin_appoint, 2=admin_user, 3=members (superuser can access everything)
-    USER_ROLE TEXT --i.e: Client or professional or admin
+    USER_ROLE TEXT, --i.e: Client or professional or admin
+    IS_BLOCKED BOOLEAN,
+    NUM_OF_WARNS INTEGER
 );
 
 CREATE TABLE appointments(
@@ -36,10 +39,21 @@ CREATE TABLE reports(
     FEEDBACK TEXT
 );
 
+
 CREATE TABLE products(
     PRODUCT_ID SERIAL PRIMARY KEY,
     NAME VARCHAR,
     PRICE NUMERIC,
     DESCRIPTION TEXT,
     QUANTITY INTEGER
+);
+
+CREATE TABLE logs(
+    LOG_ID SERIAL PRIMARY KEY,
+    USER_ID INTEGER REFERENCES users(USER_ID),
+    USER_NAME TEXT,
+    LOG_DATE DATE,
+    LOG_DESCRIPTION TEXT,
+    USER_ACCESS_LVL INTEGER
+
 );

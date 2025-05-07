@@ -199,3 +199,10 @@ button.btn:hover, input.btn:hover {
     color: #141414;
 }
 
+#edit_form {
+    display: none;
+}
+
+#review_form {
+    display: none;
+}

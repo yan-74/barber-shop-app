@@ -3,7 +3,7 @@
     color: white;
 }
 
-table, h1{
+.admin-block table, .admin-block h1{
     margin-left: auto;
     margin-right: auto;
 }
@@ -12,7 +12,11 @@ table, h1{
     padding: 10px;
 }
 
-h1{
+.detail_info{
+    color: #d9bc80;
+}
+
+.admin-block h1{
     padding-top: 30px;
     text-align: center;
 }
@@ -26,7 +30,11 @@ td, td a{
     text-decoration: none;
 }
 
-td:hover{
+.admin_button{
+    border-style: solid;
+    border-color: transparent;}
+
+.admin_button:hover, td:hover{
     border-color: #a78c52;
     cursor: pointer;
 }

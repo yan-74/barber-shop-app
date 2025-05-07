@@ -2,7 +2,8 @@ import os
 import psycopg2
 from Config import Config 
 from flask_bcrypt import Bcrypt
-from models.data_classes import Product, User, Report, Appointment
+from models.data_classes import Product, User, Report, Appointment, Log
+
 
 bcrypt = Bcrypt()
 class Database:
@@ -80,7 +81,7 @@ class Database:
 
             if res is None:
                 return None
-            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            new_user = User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
             return new_user
 
         
@@ -92,8 +93,8 @@ class Database:
             curr.execute(qry)
             users_list = curr.fetchall()
             for user_column in users_list:
-                users_obj_list.append(User(user_column[0], user_column[1], user_column[2], user_column[3], user_column[4], 
-                                           user_column[5], user_column[6], user_column[7], user_column[8], user_column[9]))
+                users_obj_list.append(User(user_column[0], user_column[1], user_column[2], user_column[3], user_column[4], user_column[5], 
+                                           user_column[6], user_column[7], user_column[8], user_column[9], user_column[10], user_column[11]))
             return users_obj_list
 
         
@@ -104,7 +105,7 @@ class Database:
             res = curr.fetchone()
             if res is None:
                 return None
-            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9])
+            return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
 
 
     def verify_password(self, email, password):
@@ -121,8 +122,8 @@ class Database:
             hashed_password = bcrypt.generate_password_hash(user.get_password(), rounds=12).decode('utf-8')
             
             query = """
-                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s);
+                INSERT INTO users (fullname, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked, num_of_warns)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);
             """
             with self.__connection.cursor() as curr:
                 curr.execute(query, (
@@ -134,7 +135,9 @@ class Database:
                     hashed_password,
                     user.get_description(),
                     user.get_access_lvl(),
-                    user.get_user_role()
+                    user.get_user_role(),
+                    user.get_is_blocked(),
+                    user.get_num_of_warns()
                 ))
                 return True
         except Exception as e:
@@ -277,6 +280,23 @@ class Database:
             print(f"Error fetching report: {e}")
             return None
         
+    def edit_appointment(self, new_professional_id, new_appointment_date, new_time_slot, new_status, appointment_id):
+        try:
+            qry = """
+                UPDATE appointments
+                SET professional_id = %s,
+                    appointment_date = %s,
+                    time_slot = %s,
+                    status = %s
+                WHERE appointment_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (new_professional_id, new_appointment_date, new_time_slot, new_status, appointment_id))
+                
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+        
     def debug_connection_info(self):
         with self.__connection.cursor() as curr:
             curr.execute("SELECT current_database(), current_user;")
@@ -291,6 +311,7 @@ class Database:
                 WHERE table_name = 'users';
             """)
             print("📋 Found 'users' table in:", curr.fetchall())
+
 
     def get_products(self):
         try:
@@ -358,4 +379,79 @@ class Database:
         except Exception as e:
             print(f"Error adding report: {e}")
 
+    def delete_user(self, id):
+        '''Deletes a specific user based off the id off the db'''
+        qry = 'DELETE FROM users WHERE USER_ID = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    def block_user(self, id):
+        '''Updates the is_blocking column in the db to true'''
+        qry = 'UPDATE users SET is_blocked = TRUE WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+    
+    def add_warn_to_user(self, id):
+        '''Increments the num_of_users column for the specific user by 1'''
+        qry = 'UPDATE users SET num_of_warns = num_of_warns + 1 WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    def add_log(self, log):
+        try:
+            with self.__connection.cursor() as curr:
+                qry = "INSERT INTO logs (user_id, user_name, log_date, log_description, user_access_lvl) VALUES (%s, %s, %s, %s, %s);"
+                curr.execute(qry, (
+                    log.get_user_id(),
+                    log.get_user_name(),
+                    log.get_date(),
+                    log.get_description(),
+                    log.get_user_access_lvl()
+                ))
+                self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding log: {e}")
+    
+    def get_logs(self):
+        try:
+            qry = "SELECT * FROM logs;"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry)
+                res = curr.fetchall()
+                logs = []
+                for row in res:
+                    log = Log(
+                        log_id=row[0],
+                        user_id=row[1],
+                        user_name=row[2],
+                        date=row[3],
+                        description=row[4],
+                        user_access_lvl=row[5]
+                    )
+                    logs.append(log)
+                return logs
+        except Exception as e:
+            print(f"Error fetching logs: {e}")
+            return []
+    
+    def get_log_by_id(self, log_id):
+        try:
+            qry = "SELECT * FROM logs WHERE log_id = %s;"
+            with self.__connection.cursor() as curr:
+                curr.execute(qry, (log_id,))
+                res = curr.fetchone()
+                if res == None:
+                    return None
+                return Log(
+                    log_id=res[0],
+                    user_id=res[1],
+                    user_name=res[2],
+                    date=res[3],
+                    description=res[4],
+                    user_access_lvl=res[5]
+                ) 
+        except Exception as e:
+            print(f"Error fetching log: {e}")
+            return None 
+                
 db = Database()
