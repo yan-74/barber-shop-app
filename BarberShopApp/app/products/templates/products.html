@@ -6,7 +6,6 @@
     <h1 class = "header">Products</h1>
 
     <div class="reports-wrapper">
-        {% if current_user.is client %}
         {% for product in products %}
         <a href="{{ url_for('product.product_detail', product_id=product.product_id) }}" class="report-link">
             <div class="report-card"> 
