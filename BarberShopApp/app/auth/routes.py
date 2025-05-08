@@ -12,12 +12,13 @@ def login():
     form = LoginForm()
     if form.validate_on_submit():
         user = db.get_user(form.email.data)
-        if user.get_is_blocked() == True:
-            flash('This user is blocked', 'danger')
-        elif user and db.verify_password(form.email.data, form.password.data):
-            login_user(user)
-            flash('Login successful', 'success')
-            return redirect(url_for('main.home'))
+        if user:
+            if user.get_is_blocked() == True or user.get_num_of_warns() >= 3:
+                flash('This user is blocked', 'danger')
+            elif db.verify_password(form.email.data, form.password.data):
+                login_user(user)
+                flash('Login successful', 'success')
+                return redirect(url_for('main.home'))
         else:
             flash('Invalid credentials.', 'danger')
     return render_template('Login.html', form=form)
@@ -36,7 +37,7 @@ def register():
     if form.validate_on_submit():
         new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client", False, 0)
         if db.add_user(new_client):
-            flash('Registeration successfull, please login', 'success')
+            flash('Registeration successful, please login', 'success')
             return redirect(url_for('auth.login'))
         else:
             flash('Email already exists', 'danger')
