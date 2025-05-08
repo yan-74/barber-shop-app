@@ -13,7 +13,7 @@ def login():
     if form.validate_on_submit():
         user = db.get_user(form.email.data)
         if user:
-            if user.get_is_blocked() == True or user.get_num_of_warns() >= 3:
+            if user.get_is_blocked() == True:
                 flash('This user is blocked', 'danger')
             elif db.verify_password(form.email.data, form.password.data):
                 login_user(user)

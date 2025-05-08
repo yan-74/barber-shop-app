@@ -54,7 +54,11 @@ def delete_user(id):
 @accesslvl_required(2)
 def warn_user(id):
     db.add_warn_to_user(id)
+    user = db.get_user_by_id(id)
     flash(f'User: {id} has been given a warning')
+
+    if user.get_num_of_warns() > 2:
+        db.block_user(id)
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/block_user<int:id>')
@@ -67,6 +71,7 @@ def block_user(id):
         flash(f'User: {id} has been blocked')
     else:
         db.unblock_user(id)
+        db.set_warn(id, 0) #Sets warns back to 0 on unblock
         flash(f'User: {id} has been unblocked')
     return redirect(url_for('admin.user_details', id=id))
 
