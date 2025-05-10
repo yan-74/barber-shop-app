@@ -5,7 +5,7 @@ from flask_login import current_user
 from models.data_classes import Log, User
 from app.admin import admin_bp
 from app.decorators import accesslvl_required
-from .forms import AdminPanel
+from .forms import *
 
 @admin_bp.route('/user_dashboard')
 @accesslvl_required(2)
@@ -64,6 +64,44 @@ def block_user(id):
     db.block_user(id)
     flash(f'User: {id} has been blocked')
     return redirect(url_for('admin.user_details', id=id))
+
+@admin_bp.route('/profile/<int:user_id>', methods=['GET', 'POST'])
+@accesslvl_required(2)
+def admin_edit_profile(user_id):
+    user_to_edit = db.get_user_by_id(user_id)
+    if not user_to_edit:
+        flash("User not found.", "danger")
+        return redirect(url_for('admin.user_dashboard'))
+
+    if request.method == 'POST':
+        form = ProfileForm()
+    else:
+        form = ProfileForm(data={
+            'name': user_to_edit.get_name(),
+            'email': user_to_edit.get_email(),
+            'phone': user_to_edit.get_phone(),
+            'address': user_to_edit.get_address(),
+            'pay_rate': user_to_edit.get_pay_rate(),
+            'description': user_to_edit.get_description()
+        })
+
+    if form.validate_on_submit():
+        user_to_edit.set_phone(form.phone.data)
+        user_to_edit.set_address(form.address.data)
+        user_to_edit.set_email(form.email.data)
+        user_to_edit.set_description(form.description.data)
+
+        if user_to_edit.get_user_role() == "Professional":
+            if form.pay_rate.data is not None:
+                user_to_edit.set_pay_rate(float(form.pay_rate.data))
+
+
+        db.update_user(user_to_edit)
+        flash('User profile updated!', 'success')
+        return redirect(url_for('admin.admin_edit_profile', user_id=user_id))
+
+    return render_template('profile.html', form=form, user_to_edit=user_to_edit)
+
 
 @admin_bp.route('/new_log' )
 @accesslvl_required(0)

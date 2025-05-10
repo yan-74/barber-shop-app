@@ -2,7 +2,7 @@ import secrets, os
 
 class Config:
     SECRET_KEY = secrets.token_hex(16)
-    DATABASE_HOST = os.environ.get('DATABASE_HOST', 'dc303.dawsoncollege.qc.ca')
+    DATABASE_HOST = os.environ.get('DATABASE_HOST', 'localhost')
     DATABASE_NAME = os.environ.get('DATABASE_NAME', 'prj_grp2_ng')
 
     DATABASE_USER = os.environ.get('DATABASE_USER')

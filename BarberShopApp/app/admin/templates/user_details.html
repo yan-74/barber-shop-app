@@ -44,9 +44,16 @@
 
     <section class="admin_controls">
         <form method="post">
-            <div class="admin_button"> {{ admin_panel.warn_button() }} </div>
-            <div class="admin_button"> {{ admin_panel.block_button() }} </div>
-            <div class="admin_button"> {{ admin_panel.delete_button() }} </div>
+            <div class="admin_button">{{ admin_panel.warn_button() }}</div>
+            <div class="admin_button">{{ admin_panel.block_button() }}</div>
+            <div class="admin_button">{{ admin_panel.delete_button() }}</div>
         </form>
-    </section>
+    
+        <div class="admin_button">
+            <a href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
+        </div>
+        </section>
+    
+
+    
 {% endblock %}
