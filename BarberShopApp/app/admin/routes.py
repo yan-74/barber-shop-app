@@ -47,7 +47,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
-    flash(f'User: {id} has been deleted')
+    flash(f'User: {id} has been deleted', 'success')
     return redirect(url_for('admin.user_dashboard'))
 
 @admin_bp.route('/warn_user/<int:id>')
@@ -55,7 +55,7 @@ def delete_user(id):
 def warn_user(id):
     db.add_warn_to_user(id)
     user = db.get_user_by_id(id)
-    flash(f'User: {id} has been given a warning')
+    flash(f'User: {id} has been given a warning', 'success')
 
     if user.get_num_of_warns() > 2:
         db.block_user(id)
@@ -68,11 +68,11 @@ def block_user(id):
     user = db.get_user_by_id(id)
     if user.get_is_blocked() == False:
         db.block_user(id)
-        flash(f'User: {id} has been blocked')
+        flash(f'User: {id} has been blocked', 'success')
     else:
         db.unblock_user(id)
         db.set_warn(id, 0) #Sets warns back to 0 on unblock
-        flash(f'User: {id} has been unblocked')
+        flash(f'User: {id} has been unblocked', 'success')
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/new_log' )
