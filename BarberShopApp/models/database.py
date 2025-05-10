@@ -325,7 +325,8 @@ class Database:
                         product_id=row[0],
                         name=row[1],
                         description=row[2],
-                        price=row[3]
+                        price=row[3],
+                        quantity=row[4]
                     )
                     products.append(product)
                 return products
@@ -344,8 +345,9 @@ class Database:
                 return Product(
                     product_id=row[0],
                     name=row[1],
-                    description=row[2],
-                    price=row[3]
+                    price=row[2],
+                    description=row[3],
+                    quantity=row[4]
                 ) 
         except Exception as e:
             print(f"Error fetching report: {e}")
@@ -366,7 +368,7 @@ class Database:
             ))
             self.__connection.commit()
         except Exception as e:
-            print(f"Error adding report: {e}")
+            print(f"Error adding product: {e}")
     
     def delete_product(self, product_id):
         try:
@@ -375,6 +377,22 @@ class Database:
                 DELETE FROM products WHERE product_id = %s;
             """
             cursor.execute(query, (product_id,))
+            self.__connection.commit()
+        except Exception as e:
+            print(f"Error adding report: {e}")
+
+    def edit_product(self, new_name, new_price, new_description, new_quantity, product_id):
+        try:
+            cursor = self.get_cursor()
+            query = """
+                UPDATE products
+                SET name = %s,
+                    price = %s,
+                    description = %s,
+                    quantity = %s
+                WHERE product_id = %s;
+            """
+            cursor.execute(query, (new_name, new_price, new_description, new_quantity, product_id))
             self.__connection.commit()
         except Exception as e:
             print(f"Error adding report: {e}")

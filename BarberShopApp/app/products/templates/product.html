@@ -3,8 +3,11 @@
 {%block title%}Product{%endblock%}
 
 {%block root%}
+<script src="{{ url_for('main.static', filename='js/product_edit_form.js') }}"></script>
+ {% if current_user.is_authenticated%}
     <h1 class = "header">{{ product.name }}</h1>
 
+    {% if current_user.get_access_lvl() < 3 %}
     <div class="single-report-wrapper">
         <div class="single-report-card">
             <p><strong>Price:</strong> {{ product.price }}</p>
@@ -13,6 +16,55 @@
 
             <button> Buy Now </button>
         </div>
+        <div class="helpful-section">
+            <div class="thumb-buttons">
+                <button class="helpful-btn" id="edit_button">Edit Product</button>
+            </div>
+        </div>
+        <a href="{{ url_for('product.delete_product', product_id=product.product_id) }}" class="report-link">
+                <div class="report-card"> 
+                    <h3>Delete Product</h3>
+                </div>
+        </a>
     </div>
+    {% from "_form_error_handler.html" import render_field %}
 
+    <form method="POST" id="edit_form" novalidate style="display: none;">
+        {{ form.hidden_tag() }}
+        
+        <h2 class="header">Edit Product: </h2>
+
+        <div class="form-group">
+            {{ render_field(form.product_name) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.product_price) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.product_quantity) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.product_description) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.submit, additional_classes="btn") }}
+        </div>
+    </form>
+
+    {% else %}
+    <div class="single-report-wrapper">
+        <div class="single-report-card">
+            <p><strong>Price:</strong> {{ product.price }}</p>
+            <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+            <p><strong>Description:</strong> {{ product.description }}</p>
+        </div>
+        <button> Buy Now </button>
+    </div>
+    {% endif %}
+
+    {% endif %}
 {%endblock%}
