@@ -1,6 +1,6 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from flask_login import login_required, login_user, logout_user
-from .forms import LoginForm, RegisterationClientForm, RegisterationProfessionalForm
+from flask_login import login_required, login_user, logout_user, current_user
+from .forms import *
 from models.data_classes import User
 from models.database import Database
 from app.auth import auth_bp
@@ -33,12 +33,20 @@ def register():
     form = RegisterationClientForm()
     if form.validate_on_submit():
         new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client", False, 0)
-        if db.add_user(new_client):
-            flash('Registeration successfull, please login', 'success')
+        result = db.add_user(new_client)
+        
+        if result == "success":
+            flash('Registration successful, please login', 'success')
             return redirect(url_for('auth.login'))
+        elif result == "email_exists":
+            flash('An account with this email already exists.', 'danger')
+        elif result == "phone_exists":
+            flash('An account with this phone number already exists.', 'danger')
         else:
-            flash('Email already exists', 'danger')
-    return render_template('Register.html', form = form)
+            flash('Something went wrong during registration.', 'danger')
+
+    return render_template('Register.html', form=form)
+
 
 @auth_bp.route('/RegisterProfessional', methods=['GET', 'POST'])
 def register_professional():
@@ -46,9 +54,37 @@ def register_professional():
     if form.validate_on_submit():
         new_professional = User(None, form.name.data, form.phone.data, form.email.data, form.pay_rate.data, form.address.data, form.password.data, form.description.data, 3, "Professional", False, 0)
         if db.add_user(new_professional):
-            flash('Registeration successfull, please login', 'success')
+            flash('Registeration successful, please login', 'success')
             return redirect(url_for('auth.login'))
         else:
             flash('Email already exists', 'danger')
     return render_template('RegisterProfessional.html', form = form)
 
+@auth_bp.route('/profile', methods=['GET', 'POST'])
+@login_required
+def profile():
+    if request.method == 'POST':
+        form = ProfileForm()
+    else:
+        form = ProfileForm(data={
+            'name': current_user.get_name(),
+            'email': current_user.get_email(),
+            'phone': current_user.get_phone(),
+            'address': current_user.get_address(),
+            'pay_rate': current_user.get_pay_rate(),
+            'description': current_user.get_description()
+        })
+
+    if form.validate_on_submit():
+        current_user.set_name(form.name.data)
+        current_user.set_phone(form.phone.data)
+        current_user.set_address(form.address.data)
+        if current_user.get_user_role() != "client":
+            current_user.set_pay_rate(float(form.pay_rate.data))
+        current_user.set_email(form.email.data)
+        current_user.set_description(form.description.data)
+
+        current_user.update_user()
+        flash('Profile updated!', 'success')
+
+    return render_template('profile.html', form=form)

@@ -9,7 +9,7 @@ def accesslvl_required(required_lvl):
         def wrapper(*args,**kwargs):
             if current_user.is_authenticated:
                 user = db.get_user_by_id(current_user.get_id())
-                if user.get_access_lvl() < required_lvl or user is None:
+                if user is None or (user.get_access_lvl() != 0 and user.get_access_lvl() < required_lvl):
                     abort(403, f'Access Denied, this page requires level {required_lvl} access')
             else:
                 abort(401, 'You must be a logged in user with the correct access permission to access this page')
