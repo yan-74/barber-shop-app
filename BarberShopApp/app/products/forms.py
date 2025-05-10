@@ -11,8 +11,8 @@ class ProductForm(FlaskForm):
     submit = SubmitField('Add Product')
 
 class EditProductForm(ProductForm):
-    product_name = TelField('Product Name')
-    product_price = DecimalField('Product Price', places=2, rounding=decimal.ROUND_HALF_UP)
-    product_quantity = IntegerField('Product Quantity')
-    product_description = TextAreaField('Product Description')
+    product_name = TelField('Product Name', validators=[validators.Optional()])
+    product_price = DecimalField('Product Price', places=2, rounding=decimal.ROUND_HALF_UP, validators=[validators.Optional()])
+    product_quantity = IntegerField('Product Quantity', validators=[validators.Optional()])
+    product_description = TextAreaField('Product Description', validators=[validators.Optional()])
     submit = SubmitField('Edit Product')

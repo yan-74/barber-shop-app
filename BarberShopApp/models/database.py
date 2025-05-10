@@ -324,8 +324,8 @@ class Database:
                     product = Product(
                         product_id=row[0],
                         name=row[1],
-                        description=row[2],
-                        price=row[3],
+                        price=row[2],
+                        description=row[3],
                         quantity=row[4]
                     )
                     products.append(product)
@@ -383,7 +383,6 @@ class Database:
 
     def edit_product(self, new_name, new_price, new_description, new_quantity, product_id):
         try:
-            cursor = self.get_cursor()
             query = """
                 UPDATE products
                 SET name = %s,
@@ -392,10 +391,39 @@ class Database:
                     quantity = %s
                 WHERE product_id = %s;
             """
-            cursor.execute(query, (new_name, new_price, new_description, new_quantity, product_id))
-            self.__connection.commit()
+            with self.db_conn().cursor() as curr:
+                curr.execute(query, (new_name, new_price, new_description, new_quantity, product_id))
+                
         except Exception as e:
-            print(f"Error adding report: {e}")
+            print(f"Error updating product: {e}")
+            return None
+
+    def buy_product(self, product_id):
+        try:
+            cursor = self.get_cursor()
+
+            query1 = """
+                SELECT quantity
+                FROM products
+                WHERE product_id = %s;
+            """
+            cursor.execute(query1, (product_id,))
+            quantity = cursor.fetchone()
+
+            if quantity is None or quantity[0] <= 0:
+                return False
+            else:
+            
+                query2 = """
+                    UPDATE products
+                    SET quantity = quantity - 1
+                    WHERE product_id = %s;
+                """
+                cursor.execute(query2, (product_id,))
+                self.__connection.commit()
+                return True
+        except Exception as e:
+            print(f"Error buying product: {e}")
 
     def delete_user(self, id):
         '''Deletes a specific user based off the id off the db'''

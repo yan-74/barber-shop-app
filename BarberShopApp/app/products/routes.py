@@ -39,19 +39,35 @@ def edit_product(product_id):
         flash("Product not found.", "error")
         return redirect(url_for('product.list_products'))  # or appropriate name
 
-    form = EditProductForm()
+    form = EditProductForm(obj=product)
 
     if form.validate_on_submit():
         try:
-            db.edit_product(form.product_name.data, 
-                            form.product_price.data, 
-                            form.product_description.data, 
-                            form.product_quantity.data, 
-                            product_id)
-            flash(f'Product {product_id} successfully edited!', 'success')
-            return redirect(url_for('products_bp.list_products'))
+            db.edit_product(
+                form.product_name.data or product.name, 
+                form.product_price.data if form.product_price.data is not None else product.price, 
+                form.product_description.data or product.description, 
+                form.product_quantity.data if form.product_quantity.data is not None else product.quantity, 
+                product_id
+            )
+            flash(f'Product successfully edited!', 'success')
+            return redirect(url_for('product.list_products'))
         except Exception as e:
             flash(f"Error: {e}", 'danger')
 
+
     return render_template('./product.html', form=form, product=product)
 
+@products_bp.route('/buy_now/<int:product_id>', methods=['GET', 'POST'])
+def buy_now(product_id):
+    try:
+        result = db.buy_product(product_id)
+        if result == False:
+            flash(f'No product in stock', 'danger')
+            return redirect(url_for('product.list_products'))
+        else:
+            flash(f'Product successfully bought!', 'success')
+    except Exception as e:
+        flash(f"Error: {e}", 'danger')
+
+    return render_template('./buy_screen.html')

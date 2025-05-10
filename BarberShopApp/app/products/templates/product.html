@@ -14,7 +14,13 @@
             <p><strong>Quantity:</strong> {{ product.quantity }}</p>
             <p><strong>Description:</strong> {{ product.description }}</p>
 
-            <button> Buy Now </button>
+            <a href="{{url_for('product.buy_now', product_id=product.product_id)}}">
+            <div class="helpful-section">
+                <div class="thumb-buttons">
+                    <button class ="helpful-btn"> Buy Now </button>
+                </div>
+            </div>
+            </a>
         </div>
         <div class="helpful-section">
             <div class="thumb-buttons">
@@ -62,7 +68,13 @@
             <p><strong>Quantity:</strong> {{ product.quantity }}</p>
             <p><strong>Description:</strong> {{ product.description }}</p>
         </div>
-        <button> Buy Now </button>
+        <a href="{{url_for('product.buy_now', product_id=product.product_id)}}">
+            <div class="helpful-section">
+                <div class="thumb-buttons">
+                    <button class ="helpful-btn"> Buy Now </button>
+                </div>
+            </div>
+        </a>
     </div>
     {% endif %}
 
