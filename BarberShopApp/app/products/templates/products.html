@@ -4,15 +4,16 @@
 
 {%block root%}
     <h1 class = "header">Products</h1>
-
+    {%if current_user.is_authenticated%}
     <div class="reports-wrapper">
+        {% if current_user.get_access_lvl() == 3 %}
         {% for product in products %}
-        <a href="{{ url_for('product.product_detail', product_id=product.product_id) }}" class="report-link">
+        <a href="{{ url_for('product.edit_product', product_id=product.product_id) }}" class="report-link">
             <div class="report-card"> 
-                <h3>ID: {{ product.product_id }}</h3>
-                <p><strong>Name:</strong> {{ product.name }}</p>
+                <h3><strong>Name:</strong> {{ product.name }}</h3>
                 <p><strong>Price:</strong> {{ product.price }}</p>
                 <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+                <p><strong>Description:</strong> {{ product.description }}</p>
             </div>
         </a>
 
@@ -20,25 +21,23 @@
         {% else %}
             <p>No products yet.</p>
         {% endfor %}
-
-        {% if current_user.is_admin %}
-            {% for product in products %}
-            <a href="{{ url_for('product.product_detail', product_id=product.product_id) }}" class="report-link">
-                <div class="report-card"> 
-                    <h3>ID: {{ product.product_id }}</h3>
-                    <p><strong>Name:</strong> {{ product.name }}</p>
-                    <p><strong>Price:</strong> {{ product.price }}</p>
-                    <p><strong>Quantity:</strong> {{ product.quantity }}</p>
-                </div>
-            </a>
-            <button> Delete Product </button>
-            
-            {% else %}
-                <p>No products yet.</p>
-            {% endfor %}
         {% endif %}
 
-        {% if current_user.is_admin %}
+        {% if current_user.get_access_lvl() < 3 %}
+            {% for product in products %}
+            <a href="{{ url_for('product.edit_product', product_id=product.product_id) }}" class="report-link">
+                <div class="report-card"> 
+                    <h3><strong>Name:</strong> {{ product.name }}</h3>
+                    <p><strong>Price:</strong> {{ product.price }}</p>
+                    <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+                    <p><strong>Description:</strong> {{ product.description }}</p>
+                </div>
+            </a>
+            
+            {% else %}
+                <h2>No products yet! Check back in later</h2>
+            {% endfor %}
+
             <a href="{{ url_for('product.add_product') }}" class="report-link">
                 <div class="report-card"> 
                     <h3>Add Product</h3>
@@ -46,5 +45,6 @@
             </a>
         {% endif %}
     </div>
+    {%endif%}
 
 {%endblock%}
