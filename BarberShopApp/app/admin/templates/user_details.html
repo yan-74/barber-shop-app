@@ -45,13 +45,13 @@
 
     <section class="admin_controls">
         <form method="post">
-            <div class="admin_button"> {{ admin_panel.warn_button() }} </div>
+            {{ admin_panel.warn_button(class="admin_button btn") }}
             {% if context['is_blocked'] == False %}
-                <div class="admin_button"> {{ admin_panel.block_button() }} </div>
+                {{ admin_panel.block_button(class="admin_button btn") }}
             {% else %}
-                <div class="admin_button"> {{ admin_panel.block_button(value='UNBLOCK') }} </div>
+                {{ admin_panel.block_button(value='UNBLOCK', class="admin_button btn") }}
             {% endif %}
-            <div class="admin_button"> {{ admin_panel.delete_button() }} </div>
+            {{ admin_panel.delete_button(class="admin_button btn") }}
         </form>
     
         <div class="admin_button">

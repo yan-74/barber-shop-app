@@ -6,11 +6,14 @@ from models.data_classes import Log, User
 from app.admin import admin_bp
 from app.decorators import accesslvl_required
 from .forms import *
+from app.auth.forms import RegisterationClientForm, RegisterationProfessionalForm
+from app.auth.routes import clientRegistration_form_handler, professionalRegistration_form_handler
 
 @admin_bp.route('/user_dashboard')
 @accesslvl_required(2)
 def user_dashboard():
     list_of_users = db.get_all_users()
+
     return render_template("user_dashboard.html", list_of_users=list_of_users)
 
 @admin_bp.route('/appointment_dashboard')
@@ -183,3 +186,37 @@ def log_details(id):
         context.update({'user_id': log.get_user_id(), 'user_name': log.get_user_name(), 'date': log.get_date(), 
                         'description': log.get_description(), 'access_lvl': log.get_user_access_lvl()})
     return render_template('log_details.html', context=context)
+
+@admin_bp.route('/add_client', methods=['GET', 'POST'])
+@accesslvl_required(2)
+def add_client():
+    form = RegisterationClientForm()
+    if form.validate_on_submit():
+        result = clientRegistration_form_handler(form)
+        if result == "success":
+            flash('Added new user!', 'success')
+            return redirect(url_for('admin.user_dashboard'))
+        elif result == "email_exists":
+            flash('An account with this email already exists.', 'danger')
+        elif result == "phone_exists":
+            flash('An account with this phone number already exists.', 'danger')
+        else:
+            flash('Something went trying to add a client.', 'danger')
+    return render_template('Register.html', form=form)
+
+@admin_bp.route('/add_professional', methods=['GET', 'POST'])
+@accesslvl_required(2)
+def add_professional():
+    form = RegisterationProfessionalForm()
+    if form.validate_on_submit():
+        result = professionalRegistration_form_handler(form)
+        if result == "success":
+            flash('Added new user!', 'success')
+            return redirect(url_for('admin.user_dashboard'))
+        elif result == "email_exists":
+            flash('An account with this email already exists.', 'danger')
+        elif result == "phone_exists":
+            flash('An account with this phone number already exists.', 'danger')
+        else:
+            flash('Something went trying to add a client.', 'danger')
+    return render_template('RegisterProfessional.html', form=form)
