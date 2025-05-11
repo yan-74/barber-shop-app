@@ -468,13 +468,24 @@ class Database:
         qry = 'UPDATE users SET is_blocked = TRUE WHERE user_id = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
-    
+
+    def unblock_user(self, id):
+        qry = 'UPDATE users SET is_blocked = FALSE WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
     def add_warn_to_user(self, id):
         '''Increments the num_of_users column for the specific user by 1'''
         qry = 'UPDATE users SET num_of_warns = num_of_warns + 1 WHERE user_id = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
-
+    
+    def set_warn(self, id, amt_of_warns):
+        '''Set the num_of_users column for the specific user'''
+        qry = 'UPDATE users SET num_of_warns = %s WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (amt_of_warns, id))
+    
     def add_log(self, log):
         try:
             with self.__connection.cursor() as curr:
