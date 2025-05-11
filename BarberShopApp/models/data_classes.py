@@ -9,6 +9,12 @@ class Report:
         self.title = title
         self.feedback = feedback
         self.score = score
+    
+    def __str__(self):
+        return f'''
+                ID: {self.report_id}, Appointment: ({self.appointment_id})
+                Date: {self.date}, Title: {self.title}
+                '''
 
 # appointment class
 class Appointment:

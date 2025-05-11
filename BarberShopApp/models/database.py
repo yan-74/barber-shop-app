@@ -86,7 +86,6 @@ class Database:
 
         
     def get_all_users(self):
-        self.debug_connection_info()
         qry = 'SELECT * FROM users'
         users_obj_list = []
         with self.__connection.cursor() as curr:
@@ -245,6 +244,48 @@ class Database:
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
+    
+    def get_reports_by_appointment(self, appointment_id):
+        try:
+            qry = """
+                SELECT report_id, appointment_id, postdate, title, score, feedback
+                FROM reports
+                WHERE appointment_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (appointment_id,))
+                res = curr.fetchall()
+                reports=[]
+                for row in res:
+                    report = Report(
+                        report_id=row[0],
+                        appointment_id=row[1],
+                        date=row[2],
+                        title=row[3],
+                        score=row[4],
+                        feedback=row[5]
+                    )
+                    reports.append(report)
+                return reports
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+
+    def edit_report(self, new_title, new_score, new_feedback, report_id):
+        try:
+            qry = """
+                UPDATE reports
+                SET title = %s,
+                    score = %s,
+                    feedback = %s
+                WHERE report_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (new_title, new_score, new_feedback, report_id))
+                
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
         
 
     def add_appointment(self, appointment):
@@ -328,22 +369,6 @@ class Database:
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
-        
-    def debug_connection_info(self):
-        with self.__connection.cursor() as curr:
-            curr.execute("SELECT current_database(), current_user;")
-            print("🧠 Connected to DB:", curr.fetchone())
-
-            curr.execute("SHOW search_path;")
-            print("🔍 Search path:", curr.fetchone())
-
-            curr.execute("""
-                SELECT table_schema, table_name
-                FROM information_schema.tables
-                WHERE table_name = 'users';
-            """)
-            print("📋 Found 'users' table in:", curr.fetchall())
-
 
     def get_products(self):
         try:
@@ -426,6 +451,18 @@ class Database:
     def add_warn_to_user(self, id):
         '''Increments the num_of_users column for the specific user by 1'''
         qry = 'UPDATE users SET num_of_warns = num_of_warns + 1 WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    def delete_appointment(self, id):
+        '''Deletes a specific appointment based off the id off the db'''
+        qry = 'DELETE FROM appointments WHERE APPOINTMENT_ID = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    def delete_report(self, id):
+        '''Deletes a specific report based off the id off the db'''
+        qry = 'DELETE FROM reports WHERE REPORT_ID = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
 

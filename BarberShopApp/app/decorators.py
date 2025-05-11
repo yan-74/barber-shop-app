@@ -7,6 +7,8 @@ def accesslvl_required(required_lvl):
     def decorator(func):
         @wraps(func)
         def wrapper(*args,**kwargs):
+            print("Authenticated:", current_user.is_authenticated)
+            print("Current User ID:", current_user.get_id() if current_user.is_authenticated else "N/A")
             if current_user.is_authenticated:
                 user = db.get_user_by_id(current_user.get_id())
                 if user is None or (user.get_access_lvl() != 0 and user.get_access_lvl() < required_lvl):

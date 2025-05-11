@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %} <title> Appointment #: {{context['id']}} Details Page </title> {% endblock %}
+
+{% block root %} 
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <section class="detail_info">
+        <h1> Appointment #: {{context['id']}} </h1>
+        <table>
+            <tr>
+                <th> Client: </th>
+                <td> {{ context['client_id'] }} </td>
+            </tr>
+            <tr>
+                <th> Professional: </th>
+                <td> {{ context['professional_id'] }} </td>
+            </tr>
+            <tr>
+                <th> Date: </th>
+                <td> {{ context['appointment_date'] }} </td>
+            </tr>
+            <tr>
+                <th> Time Slot: </th>
+                <td> {{ context['time_slot'] }} </td>
+            </tr>
+            <tr>
+                <th> Status: </th>
+                <td> {{ context['status'] }} </td>
+            </tr>
+        </table>
+    </section>
+
+    <section class="detail_info">
+        <h1> List of all Existing Reports: </h1>
+        <section class="admin-block">
+            <table>
+                {% for report in list_of_reports %}
+                    <tr>
+                        <td> <a href="{{ url_for('admin.report_details', id=report.report_id) }}"> {{report}} </a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </section>
+
+    <section class="admin_controls">
+        <form method="post">
+            <button type="submit" formaction="{{ url_for('appointment.appointment_detail', appointment_id=context['id']) }}" class="admin_button btn">
+                EDIT APPOINTMENT
+            </button>
+            <button type="submit" formaction="{{ url_for('admin.delete_appointment', id=context['id']) }}" class="admin_button btn">
+                DELETE APPOINTMENT
+            </button>
+        </form>
+    
+        <div class="admin_button">
+            <a href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
+        </div>
+    </section>
+    
+
+    
+{% endblock %}

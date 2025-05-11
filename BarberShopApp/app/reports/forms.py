@@ -7,3 +7,5 @@ class ReportsForm(FlaskForm):
     score = DecimalField('Score (1-5)', validators=[DataRequired(), NumberRange(min=1.0, max=5.0)], places=1) 
     feedback = TextAreaField('Feedback (max. 1,000 characters)', validators=[DataRequired(), Length(max=1000)])
     submit = SubmitField('Submit')
+
+    

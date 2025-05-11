@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block root %}
-<script src="{{ url_for('main.static', filename='js/form-utils.js') }}"></script>
+<script src="{{ url_for('main.static', filename='js/edit_report_form.js') }}"></script>
 
 <div class="single-report-wrapper">
 
@@ -32,10 +32,37 @@
                     <i class="fas fa-thumbs-down"></i> <span id="down-count">0</span>
                 </button>
             </div>
+            <div class="thumb-buttons">
+                <button class="helpful-btn" id="edit_review_button">Edit Review</button>
+            </div>
         </div>
-        
-
     </div>
+
+    <!--FORM FOR EDITING AN REPORT-->
+
+    {% from "_form_error_handler.html" import render_field %}
+
+    <form method="POST" id="edit_review_form" novalidate>
+        {{ form.hidden_tag() }}
+        
+        <h2 class="header">Edit Report: </h2>
+
+        <div class="form-group">
+            {{ render_field(form.title) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.score) }}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.feedback)}}
+        </div>
+
+        <div class="form-group">
+            {{ render_field(form.submit, additional_classes="btn") }}
+        </div>
+    </form>
 
 </div>
 {% endblock %}

@@ -1,5 +1,6 @@
 from flask import render_template, abort, flash, redirect, url_for
 from .forms import *
+from app.reports.forms import ReportsForm
 from models.database import db
 from models.data_classes import Report
 from app.reports import reports_bp
@@ -12,11 +13,25 @@ def list_reports():
     return render_template('reports.html', reports=reports)
        
 
-@reports_bp.route('/reports/<int:report_id>')
+@reports_bp.route('/reports/<int:report_id>', methods=['GET', 'POST'])
 def report_detail(report_id):
     report = db.get_report(report_id)
+    form = ReportsForm()
+
+    if form.validate_on_submit():
+        try:
+            db.edit_report(form.title.data,
+                           form.score.data,
+                           form.feedback.data,
+                           report_id)
+            flash(f'Report {report_id} successfully edited!', 'success')
+            return redirect(url_for('report.list_reports'))
+
+        except Exception as e:
+            flash(f"Error: {e}", 'danger')
+
     if report:
-        return render_template('report.html', report=report)
+        return render_template('report.html', form=form, report=report)
     else:
         flash("Review not found.", "error")
         return redirect(url_for('report.list_reports'))

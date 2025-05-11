@@ -208,7 +208,11 @@ button.btn:hover, input.btn:hover {
     color: #141414;
 }
 
-#edit_form {
+#edit_appointment_form {
+    display: none;
+}
+
+#edit_review_form {
     display: none;
 }
 

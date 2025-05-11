@@ -65,6 +65,49 @@ def block_user(id):
     flash(f'User: {id} has been blocked')
     return redirect(url_for('admin.user_details', id=id))
 
+
+@admin_bp.route('/appointment_details/<int:id>', methods=['GET', 'POST'])
+@accesslvl_required(1)
+def appointment_details(id):
+    list_of_reports = db.get_reports_by_appointment(id)
+    context = {'id':id}
+    if db.get_appointment(id) != None:
+        appointment = db.get_appointment(id)
+        context.update({'client_id': appointment.client_id, 'professional_id': appointment.professional_id, 'appointment_date': appointment.appointment_date, 'time_slot': appointment.time_slot, 
+                        'status': appointment.status })
+
+    return render_template('appointment_details.html', context=context, list_of_reports=list_of_reports)
+
+# Appoint Admin Controls
+@admin_bp.route('/delete_appointment/<int:id>', methods=['POST'])
+@accesslvl_required(1)
+def delete_appointment(id):
+    '''This function deletes an appointment off id and redirects to the appointment dashboard'''
+    db.delete_appointment(id)
+    flash(f'Appointment: {id} has been deleted')
+    return redirect(url_for('admin.appointment_dashboard'))
+
+@admin_bp.route('/delete_report/<int:id>', methods=['POST'])
+@accesslvl_required(1)
+def delete_report(id):
+    '''This function deletes a report off id and redirects to the appointment dashboard'''
+    db.delete_report(id)
+    flash(f'Report: {id} has been deleted')
+    return redirect(url_for('admin.appointment_dashboard'))
+
+
+@admin_bp.route('/report_details/<int:id>', methods=['GET', 'POST'])
+@accesslvl_required(1)
+def report_details(id):
+    context = {'id':id}
+    if db.get_report(id) != None:
+        report = db.get_report(id)
+        context.update({'appointment': report.appointment_id, 'date': report.date, 'title': report.title, 'score': report.score, 
+                        'feedback': report.feedback })
+
+    return render_template('report_details.html', context=context)
+
+
 @admin_bp.route('/profile/<int:user_id>', methods=['GET', 'POST'])
 @accesslvl_required(2)
 def admin_edit_profile(user_id):

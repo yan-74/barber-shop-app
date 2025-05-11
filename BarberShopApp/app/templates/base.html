@@ -72,7 +72,7 @@
                 {% set access = current_user.get_access_lvl() %}
 
                 {# Admin and Superuser Access: User Management #}
-                {% if access <= 2 %}
+                {% if access == 2 or access == 0 %}
                     <li><a href="{{ url_for('admin.user_dashboard') }}">User Dashboard</a></li>
                 {% endif %}
 
