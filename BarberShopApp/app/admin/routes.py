@@ -220,3 +220,9 @@ def add_professional():
         else:
             flash('Something went trying to add a client.', 'danger')
     return render_template('RegisterProfessional.html', form=form)
+
+# Super Admin related tasks
+@admin_bp.route('/')
+@accesslvl_required(0)
+def home():
+    return render_template('superadmin_home.html')
