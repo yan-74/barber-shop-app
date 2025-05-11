@@ -107,6 +107,36 @@ class Database:
                 return None
             return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
 
+    
+    def update_user(self, user):
+        try:
+            qry = """
+                UPDATE users
+                SET fullname = %s,
+                    phone = %s,
+                    email = %s,
+                    pay_rate = %s,
+                    address = %s,
+                    password = %s,
+                    description = %s
+                WHERE user_id = %s;
+            """
+            with self.db_conn().cursor() as cursor:
+                cursor.execute(qry, (
+                    user.get_name(),
+                    user.get_phone(),
+                    user.get_email(),
+                    user.get_pay_rate(),
+                    user.get_address(),
+                    user.get_password(),
+                    user.get_description(),
+                    user.get_id()
+                ))
+                self.__connection.commit()
+        except Exception as e:
+            print(f"Error updating user: {e}")
+
+
 
     def verify_password(self, email, password):
         """ Verifies user credentials """
@@ -139,12 +169,14 @@ class Database:
                     user.get_is_blocked(),
                     user.get_num_of_warns()
                 ))
-                return True
+                return "success"
         except Exception as e:
-            print(f"Error adding user: {e}")
-            return False
-
-    
+            if 'phone' in str(e).lower():
+                return "phone_exists"
+            elif 'email' in str(e).lower():
+                return "email_exists"
+            return "other_error"
+        
 
     def add_report(self, report):
         try:
