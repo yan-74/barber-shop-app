@@ -484,7 +484,7 @@ class Database:
 
     def delete_user(self, id):
         '''Deletes a specific user based off the id off the db'''
-        qry = 'DELETE FROM users WHERE USER_ID = %s'
+        qry = 'CALL delete_user(%s)'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
 
