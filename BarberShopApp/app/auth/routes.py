@@ -30,14 +30,17 @@ def logout():
    flash('You have been logged out', 'success')
    return redirect(url_for('main.home'))
 
+def clientRegistration_form_handler(form):
+        new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client", False, 0)
+        result = db.add_user(new_client)
+        return result
+
 
 @auth_bp.route('/Register', methods=['GET', 'POST'])
 def register():
     form = RegisterationClientForm()
     if form.validate_on_submit():
-        new_client = User(None, form.name.data, form.phone.data, form.email.data, None, form.address.data, form.password.data, form.description.data, 3, "client", False, 0)
-        result = db.add_user(new_client)
-        
+        result = clientRegistration_form_handler(form)
         if result == "success":
             flash('Registration successful, please login', 'success')
             return redirect(url_for('auth.login'))
@@ -49,7 +52,6 @@ def register():
             flash('Something went wrong during registration.', 'danger')
 
     return render_template('Register.html', form=form)
-
 
 @auth_bp.route('/RegisterProfessional', methods=['GET', 'POST'])
 def register_professional():
