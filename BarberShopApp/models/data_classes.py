@@ -145,9 +145,10 @@ class Log:
         return self.log_id
 
 
-class Product:
-    def __init__(self, name, price, description, product_id=None):
+class Product(UserMixin):
+    def __init__(self, product_id, name, price, description, quantity):
         self.product_id = product_id
         self.name = name
         self.price = price
         self.description = description
+        self.quantity = quantity

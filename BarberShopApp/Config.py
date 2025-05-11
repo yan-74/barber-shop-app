@@ -10,5 +10,3 @@ class Config:
 
     DATABASE_PORT = int(os.environ.get('DATABASE_PORT', 5432))
 
-
-    

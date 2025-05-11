@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{%block title%}Buy Screen{%endblock%}
+{% block root %}
+    {% if current_user.is_authenticated%}
+    <h1 class = "header">Thank you for your purchase!!</h1>
+    <h2 class = "header">Shipping to {{current_user.get_address()}}</h2>
+    <h2 class = "header">Check your email for a receipt.</h2>
+
+
+    <a href="{{ url_for('product.list_products') }}" class="report-link">
+        <div class="helpful-section">
+            <div class="thumb-buttons">
+                <button class ="helpful-btn"> Continue Shopping </button>
+            </div>
+        </div>
+    </a>
+    {% endif %}
+{% endblock %}
