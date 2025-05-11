@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %} <title> Report #: {{context['id']}} Details Page </title> {% endblock %}
+
+{% block root %} 
+    <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
+    <section class="detail_info">
+        <h1> Report #: {{context['id']}} </h1>
+        <table>
+            <tr>
+                <th> Appointment: </th>
+                <td> {{ context['appointment_id'] }} </td>
+            </tr>
+            <tr>
+                <th> Date: </th>
+                <td> {{ context['date'] }} </td>
+            </tr>
+            <tr>
+                <th> Title: </th>
+                <td> {{ context['title'] }} </td>
+            </tr>
+            <tr>
+                <th> Score: </th>
+                <td> {{ context['score'] }} </td>
+            </tr>
+            <tr>
+                <th>  Feedback: </th>
+                <td> {{ context['feedback'] }} </td>
+            </tr>
+        </table>
+    </section>
+    
+    <section class="admin_controls">
+        <form method="post">
+            <button type="submit" formaction="{{ url_for('report.report_detail', report_id=context['id']) }}" class="admin_button btn">
+                EDIT REPORT
+            </button>
+            <button type="submit" formaction="{{ url_for('admin.delete_report', id=context['id']) }}" class="admin_button btn">
+                DELETE REPORT
+            </button>
+        </form>
+    
+        <div class="admin_button">
+            <a href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
+        </div>
+    </section>
+    
+{% endblock %}

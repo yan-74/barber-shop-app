@@ -23,6 +23,7 @@ class LoginForm(FlaskForm):
     submit = SubmitField('Login')
 
 class ProfileForm(FlaskForm):
+    name = StringField('name', validators=[DataRequired(), Length(min=3, max=20)])
     phone = StringField('phone', validators=[Length(min=10, max=10)])
     address = StringField('address', validators=[Length(min=3, max=100)])
     pay_rate = DecimalField('pay rate', validators=[Optional(),  NumberRange(min=16.10)], places=2, rounding=decimal.ROUND_HALF_UP)

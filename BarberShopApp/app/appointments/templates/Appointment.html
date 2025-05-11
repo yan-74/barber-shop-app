@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block root %}
-<script src="{{ url_for('main.static', filename='js/edit_form.js') }}"></script>
+<script src="{{ url_for('main.static', filename='js/edit_appointment_form.js') }}"></script>
 
 <div class="single-report-wrapper">
 
@@ -17,7 +17,7 @@
 
         <div class="helpful-section">
             <div class="thumb-buttons">
-                <button class="helpful-btn" id="edit_button">Edit Appointment</button>
+                <button class="helpful-btn" id="edit_appointment_button">Edit Appointment</button>
                 <button class="helpful-btn" id="review_button">Leave a Review</button>
             </div>
         </div>
@@ -27,7 +27,7 @@
 
     {% from "_form_error_handler.html" import render_field %}
 
-    <form method="POST" id="edit_form" novalidate>
+    <form method="POST" id="edit_appointment_form" novalidate>
         {{ edit_form.hidden_tag() }}
         
         <h2 class="header">Edit Appointment: </h2>

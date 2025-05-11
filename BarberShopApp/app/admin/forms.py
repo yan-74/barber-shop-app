@@ -10,6 +10,7 @@ class ProfileForm(FlaskForm):
     email = StringField('email', validators=[Length(min=3, max=50)])
     description = StringField('description')
     submit = SubmitField('Update Profile')
+    
 
 class AdminPanel(FlaskForm):
     warn_button = SubmitField('WARN')
