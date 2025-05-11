@@ -158,9 +158,6 @@ def admin_edit_profile(user_id):
 
     return render_template('profile.html', form=form, user_to_edit=user_to_edit)
 
-
-@admin_bp.route('/new_log' )
-@accesslvl_required(0)
 def new_log(action):
     user_id = current_user.get_user_id()
     user_name = current_user.get_name()
