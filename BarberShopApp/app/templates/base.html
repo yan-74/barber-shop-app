@@ -15,10 +15,12 @@
          </div> 
          <nav>
 			<ul>
+                {% if not current_user.is_authenticated %}
                 <li> <a href = "{{ url_for('main.home') }}"> Home </a> </li> 
                 <li> <a href = "{{ url_for('main.about') }}"> About </a> </li>
                 <li> <a href = "{{ url_for('main.become_barber') }}"> Join Us</a>
-                
+                {% endif %}
+
                 {% if current_user.is_authenticated %}
                 <li> 
                     <li><a href="{{ url_for('product.list_products') }}"> Buy Our Products</a></li>
@@ -47,20 +49,6 @@
                 </li>
             </li>
             {% endif %}
-
-            {% if not current_user.is_authenticated %}
-            <li>                 
-                <li class="dropdown">
-                    <a href="#" class="dropbtn"> Register </a>
-                    <ul class="dropdown-content">
-                        
-                        <li> <a href = "{{ url_for('auth.register') }}"> Register as a Client </a> </li>
-                        <li> <a href = "{{ url_for('auth.register_professional') }}"> Register as a Professional </a> </li>
-                    </ul>
-                </li>
-            </li>
-            {% endif %}
-
                 {% if current_user.is_authenticated %}
                     <li><a href="{{ url_for('auth.profile') }}"> Profile ({{ current_user.get_name() }})</a></li>
                     <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
