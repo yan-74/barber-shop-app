@@ -50,6 +50,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
+    new_log(f'a deletion of user:{id}\'s account')
     flash(f'User: {id} has been deleted', 'success')
     return redirect(url_for('admin.user_dashboard'))
 
@@ -159,7 +160,7 @@ def admin_edit_profile(user_id):
     return render_template('profile.html', form=form, user_to_edit=user_to_edit)
 
 def new_log(action):
-    user_id = current_user.get_user_id()
+    user_id = current_user.get_id()
     user_name = current_user.get_name()
     date = datetime.datetime.now()
     user_access_lvl = current_user.get_access_lvl()
