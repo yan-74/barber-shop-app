@@ -10,3 +10,4 @@ class Config:
 
     DATABASE_PORT = int(os.environ.get('DATABASE_PORT', 5432))
 
+    JWT_SECRET_KEY = secrets.token_hex(32)

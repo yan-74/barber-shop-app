@@ -1,9 +1,13 @@
-{% extends "base.html"%}
+{% extends "baseauth.html"%}
 
-{%block title%}Register Professional{%endblock%}
+{%block title%}<title>Register Professional</title>{%endblock%}
 
-{%block root%}
-    <h1 class = "header">Register Professional</h1>
+{% block back_ref %}<li><a href = "{{ url_for('auth.login') }}"> Back </a> </li>{% endblock %}
+
+{%block auth_container %}
+    <section id="form">
+    <div id="form-wrapper">
+    <h1 class = "header">Create a Professional Account</h1>
         <form method="POST">
             {{ form.hidden_tag() }}
             <div class="form-group">
@@ -35,9 +39,5 @@
             </div>
         </form>
     </div>
-
-    <div class="form-group">
-        <p>Already have an account with us? </p>
-        <a href="{{ url_for('auth.login') }}">Login here!!</a>
-    </div>
+    </section>
 {%endblock%}
