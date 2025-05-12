@@ -50,7 +50,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
-    new_log(f'a deletion of user:{id}\'s account')
+    new_log(f'a deletion of user {id}\'s account')
     flash(f'User: {id} has been deleted', 'success')
     return redirect(url_for('admin.user_dashboard'))
 
