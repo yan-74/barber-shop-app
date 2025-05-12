@@ -52,7 +52,7 @@ def create_appointment():
             )
             db.add_appointment(new_appointment)
             flash(f'Appointment {new_appointment.appointment_id} successfully created!', 'success')
-            return redirect(url_for('appointment.my_appointments'))
+            return redirect(url_for('appointment.list_my_appointments'))
         
         except ValueError as e:
             flash(str(e), 'danger')
@@ -96,7 +96,7 @@ def appointment_detail(appointment_id):
                                     status_value, 
                                     appointment_id)
                 flash(f'Appointment {appointment_id} successfully edited!', 'success')
-                return redirect(url_for('appointment.my_appointments'))
+                return redirect(url_for('appointment.list_my_appointments'))
 
             except Exception as e:
                 flash(f"Error: {e}", 'danger')
