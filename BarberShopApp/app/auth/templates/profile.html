@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+
+{% from "_form_error_handler.html" import render_field %}
+{% block root %}
+{% if user_to_edit %}
+  <h1 class="header">Editing {{ user_to_edit.get_name() }}'s Profile</h1>
+{% else %}
+  <h1 class="header">Your Profile</h1>
+{% endif %}
+
+
+{% if user_to_edit %}
+  <form method="POST" action="{{ url_for('admin.admin_edit_profile', user_id=user_to_edit.get_id()) }}">
+{% else %}
+  <form method="POST" action="{{ url_for('auth.profile') }}">
+{% endif %}
+
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+        {{ render_field(form.email) }}
+    </div>
+
+    <div class="form-group">
+        {{ render_field(form.phone) }}
+    </div>
+
+    <div class="form-group">
+        {{ render_field(form.address) }}
+    </div>
+
+    {% if (user_to_edit and user_to_edit.get_user_role() == "Professional") or (not user_to_edit and current_user.get_user_role() == "Professional") %}
+    <div class="form-group">
+        {{ render_field(form.pay_rate) }}
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        {{ render_field(form.description) }}
+    </div>
+
+    <div class="form-group">
+        {{ form.submit(class="btn") }}
+    </div>
+</form>
+{% endblock %}

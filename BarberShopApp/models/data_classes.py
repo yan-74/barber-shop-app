@@ -9,6 +9,12 @@ class Report:
         self.title = title
         self.feedback = feedback
         self.score = score
+    
+    def __str__(self):
+        return f'''
+                ID: {self.report_id}, Appointment: ({self.appointment_id})
+                Date: {self.date}, Title: {self.title}
+                '''
 
 # appointment class
 class Appointment:
@@ -82,6 +88,40 @@ class User(UserMixin):
     def get_num_of_warns(self):
         return self.__num_of_warns
 
+    def set_name(self, name):
+        self.__name = name
+
+    def set_phone(self, phone):
+        self.__phone = phone
+
+    def set_address(self, address):
+        self.__address = address
+
+    def set_pay_rate(self, pay_rate):
+        self.__pay_rate = pay_rate
+
+    def set_email(self, email):
+        self.__email = email
+
+    def set_description(self, description):
+        self.__description = description
+
+    def set_password(self, password):
+        self.__password = password
+
+    def set_access_lvl(self, access_lvl):
+        self.__access_lvl = access_lvl
+
+    def set_user_role(self, user_role):
+        self.__user_role = user_role
+
+    def set_is_blocked(self, is_blocked):
+        self.__is_blocked = is_blocked
+
+    def set_num_of_warns(self, num_of_warns):
+        self.__num_of_warns = num_of_warns
+
+
 
 class Log:
     def __init__(self, user_id, user_name, date, description, user_access_lvl, log_id=None):
@@ -91,6 +131,9 @@ class Log:
         self.date = date
         self.description = description
         self.user_access_lvl = user_access_lvl
+    
+    def __str__(self):
+        return f'{self.description}'
     
     def get_user_id(self):
         return self.user_id
@@ -111,9 +154,10 @@ class Log:
         return self.log_id
 
 
-class Product:
-    def __init__(self, name, price, description, product_id=None):
+class Product(UserMixin):
+    def __init__(self, product_id, name, price, description, quantity):
         self.product_id = product_id
         self.name = name
         self.price = price
         self.description = description
+        self.quantity = quantity

@@ -2,9 +2,6 @@
     width: 150px;
     height: auto; 
 }
-body{ 
-    font-family: Roboto;
-}
 
 #button-image {
     display: flex;

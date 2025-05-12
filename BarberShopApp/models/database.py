@@ -86,7 +86,6 @@ class Database:
 
         
     def get_all_users(self):
-        self.debug_connection_info()
         qry = 'SELECT * FROM users'
         users_obj_list = []
         with self.__connection.cursor() as curr:
@@ -106,6 +105,36 @@ class Database:
             if res is None:
                 return None
             return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11])
+
+    
+    def update_user(self, user):
+        try:
+            qry = """
+                UPDATE users
+                SET fullname = %s,
+                    phone = %s,
+                    email = %s,
+                    pay_rate = %s,
+                    address = %s,
+                    password = %s,
+                    description = %s
+                WHERE user_id = %s;
+            """
+            with self.db_conn().cursor() as cursor:
+                cursor.execute(qry, (
+                    user.get_name(),
+                    user.get_phone(),
+                    user.get_email(),
+                    user.get_pay_rate(),
+                    user.get_address(),
+                    user.get_password(),
+                    user.get_description(),
+                    user.get_id()
+                ))
+                self.__connection.commit()
+        except Exception as e:
+            print(f"Error updating user: {e}")
+
 
 
     def verify_password(self, email, password):
@@ -139,12 +168,14 @@ class Database:
                     user.get_is_blocked(),
                     user.get_num_of_warns()
                 ))
-                return True
+                return "success"
         except Exception as e:
-            print(f"Error adding user: {e}")
-            return False
-
-    
+            if 'phone' in str(e).lower():
+                return "phone_exists"
+            elif 'email' in str(e).lower():
+                return "email_exists"
+            return "other_error"
+        
 
     def add_report(self, report):
         try:
@@ -210,6 +241,48 @@ class Database:
                     score=row[4],
                     feedback=row[5]
                 ) if row else None
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+    
+    def get_reports_by_appointment(self, appointment_id):
+        try:
+            qry = """
+                SELECT report_id, appointment_id, postdate, title, score, feedback
+                FROM reports
+                WHERE appointment_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (appointment_id,))
+                res = curr.fetchall()
+                reports=[]
+                for row in res:
+                    report = Report(
+                        report_id=row[0],
+                        appointment_id=row[1],
+                        date=row[2],
+                        title=row[3],
+                        score=row[4],
+                        feedback=row[5]
+                    )
+                    reports.append(report)
+                return reports
+        except Exception as e:
+            print(f"Error fetching report: {e}")
+            return None
+
+    def edit_report(self, new_title, new_score, new_feedback, report_id):
+        try:
+            qry = """
+                UPDATE reports
+                SET title = %s,
+                    score = %s,
+                    feedback = %s
+                WHERE report_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(qry, (new_title, new_score, new_feedback, report_id))
+                
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
@@ -296,22 +369,6 @@ class Database:
         except Exception as e:
             print(f"Error fetching report: {e}")
             return None
-        
-    def debug_connection_info(self):
-        with self.__connection.cursor() as curr:
-            curr.execute("SELECT current_database(), current_user;")
-            print("🧠 Connected to DB:", curr.fetchone())
-
-            curr.execute("SHOW search_path;")
-            print("🔍 Search path:", curr.fetchone())
-
-            curr.execute("""
-                SELECT table_schema, table_name
-                FROM information_schema.tables
-                WHERE table_name = 'users';
-            """)
-            print("📋 Found 'users' table in:", curr.fetchall())
-
 
     def get_products(self):
         try:
@@ -324,8 +381,9 @@ class Database:
                     product = Product(
                         product_id=row[0],
                         name=row[1],
-                        description=row[2],
-                        price=row[3]
+                        price=row[2],
+                        description=row[3],
+                        quantity=row[4]
                     )
                     products.append(product)
                 return products
@@ -344,8 +402,9 @@ class Database:
                 return Product(
                     product_id=row[0],
                     name=row[1],
-                    description=row[2],
-                    price=row[3]
+                    price=row[2],
+                    description=row[3],
+                    quantity=row[4]
                 ) 
         except Exception as e:
             print(f"Error fetching report: {e}")
@@ -366,7 +425,7 @@ class Database:
             ))
             self.__connection.commit()
         except Exception as e:
-            print(f"Error adding report: {e}")
+            print(f"Error adding product: {e}")
     
     def delete_product(self, product_id):
         try:
@@ -379,9 +438,53 @@ class Database:
         except Exception as e:
             print(f"Error adding report: {e}")
 
+    def edit_product(self, new_name, new_price, new_description, new_quantity, product_id):
+        try:
+            query = """
+                UPDATE products
+                SET name = %s,
+                    price = %s,
+                    description = %s,
+                    quantity = %s
+                WHERE product_id = %s;
+            """
+            with self.db_conn().cursor() as curr:
+                curr.execute(query, (new_name, new_price, new_description, new_quantity, product_id))
+                
+        except Exception as e:
+            print(f"Error updating product: {e}")
+            return None
+
+    def buy_product(self, product_id):
+        try:
+            cursor = self.get_cursor()
+
+            query1 = """
+                SELECT quantity
+                FROM products
+                WHERE product_id = %s;
+            """
+            cursor.execute(query1, (product_id,))
+            quantity = cursor.fetchone()
+
+            if quantity is None or quantity[0] <= 0:
+                return False
+            else:
+            
+                query2 = """
+                    UPDATE products
+                    SET quantity = quantity - 1
+                    WHERE product_id = %s;
+                """
+                cursor.execute(query2, (product_id,))
+                self.__connection.commit()
+                return True
+        except Exception as e:
+            print(f"Error buying product: {e}")
+
     def delete_user(self, id):
         '''Deletes a specific user based off the id off the db'''
-        qry = 'DELETE FROM users WHERE USER_ID = %s'
+        qry = 'CALL delete_user(%s)'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
 
@@ -390,13 +493,37 @@ class Database:
         qry = 'UPDATE users SET is_blocked = TRUE WHERE user_id = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
-    
+
+    def unblock_user(self, id):
+        qry = 'UPDATE users SET is_blocked = FALSE WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
     def add_warn_to_user(self, id):
         '''Increments the num_of_users column for the specific user by 1'''
         qry = 'UPDATE users SET num_of_warns = num_of_warns + 1 WHERE user_id = %s'
         cursor = self.get_cursor()
         cursor.execute(qry, (id,))
 
+    def delete_appointment(self, id):
+        '''Deletes a specific appointment based off the id off the db'''
+        qry = 'DELETE FROM appointments WHERE APPOINTMENT_ID = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    def delete_report(self, id):
+        '''Deletes a specific report based off the id off the db'''
+        qry = 'DELETE FROM reports WHERE REPORT_ID = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (id,))
+
+    
+    def set_warn(self, id, amt_of_warns):
+        '''Set the num_of_users column for the specific user'''
+        qry = 'UPDATE users SET num_of_warns = %s WHERE user_id = %s'
+        cursor = self.get_cursor()
+        cursor.execute(qry, (amt_of_warns, id))
+    
     def add_log(self, log):
         try:
             with self.__connection.cursor() as curr:

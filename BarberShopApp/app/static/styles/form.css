@@ -31,6 +31,15 @@ form h1 {
     font-weight: bold;
 }
 
+.form-render-control {
+    font-size: 1em;
+    margin-bottom: 15px;
+    width: 100%;
+    box-sizing: border-box; 
+}
+
+
+
 .form-group input {
     width: 100%;
     padding: 10px;
@@ -199,7 +208,11 @@ button.btn:hover, input.btn:hover {
     color: #141414;
 }
 
-#edit_form {
+#edit_appointment_form {
+    display: none;
+}
+
+#edit_review_form {
     display: none;
 }
 

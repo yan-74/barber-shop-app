@@ -3,10 +3,11 @@
 {% block title %} <title> User #: {{context['id']}} Details Page </title> {% endblock %}
 
 {% block root %} 
+    <script src="{{ url_for('main.static', filename='js/confirmation.js') }}"></script>
     <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
     <section class="detail_info">
         <h1> User #: {{context['id']}} </h1>
-        <table>
+        <table> 
             <tr>
                 <th> Full Name: </th>
                 <td> {{ context['name'] }} </td>
@@ -44,9 +45,20 @@
 
     <section class="admin_controls">
         <form method="post">
-            <div class="admin_button"> {{ admin_panel.warn_button() }} </div>
-            <div class="admin_button"> {{ admin_panel.block_button() }} </div>
-            <div class="admin_button"> {{ admin_panel.delete_button() }} </div>
+            {{ admin_panel.warn_button(class="admin_button btn") }}
+            {% if context['is_blocked'] == False %}
+                {{ admin_panel.block_button(class="admin_button btn") }}
+            {% else %}
+                {{ admin_panel.block_button(value='UNBLOCK', class="admin_button btn") }}
+            {% endif %}
+            {{ admin_panel.delete_button(class="admin_button btn") }}
         </form>
-    </section>
+    
+        <div class="admin_button">
+            <a href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
+        </div>
+        </section>
+    
+
+    
 {% endblock %}

@@ -22,6 +22,7 @@
                 {% if current_user.is_authenticated %}
                 <li> 
                     <li><a href="{{ url_for('product.list_products') }}"> Buy Our Products</a></li>
+
                     <li class="dropdown">
                         <a href="#" class="dropbtn"> Appointments </a>
                         <ul class="dropdown-content">
@@ -61,10 +62,31 @@
             {% endif %}
 
                 {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('auth.profile') }}"> Profile ({{ current_user.get_name() }})</a></li>
                     <li> <a href = "{{ url_for('auth.logout') }}"> Logout </a> </li>
                 {% else %}
                     <li> <a href = "{{ url_for('auth.login') }}"> Login </a> </li>
                 {% endif %}
+
+            {% if current_user.is_authenticated %}
+                {% set access = current_user.get_access_lvl() %}
+
+                {# Admin and Superuser Access: User Management #}
+                {% if access == 2 or access == 0 %}
+                    <li><a href="{{ url_for('admin.user_dashboard') }}">User Dashboard</a></li>
+                {% endif %}
+
+                {# Appointment Admin: Level 1 or Superuser #}
+                {% if access <= 1 %}
+                    <li><a href="{{ url_for('admin.appointment_dashboard') }}">Appointment Dashboard</a></li>
+                {% endif %}
+
+                {# Log Viewer: Superuser Only #}
+                {% if access == 0 %}
+                    <li><a href="{{ url_for('admin.logs') }}">View Logs</a></li>
+                {% endif %}
+            {% endif %}
+
             </ul>
          </nav>
          
