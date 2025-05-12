@@ -59,10 +59,13 @@ def delete_user(id):
 def warn_user(id):
     db.add_warn_to_user(id)
     user = db.get_user_by_id(id)
+    new_log(f'giving one warning to user {id}')
     flash(f'User: {id} has been given a warning', 'success')
 
     if user.get_num_of_warns() > 2:
         db.block_user(id)
+        new_log(f'giving a third warning to user {id} and blocking them')
+
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/block_user<int:id>')
