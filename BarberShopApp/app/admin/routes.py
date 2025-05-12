@@ -50,6 +50,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
+    new_log(f'a deletion of user {id}\'s account')
     flash(f'User: {id} has been deleted', 'success')
     return redirect(url_for('admin.user_dashboard'))
 
@@ -58,10 +59,13 @@ def delete_user(id):
 def warn_user(id):
     db.add_warn_to_user(id)
     user = db.get_user_by_id(id)
+    new_log(f'giving one warning to user {id}')
     flash(f'User: {id} has been given a warning', 'success')
 
     if user.get_num_of_warns() > 2:
         db.block_user(id)
+        new_log(f'giving a third warning to user {id} and blocking them')
+
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/block_user<int:id>')
@@ -71,9 +75,11 @@ def block_user(id):
     user = db.get_user_by_id(id)
     if user.get_is_blocked() == False:
         db.block_user(id)
+        new_log(f'a block to user {id}')
         flash(f'User: {id} has been blocked', 'success')
     else:
         db.unblock_user(id)
+        new_log(f'an unblock to user {id}')
         db.set_warn(id, 0) #Sets warns back to 0 on unblock
         flash(f'User: {id} has been unblocked', 'success')
     return redirect(url_for('admin.user_details', id=id))
@@ -158,11 +164,8 @@ def admin_edit_profile(user_id):
 
     return render_template('profile.html', form=form, user_to_edit=user_to_edit)
 
-
-@admin_bp.route('/new_log' )
-@accesslvl_required(0)
 def new_log(action):
-    user_id = current_user.get_user_id()
+    user_id = current_user.get_id()
     user_name = current_user.get_name()
     date = datetime.datetime.now()
     user_access_lvl = current_user.get_access_lvl()
@@ -220,3 +223,9 @@ def add_professional():
         else:
             flash('Something went trying to add a client.', 'danger')
     return render_template('RegisterProfessional.html', form=form)
+
+# Super Admin related tasks
+@admin_bp.route('/')
+@accesslvl_required(0)
+def home():
+    return render_template('superadmin_home.html')

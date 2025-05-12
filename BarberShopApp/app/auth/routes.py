@@ -79,8 +79,7 @@ def redirect_on_login(user):
     user_access_lvl = user.get_access_lvl()
     match user_access_lvl:
         case 0:
-            # redirect("admin.admin_home") (WIP)
-            pass
+            return redirect(url_for("admin.home"))
         case 1:
             return redirect(url_for("admin.appointment_dashboard"))
         case 2:

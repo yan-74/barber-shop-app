@@ -132,6 +132,9 @@ class Log:
         self.description = description
         self.user_access_lvl = user_access_lvl
     
+    def __str__(self):
+        return f'{self.description}'
+    
     def get_user_id(self):
         return self.user_id
     
