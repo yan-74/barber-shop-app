@@ -18,7 +18,9 @@
         <div class="helpful-section">
             <div class="thumb-buttons">
                 <button class="helpful-btn" id="edit_appointment_button">Edit Appointment</button>
+                {% if can_make %}
                 <button class="helpful-btn" id="review_button">Leave a Review</button>
+                {% endif %}
             </div>
         </div>
     </div>
