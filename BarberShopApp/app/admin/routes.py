@@ -72,9 +72,11 @@ def block_user(id):
     user = db.get_user_by_id(id)
     if user.get_is_blocked() == False:
         db.block_user(id)
+        new_log(f'a block to user {id}')
         flash(f'User: {id} has been blocked', 'success')
     else:
         db.unblock_user(id)
+        new_log(f'an unblock to user {id}')
         db.set_warn(id, 0) #Sets warns back to 0 on unblock
         flash(f'User: {id} has been unblocked', 'success')
     return redirect(url_for('admin.user_details', id=id))
