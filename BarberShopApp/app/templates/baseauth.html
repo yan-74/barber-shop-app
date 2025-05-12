@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head> 
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial scale=1.0">
+		<link href = "{{ url_for('main.static', filename='styles/baseauth.css') }}" rel = "stylesheet"> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        {% block title %}<title> Stylish Barbershop </title>{% endblock %}
+    </head>
+    <body> 
+        <header>  
+         <nav>
+            <ul>
+                <li><img src="{{ url_for('main.static', filename='images/logo.png') }}" alt="Barbershop Logo" id="logoimg"> </li>
+			    {% block back_ref %}<li></li>{% endblock %} 
+            </ul>
+        </nav>
+        </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+        <main>
+            <div id="auth-container">
+                {% block auth_container %}
+                {% endblock %}
+            </div>
+        </main>
+        <footer> 
+            <div id="footer-wrapper">
+                <div id="col-one">
+                    <h2> CONTACT INFORMATION </h2>
+                    <p>  barbershop@gmail.com</p> 
+                    <p> +1(456)-234-2481</p>
+                    <p>  278 Sherbrooke St W, Montreal, Quebec H2X 1X9</p>    
+                </div>
+                <div id="col-two">
+                    <img src="{{ url_for('main.static', filename='images/logo.png') }}" alt="Barbershop Logo">
+                </div>
+                <div id="col-three"> 
+                    <h2> OUR SOCIALS </h2>
+                    <ul>                
+                        <li><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li> 
+                        <li><a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://pinterest.com" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p id="copy-text"> © Copyright 2025, The Stylish Barbershop Group, LLC. || All Rights Reserved </p>
+        </footer>
+    </body>
+</html>
+
