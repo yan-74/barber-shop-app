@@ -2,6 +2,7 @@
 DROP TABLE IF EXISTS reports CASCADE;
 DROP TABLE IF EXISTS appointments CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
 DROP TABLE IF EXISTS logs CASCADE;
 DROP TABLE IF EXISTS products CASCADE;
 
@@ -57,3 +58,14 @@ CREATE TABLE logs(
     USER_ACCESS_LVL INTEGER
 
 );
+
+CREATE OR REPLACE PROCEDURE delete_user(selected_id INTEGER)
+LANGUAGE plpgsql
+AS $$
+    BEGIN
+        IF EXISTS(SELECT * FROM appointments where CLIENT_ID = selected_id OR PROFESSIONAL_ID = selected_id) THEN
+            DELETE FROM appointments WHERE CLIENT_ID = selected_id OR PROFESSIONAL_ID = selected_id;
+        END IF;
+        DELETE FROM users WHERE users.USER_ID = selected_id;
+    END;
+    $$

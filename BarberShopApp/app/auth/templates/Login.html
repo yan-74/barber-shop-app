@@ -1,25 +1,30 @@
-{% extends "base.html"%}
+{% extends "baseauth.html"%}
 
-{%block title%}Login{%endblock%}
+{%block title%}<title>Login </title>{%endblock%}
 
-{%block root%}
-    <h1 class = "header">Login</h1>
-        <form method="POST">
-            {{ form.hidden_tag() }}
-            <div class="form-group">
-                <p> {{form.email.label}} {{form.email()}} </p>
-            </div>
-            <div class="form-group">
-                <p> {{form.password.label}} {{form.password()}} </p>
-            </div>
-            <div class="form-group">
-                <p> {{form.submit(class="btn")}} </p>
-            </div>
-        </form>
-    </div>
+{% block back_ref %}<li><a href = "{{ url_for('main.home') }}"> Back </a> </li>{% endblock %}
 
-    <div class="form-group">
+{%block auth_container %}
+    <section id="form"> 
+        <div id="form-wrapper">
+        <h1 class = "header">Log in</h1>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="form-group">
+                    <p> {{form.email.label}} {{form.email()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.password.label}} {{form.password()}} </p>
+                </div>
+                <div class="form-group">
+                    <p> {{form.submit(class="btn")}} </p>
+                </div>
+            </form>
+
+        <div class="form-group">
         <p>Don't have an account with us? </p>
-        <a href="{{ url_for('auth.register') }}">Register here!!</a>
+        <a href="{{ url_for('auth.register') }}">Register here!</a>
     </div>
+    </div>
+    </section>
 {%endblock%}

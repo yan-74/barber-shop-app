@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> API Docs </title>
+        <style> 
+            body{
+                background-color: #141414;
+                color: #ccc;
+            }
+        </style>
+    </head>
+    <body> 
+        <section id="hero">
+            <h1> API for User and Appointment Management</h1>
+            <p> This API provides functionality for user and appointments management. </p>
+            <p> It supports operations such as creating, updating, deleting and retrieving user information, as well as information about appointments.</p>        
+        </section>
+        <section class="routes"> 
+            <h2> Authentication </h2>
+            <p> All routes defined in API blueprint require a JWT token. </p>
+            <p>Example for obtaining a token:</p>
+            <div class="code">
+                <code> POST /api/login </code>
+            </div>
+            <h3> Request </h3>
+            <div class="request">
+                <pre> 
+                    {
+                        "email": "test@email.com",
+                        "password": "yoursecurepassword"
+                    }
+                </pre>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {
+                        "response": "login successful",
+                        "access_token": "jwt_token"
+                    }
+                </pre>
+            </div>
+        </section>
+
+        <section class="routes">
+            <h2>API routes || User related || Get list of users </h2>
+            <p> This route retrieves a list of existing users.</p>
+            <div class="code">
+                <code> GET /api/users </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {
+                        "user_id": 1,
+                        "name": "John Doe",
+                        "phone": "+1234561234",
+                        "address": "123 Random Street",
+                        "pay_rate": null,
+                        "email": "test@email.com",
+                        "description": "Some random description",
+                        "access_lvl": 3,
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                   {
+                        "user_id": 2,
+                        "name": "Jane Doe",
+                        "phone": "+2312323232",
+                        "address": "123 Random Street",
+                        "pay_rate": null,
+                        "email": "janedoe@example.com",
+                        "description": "I like cats",
+                        "access_lvl": 3,
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: List of users was successfully returned.</li>
+                <li> 404: No users found. </li>
+            </ul>
+        </section>
+
+
+        <section class="routes">
+            <h2>API routes || Get information about a specific user </h2>
+            <p> This route retrieves information about a specific user. You must provide a positive integer value representing user_id.</p>
+            <div class="code">
+                <code> GET /api/users/user_id </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {
+                        "user_id": 1,
+                        "name": "John Doe",
+                        "phone": "+1234561234",
+                        "address": "123 Random Street",
+                        "pay_rate": null,
+                        "email": "test@email.com",
+                        "description": "Some random description",
+                        "access_lvl": 3,
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: User information successfully returned.</li>
+                <li> 404: User not found.</li>
+            </ul>
+        </section>
+        
+         <section class="routes">
+            <h2>API routes || Create new user </h2>
+            <p> Creates a new user. You must provide information for a user to be created.</p>
+            <div class="code">
+                <code> POST /api/users/ </code>
+            </div>
+            <h3> Request </h3>
+            <div class="request">
+                <pre> 
+                    {
+                        "name": "Jane Doe",
+                        "phone": "+1234233434",
+                        "address": "45 Random Street",
+                        "pay_rate": null,
+                        "email": "test@example.com",
+                        "description": "Some random description",
+                        "access_lvl": 3,
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>201: User successfully created.</li>
+                <li>400: Required fields missing.</li>
+                <li>409: Email or phone already exists.</li>
+                <li>500: Server error occurred.</li>
+            </ul>
+        </section>
+    
+            <section class="routes">
+            <h2>API routes || Update existing user </h2>
+            <p> Updates existing user. You must provide updated information.</p>
+            <div class="code">
+                <code> PUT /api/users/user_id </code>
+            </div>
+            <h3> Request </h3>
+            <div class="request">
+                <pre> 
+                    {
+                        "name": "Jane Doe Updated",
+                        "phone": "+1234233434",
+                        "address": "45 Random Street",
+                        "pay_rate": null,
+                        "email": "updated@example.com",
+                        "description": "new description",
+                        "access_lvl": 3,
+                        "password": "newsecurepassword"
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: User information successfully updated.</li>
+                <li>404: User not found.</li>
+                <li>403: You do not have permission to update this user.</li>
+            </ul>
+        </section>
+
+        <section class="routes">
+            <h2>API routes || Delete existing user </h2>
+            <p> Deletes existing user. You must provide a user id of the user you wish to delete.</p>
+            <div class="code">
+                <code> DELETE /api/users/user_id </code>
+            </div>
+            <h3> Request </h3>
+            <div class="request">
+                <pre> 
+                    {
+                        "name": "Jane Doe Updated",
+                        "phone": "+1234233434",
+                        "address": "45 Random Street",
+                        "pay_rate": null,
+                        "email": "updated@example.com",
+                        "description": "new description",
+                        "access_lvl": 3,
+                        "password": "newsecurepassword"
+                        "user_role": "client",
+                        "is_blocked": false,
+                        "num_of_warns": 0
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: User successfully deleted.</li>
+                <li>404: User not found.</li>
+                <li>403: You do not have permission to delete this user.</li>
+            </ul>
+        </section>
+
+
+        <section class="routes">
+            <h2>API routes || Appointment related || Get list of appointments </h2>
+            <p> This route retrieves a list of existing appointments.</p>
+            <div class="code">
+                <code> GET /api/appointments </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {
+                        'appointment_id': 1,
+                        "client_id": 1,
+                        "professional_id": 10,
+                        "appointment_date": "2025-06-14",
+                        "time_slot": "12:00-13:00",
+                        "status": "pending"
+                    }
+                   {
+                        'appointment_id': 2,
+                        "client_id": 4,
+                        "professional_id": 245,
+                        "appointment_date": "2025-07-12",
+                        "time_slot": "15:00-16:00", !!CHECK IT 
+                        "status": "pending"
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>202: List of appointments successfully returned.</li>
+                <li>404: No appointments found.</li>
+            </ul>
+        </section>
+
+
+
+        <section class="routes">
+            <h2>API routes || Get information about a specific appointment </h2>
+            <p> This route retrieves information about a specific appointment. You must provide a positive integer value representing appointment_id.</p>
+            <div class="code">
+                <code> GET /api/appointments/appointment_id </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                   {        
+                        'appointment_id': 1,
+                        "client_id": 1,
+                        "professional_id": 10,
+                        "appointment_date": "2025-06-14",
+                        "time_slot": "12:00-13:00",
+                        "status": "pending"
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: Appointment information successfully returned.</li>
+                <li> 404: Appointment not found.</li>
+            </ul>
+        </section>
+        
+
+    </body>
+</html>

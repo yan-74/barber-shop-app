@@ -6,11 +6,14 @@ from models.data_classes import Log, User
 from app.admin import admin_bp
 from app.decorators import accesslvl_required
 from .forms import *
+from app.auth.forms import RegisterationClientForm, RegisterationProfessionalForm
+from app.auth.routes import clientRegistration_form_handler, professionalRegistration_form_handler
 
 @admin_bp.route('/user_dashboard')
 @accesslvl_required(2)
 def user_dashboard():
     list_of_users = db.get_all_users()
+
     return render_template("user_dashboard.html", list_of_users=list_of_users)
 
 @admin_bp.route('/appointment_dashboard')
@@ -47,6 +50,7 @@ def user_details(id):
 def delete_user(id):
     '''This function deletes a user base off id and redirects to the user dashboard'''
     db.delete_user(id)
+    new_log(f'a deletion of user {id}\'s account')
     flash(f'User: {id} has been deleted', 'success')
     return redirect(url_for('admin.user_dashboard'))
 
@@ -55,10 +59,13 @@ def delete_user(id):
 def warn_user(id):
     db.add_warn_to_user(id)
     user = db.get_user_by_id(id)
+    new_log(f'giving one warning to user {id}')
     flash(f'User: {id} has been given a warning', 'success')
 
     if user.get_num_of_warns() > 2:
         db.block_user(id)
+        new_log(f'giving a third warning to user {id} and blocking them')
+
     return redirect(url_for('admin.user_details', id=id))
 
 @admin_bp.route('/block_user<int:id>')
@@ -68,9 +75,11 @@ def block_user(id):
     user = db.get_user_by_id(id)
     if user.get_is_blocked() == False:
         db.block_user(id)
+        new_log(f'a block to user {id}')
         flash(f'User: {id} has been blocked', 'success')
     else:
         db.unblock_user(id)
+        new_log(f'an unblock to user {id}')
         db.set_warn(id, 0) #Sets warns back to 0 on unblock
         flash(f'User: {id} has been unblocked', 'success')
     return redirect(url_for('admin.user_details', id=id))
@@ -155,11 +164,8 @@ def admin_edit_profile(user_id):
 
     return render_template('profile.html', form=form, user_to_edit=user_to_edit)
 
-
-@admin_bp.route('/new_log' )
-@accesslvl_required(0)
 def new_log(action):
-    user_id = current_user.get_user_id()
+    user_id = current_user.get_id()
     user_name = current_user.get_name()
     date = datetime.datetime.now()
     user_access_lvl = current_user.get_access_lvl()
@@ -183,3 +189,43 @@ def log_details(id):
         context.update({'user_id': log.get_user_id(), 'user_name': log.get_user_name(), 'date': log.get_date(), 
                         'description': log.get_description(), 'access_lvl': log.get_user_access_lvl()})
     return render_template('log_details.html', context=context)
+
+@admin_bp.route('/add_client', methods=['GET', 'POST'])
+@accesslvl_required(2)
+def add_client():
+    form = RegisterationClientForm()
+    if form.validate_on_submit():
+        result = clientRegistration_form_handler(form)
+        if result == "success":
+            flash('Added new user!', 'success')
+            return redirect(url_for('admin.user_dashboard'))
+        elif result == "email_exists":
+            flash('An account with this email already exists.', 'danger')
+        elif result == "phone_exists":
+            flash('An account with this phone number already exists.', 'danger')
+        else:
+            flash('Something went trying to add a client.', 'danger')
+    return render_template('Register.html', form=form)
+
+@admin_bp.route('/add_professional', methods=['GET', 'POST'])
+@accesslvl_required(2)
+def add_professional():
+    form = RegisterationProfessionalForm()
+    if form.validate_on_submit():
+        result = professionalRegistration_form_handler(form)
+        if result == "success":
+            flash('Added new user!', 'success')
+            return redirect(url_for('admin.user_dashboard'))
+        elif result == "email_exists":
+            flash('An account with this email already exists.', 'danger')
+        elif result == "phone_exists":
+            flash('An account with this phone number already exists.', 'danger')
+        else:
+            flash('Something went trying to add a client.', 'danger')
+    return render_template('RegisterProfessional.html', form=form)
+
+# Super Admin related tasks
+@admin_bp.route('/')
+@accesslvl_required(0)
+def home():
+    return render_template('superadmin_home.html')
