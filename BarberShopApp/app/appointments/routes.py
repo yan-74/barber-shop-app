@@ -12,9 +12,14 @@ def list_appointments():
     '''renders all appointments'''
     appointments = db.get_appointments()
     for app in appointments:
+        client = db.get_user_by_id(app.client_id)
+        professional = db.get_user_by_id(app.professional_id)
         if app.appointment_date < date.today():
             app.status = False
-    return render_template('appointments.html', appointments=appointments, can_edit=False)
+        #Add attributes dynamically to appointment object
+        app.client_name = client.get_name()
+        app.professional_name = professional.get_name()
+    return render_template('appointments.html', appointments=appointments, can_edit=False, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
 @login_required
@@ -23,12 +28,16 @@ def list_my_appointments():
     appointments = db.get_appointments()
     my_appointments = []
     for app in appointments:
+        client = db.get_user_by_id(app.client_id)
+        professional = db.get_user_by_id(app.professional_id)
         if app.appointment_date < date.today():
             app.status = False
-        if app.client_id == current_user.get_id():
+        if app.client_id == current_user.get_id() or app.professional_id == current_user.get_id():
             my_appointments.append(app)
-
-    return render_template('appointments.html', appointments=my_appointments, can_edit=True)
+        #Add attributes dynamically to appointment object
+        app.client_name = client.get_name()
+        app.professional_name = professional.get_name()
+    return render_template('appointments.html', appointments=my_appointments, can_edit=True, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
 @login_required

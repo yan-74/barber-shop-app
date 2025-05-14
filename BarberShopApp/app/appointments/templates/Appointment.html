@@ -12,7 +12,7 @@
         <p><strong>Professional:</strong> {{ professional }}</p>
         <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
         <p><strong>Time Slot:</strong> {{ appointment.time_slot }}</p>
-        <p><strong>Status:</strong> {{ appointment.status }}</p>
+        <p><strong>Status:</strong> {{ 'Open' if appointment.status else 'Closed' }}</p>
         <hr>
 
         <div class="helpful-section">

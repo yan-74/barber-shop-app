@@ -10,13 +10,15 @@
     {% if can_edit %} 
     <a href="{{ url_for('appointment.appointment_detail', appointment_id=appointment.appointment_id) }}" class="report-link">
     {% endif %}
-        <div class="report-card"> 
+        <div class="report-card {% if appointment.client_id == current_user_id %}client_appointment
+        {% elif appointment.professional_id == current_user_id %}prof_appointment
+        {% endif %}"> 
             <h3>ID: {{ appointment.appointment_id }}</h3>
-            <p><strong>Client: </strong> {{ appointment.client_id }}</p>
-            <p><strong>Professional: </strong> {{ appointment.professional_id }}</p>
+            <p><strong>Client: </strong> {{ appointment.client_name }}</p>
+            <p><strong>Professional: </strong> {{ appointment.professional_name }}</p>
             <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
             <p><strong>Time Slot:</strong> {{ appointment.time_slot }}</p>
-            <p><strong>Status:</strong> {{ appointment.status }}</p>
+            <p><strong>Status:</strong> {{ 'Open' if appointment.status else 'Closed' }}</p>
         </div>
     {% if can_edit %}
     </a>
