@@ -19,6 +19,8 @@ def login():
                 login_user(user)
                 flash('Login successful', 'success')
                 return redirect_on_login(user)
+            else:
+                flash('Invalid credentials.', 'danger')
         else:
             flash('Invalid credentials.', 'danger')
     return render_template('Login.html', form=form)
