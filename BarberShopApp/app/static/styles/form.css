@@ -120,6 +120,24 @@ button.btn:hover, input.btn:hover {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.client_appointment {
+    background-color: #141414;
+    border: 1px solid #248025;
+    padding: 20px;
+    border-radius: 10px;
+    width: 280px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prof_appointment {
+    background-color: #141414;
+    border: 1px solid #78ffff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 280px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
 .report-card h3 {
     color: #a78c52;
     margin-bottom: 10px;
