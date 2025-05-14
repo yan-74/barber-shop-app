@@ -3,6 +3,7 @@
 {% block title %} <title> Appointment #: {{context['id']}} Details Page </title> {% endblock %}
 
 {% block root %} 
+    <script src="{{ url_for('main.static', filename='js/confirmation.js') }}"></script>    
     <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
     <section class="detail_info">
         <h1> Appointment #: {{context['id']}} </h1>
@@ -48,7 +49,7 @@
             <button type="submit" formaction="{{ url_for('appointment.appointment_detail', appointment_id=context['id']) }}" class="admin_button btn">
                 EDIT APPOINTMENT
             </button>
-            <button type="submit" formaction="{{ url_for('admin.delete_appointment', id=context['id']) }}" class="admin_button btn">
+            <button type="submit" id="delete_button" formaction="{{ url_for('admin.delete_appointment', id=context['id']) }}" class="admin_button btn">
                 DELETE APPOINTMENT
             </button>
         </form>
