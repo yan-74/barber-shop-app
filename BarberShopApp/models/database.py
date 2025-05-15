@@ -86,7 +86,7 @@ class Database:
 
         
     def get_all_users(self):
-        qry = 'SELECT * FROM users'
+        qry = 'SELECT * FROM users ORDER BY user_id'
         users_obj_list = []
         with self.__connection.cursor() as curr:
             curr.execute(qry)
@@ -310,7 +310,7 @@ class Database:
         try:
             qry = """
                 SELECT appointment_id, client_id, professional_id, appointment_date, time_slot, status
-                FROM appointments;
+                FROM appointments ORDER BY appointment_id;
             """
             with self.db_conn().cursor() as curr:
                 curr.execute(qry)
