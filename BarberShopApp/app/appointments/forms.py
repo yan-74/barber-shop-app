@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from wtforms import SelectField, validators, SubmitField
-from wtforms.validators import DataRequired, ValidationError, InputRequired
+from wtforms.validators import DataRequired, ValidationError, InputRequired, Optional
 from wtforms.fields import DateField
 from datetime import date
     
@@ -29,3 +29,7 @@ class EditAppointmentForm(AppointmentForm):
     status = SelectField('Status', choices=[('True', "Open"), ('False', "Closed")])
     submit = SubmitField('Edit Appointment')
 
+class AppointmentFilterForm(FlaskForm):
+    professional_id = SelectField('Filter by Professional', coerce=int, validators=[Optional()])
+    appointment_date = DateField('Filter by Date', format='%Y-%m-%d', validators=[Optional()])
+    submit = SubmitField('Filter')

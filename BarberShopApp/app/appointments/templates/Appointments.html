@@ -3,6 +3,21 @@
 
 <h1 class="header">Appointments:</h1>
 <p class="header">Click on one to view full details.</p>
+<!--Add if statement so filter form doesnt show up for my_appointments-->
+{% if form %}
+    <form method="POST" action="{{ url_for('appointment.list_appointments') }}" id="filter_form">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.professional_id.label }} : {{ form.professional_id() }}
+        </div>
+        <div>
+            {{ form.appointment_date.label }} : {{ form.appointment_date() }}
+        </div>
+        <div>
+            {{ form.submit() }}
+        </div>
+    </form>
+{% endif %}
 
 <div class="reports-wrapper">
     {% for appointment in appointments %}

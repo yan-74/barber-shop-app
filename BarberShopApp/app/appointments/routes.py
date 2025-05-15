@@ -10,7 +10,41 @@ from datetime import date, datetime
 @appointments_bp.route('/appointments', methods=['GET', 'POST'])
 def list_appointments():
     '''renders all appointments'''
+
+    #get professionals to set dropdown choices
+    professionals=get_professionals()
+    form = AppointmentFilterForm()
+    form.professional_id.choices = [(-1, 'All Professionals')] + [
+        (p.get_id(), p.get_name()) for p in professionals
+    ]
+    
+    #set default values for filtering
+    selected_prof_id = -1
+    selected_date = None
+
+    if form.validate_on_submit():
+        selected_prof_id = form.professional_id.data
+        selected_date = form.appointment_date.data
+        return redirect(url_for('appointment.list_appointments', 
+                                professional_id=selected_prof_id,
+                                appointment_date=selected_date.strftime('%Y-%m-%d') if selected_date else ''))
+    
+    # Retrieve from query string on GET (after redirect)
+    if request.method == 'GET':
+        selected_prof_id = request.args.get('professional_id', default=-1, type=int)
+        selected_date_str = request.args.get('appointment_date', default=None)
+        #check if filter date is in the right format, if not date = none
+        if selected_date_str:
+            try:
+                selected_date = datetime.strptime(selected_date_str, '%Y-%m-%d').date()
+                form.appointment_date.data = selected_date
+            except ValueError:
+                selected_date = None
+        form.professional_id.data = selected_prof_id
+
     appointments = db.get_appointments()
+    filtered_appointments=[]
+
     for app in appointments:
         client = db.get_user_by_id(app.client_id)
         professional = db.get_user_by_id(app.professional_id)
@@ -19,7 +53,14 @@ def list_appointments():
         #Add attributes dynamically to appointment object
         app.client_name = client.get_name()
         app.professional_name = professional.get_name()
-    return render_template('appointments.html', appointments=appointments, can_edit=False, current_user_id=current_user.get_id())
+
+        #Only shows appointments that matches the selected professional and date
+        #All appointments are shown if no filter is applied
+        if (selected_prof_id == -1 or app.professional_id == selected_prof_id) and \
+           (selected_date is None or app.appointment_date == selected_date):
+            filtered_appointments.append(app)
+
+    return render_template('appointments.html', appointments=filtered_appointments, form=form, can_edit=False, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
 @login_required
@@ -37,7 +78,8 @@ def list_my_appointments():
         #Add attributes dynamically to appointment object
         app.client_name = client.get_name()
         app.professional_name = professional.get_name()
-    return render_template('appointments.html', appointments=my_appointments, can_edit=True, current_user_id=current_user.get_id())
+    #set form as none since there is no need for filtering
+    return render_template('appointments.html', appointments=my_appointments, form=None, can_edit=True, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
 @login_required

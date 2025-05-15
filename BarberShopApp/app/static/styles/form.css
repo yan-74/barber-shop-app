@@ -237,3 +237,14 @@ button.btn:hover, input.btn:hover {
 #review_form {
     display: none;
 }
+
+#filter_form {
+    display: flex;
+    flex-direction: column; /* stack items vertically */
+    align-items: center;    /* center horizontally */
+    gap: 10px; /* spacing between form elements */
+}
+
+#filter_form label {
+    color: white;
+}
