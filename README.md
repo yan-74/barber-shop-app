@@ -66,3 +66,25 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:5000
 Press CTRL+C to quit
 ```
+
+## Admin Logins:
+
+### User Admin:
+
+> Email: user_manager1@gmail.com  
+
+> Password: 123
+
+
+### Appointment Admin:
+
+> Email: appoint_manager1@gmail.com  
+
+> Password: 456
+
+### Superadmin:
+
+> Email: nasr@gmail.com 
+
+> Password: abc123
+
