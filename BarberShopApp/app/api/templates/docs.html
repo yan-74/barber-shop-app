@@ -3,15 +3,92 @@
     <head> 
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> API Docs </title>
+        <title> API Documentation </title>
         <style> 
+            *{
+                margin: 0;
+                padding: 0;
+            }
             body{
                 background-color: #141414;
                 color: #ccc;
+                font-family: "Roboto";
+                
             }
+            main{
+                padding-top: 100px;
+            }
+            nav{
+                background-color: #191919;
+                position:fixed;
+                z-index: 10000;
+                top: 0px;
+                width: 100%;
+                padding: 40px;
+            }
+            nav ul{
+                list-style: none;
+                display: flex;
+                justify-content: flex-start;
+                gap: 3rem;
+                
+            }
+            nav a {
+                text-decoration: none;
+                font-weight: bold;
+                margin-left: 20px;
+                color: white;
+            }
+            nav a:hover{
+                text-decoration: 2px underline;
+                color: #D9BC80;
+            }
+            section{
+                padding: 4rem;
+                text-align: center;
+                border-bottom: 1px solid #333;
+            }
+            code{ 
+                display: block; 
+                text-align: center;
+                margin: 1rem;   
+            }
+            ul{
+                text-align: left;
+                margin-top: 1rem;
+            }
+
+            h2{
+                padding-bottom: 40px;
+                padding-top: 60px;
+                color: #D9BC80;
+            }
+            pre{
+                text-align: left;
+                background-color: #222;
+                border-radius: 7px;
+                margin-bottom: 1rem;
+                width: 40%;
+            }
+
+            h3{
+                padding-bottom: 20px;
+            }
+            
+            h4{
+                text-align: left;
+                text-decoration: underline;
+            }
+
+            .request,
+            .response{
+                display: flex;
+                justify-content: center;  
+            }
+
         </style>
     </head>
-    <body>  
+    <body> 
         <nav> 
             <ul> 
                 <li> <a href="#auth"> Authentication </a></li>
@@ -206,14 +283,14 @@
                     {        
                         "product_id": 1
                         "name": "All Soft Shampoo",
-                        "description": "Gratest shampoo",
+                        "description": "Greatest shampoo",
                         "price": 8.99,
                         "quantity": 400
                     },
                     {        
                         "product_id": 2
                         "name": "All Soft Conditioner",
-                        "description": "Gratest conditioner",
+                        "description": "Greatest conditioner",
                         "price": 9.99,
                         "quantity": 350
                     }
@@ -238,7 +315,7 @@
                    {        
                         "product_id": 1
                         "name": "All Soft Shampoo",
-                        "description": "Gratest shampoo",
+                        "description": "Greatest shampoo",
                         "price": 8.99,
                         "quantity": 400
                     }
@@ -252,4 +329,4 @@
         </section>
         </main>
     </body>
-</html>       
+</html>
