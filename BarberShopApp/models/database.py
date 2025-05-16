@@ -129,7 +129,7 @@ class Database:
                     user.get_address(),
                     user.get_password(),
                     user.get_description(),
-                    user.get_profile_pic(),  # ✅ added here
+                    user.get_profile_pic(),
                     user.get_id()
                 ))
                 self.__connection.commit()
