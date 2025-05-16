@@ -11,13 +11,21 @@
             }
         </style>
     </head>
-    <body> 
+    <body>  
+        <nav> 
+            <ul> 
+                <li> <a href="#auth"> Authentication </a></li>
+                <li> <a href="#user"> User </a></li> 
+                <li> <a href="#appointment"> Appointment </a></li>
+                <li> <a href="#products"> Products </a></li>    
+            </ul>
+        </nav>
+        <main>
         <section id="hero">
-            <h1> API for User and Appointment Management</h1>
-            <p> This API provides functionality for user and appointments management. </p>
-            <p> It supports operations such as creating, updating, deleting and retrieving user information, as well as information about appointments.</p>        
+            <h1> API for User, Products and Appointment</h1>
+            <p> This API allows you to receive general information about users, appointments and products. </p>
         </section>
-        <section class="routes"> 
+        <section id="auth"> 
             <h2> Authentication </h2>
             <p> All routes defined in API blueprint require a JWT token. </p>
             <p>Example for obtaining a token:</p>
@@ -42,10 +50,15 @@
                     }
                 </pre>
             </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: Access token returned successfully.</li>
+                <li> 401: Invalid credentials. </li>
+            </ul>
         </section>
 
-        <section class="routes">
-            <h2>API routes || User related || Get list of users </h2>
+        <section id="user">
+            <h2>API routes || Get list of users </h2>
             <p> This route retrieves a list of existing users.</p>
             <div class="code">
                 <code> GET /api/users </code>
@@ -89,7 +102,7 @@
         </section>
 
 
-        <section class="routes">
+        <section>
             <h2>API routes || Get information about a specific user </h2>
             <p> This route retrieves information about a specific user. You must provide a positive integer value representing user_id.</p>
             <div class="code">
@@ -120,8 +133,8 @@
             </ul>
         </section>
 
-        <section class="routes">
-            <h2>API routes || Appointment related || Get list of appointments </h2>
+        <section id="appointment">
+            <h2>API routes || Get list of appointments </h2>
             <p> This route retrieves a list of existing appointments.</p>
             <div class="code">
                 <code> GET /api/appointments </code>
@@ -142,21 +155,19 @@
                         "client_id": 4,
                         "professional_id": 245,
                         "appointment_date": "2025-07-12",
-                        "time_slot": "15:00-16:00", !!CHECK IT 
+                        "time_slot": "15:00-16:00", 
                         "status": "pending"
                     }
                 </pre>
             </div>
             <h4> Response codes</h4>
             <ul>
-                <li>202: List of appointments successfully returned.</li>
+                <li>200: List of appointments successfully returned.</li>
                 <li>404: No appointments found.</li>
             </ul>
         </section>
 
-
-
-        <section class="routes">
+        <section>
             <h2>API routes || Get information about a specific appointment </h2>
             <p> This route retrieves information about a specific appointment. You must provide a positive integer value representing appointment_id.</p>
             <div class="code">
@@ -182,8 +193,9 @@
             </ul>
         </section>
         
-        <section class="routes">
-            <h2 id="products">API routes || Get list of products</h2>
+
+        <section id="products">
+            <h2>API routes || Get list of products</h2>
             <p> This route retrieves a list of existing products.</p>
             <div class="code">
                 <code> GET /api/products </code>
@@ -214,7 +226,7 @@
             </ul>
         </section>
 
-        <section class="routes">
+        <section>
             <h2>API routes || Get information about a specific product </h2>
             <p> This route retrieves information about a specific product. You must provide a positive integer value representing product_id.</p>
             <div class="code">
@@ -238,6 +250,6 @@
                 <li> 404: Product not found.</li>
             </ul>
         </section>
-
+        </main>
     </body>
-</html>
+</html>       
