@@ -121,3 +121,37 @@ def get_appointment(appointment_id):
         'status': appointment.status
         }
     return jsonify(appointments_dict), 200
+
+# -- Products API --
+@api_bp.route('/products', methods=['GET'])
+@jwt_required()
+def get_products():
+    products = db.get_products()
+    if not products:
+        return jsonify({'error':'resources were not found'}),404
+    products_list = []
+    for product in products:
+        products_dict = {
+            'product_id':product.product_id,
+            'name':product.name,
+            'price':product.price,
+            'description':product.description,
+            'quantity':product.quantity
+        }
+        products_list.append(products_dict)
+    return jsonify(products_list), 200
+
+@api_bp.route('/products/<int:product_id>', methods=['GET'])
+@jwt_required()
+def get_product(product_id):
+    product = db.get_product_by_id(product_id)
+    if not product:
+        return jsonify({'error':'resources were not found'}), 404
+    products_dict = {
+        'product_id':product.product_id,
+        'name':product.name,
+        'price':product.price,
+        'description':product.description,
+        'quantity':product.quantity
+    }
+    return jsonify(products_dict), 200
