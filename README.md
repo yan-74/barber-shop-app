@@ -16,7 +16,18 @@
 
  > Here we have listed the personal choices we made when building the website:
 
- - It did make sense for memebers to see information on every single user registered to the site so we made it so that only user_admin or the superadmin can do that
+ - We decided not to implement services in the database so that the user can decide for themself when they arrive for the appointment.
+ - That's also why we have a price list in the home page for examples of services and their recommended prices, since professionals set their own prices
+
+ - We chose to make the email address the unique identifier instead of having a username, which doesn't really make sense for a barber shop website.
+ - We chose to not allow un-logged in users to view all existing bookings, since it didn't make sense to us why strangers could see your bookings.
+ - It didn't make sense for memebers to see information on every single user registered to the site so we made it so that only user_admin or the superadmin can do that
+
+ - We also chose to not have a search filter for appointments, it didn't make sense for our project since we decided that appointments don't have titles, so it would be difficult to search for them.
+ - We chose to only let logged in users view the details of their own appointments, since it didn't make sense for other people to be able to see your name, appointment time, etc...
+
+ - We decided to allow users to make multiple reports for one appointment, since the restriction didn't make sense for our project.
+ 
 
  ## Steps to run:
  
