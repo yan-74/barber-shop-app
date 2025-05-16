@@ -4,7 +4,7 @@
 
 {% block root %} 
     <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
-    <h1> List of all Existing Users: </h1>
+    <h1 style="text-align:center;margin-top:25px"> List of all Existing Users</h1>
     <form method="POST">
         <button class="admin_button btn" type="submit" formaction="{{ url_for('admin.add_client') }}"> ADD CLIENT </button>
         <button class="admin_button btn" type="submit" formaction="{{ url_for('admin.add_professional') }}"> ADD PROFESSIONAL </button>

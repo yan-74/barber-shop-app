@@ -1,4 +1,5 @@
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileAllowed, FileField
 from wtforms import StringField, SubmitField, DecimalField
 from wtforms.validators import DataRequired, Length, NumberRange, Optional
 import decimal
@@ -10,6 +11,9 @@ class ProfileForm(FlaskForm):
     email = StringField('email', validators=[Length(min=3, max=50)])
     description = StringField('description')
     submit = SubmitField('Update Profile')
+    profile_pic = FileField("Profile Picture", validators=[
+        FileAllowed(['jpg', 'jpeg', 'png', 'gif'])
+    ])
     
 
 class AdminPanel(FlaskForm):
