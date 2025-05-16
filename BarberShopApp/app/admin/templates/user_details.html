@@ -40,23 +40,27 @@
                 <th> Warnings: </th>
                 <td> {{ context['warnings'] }} </td>
             </tr>
+            <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+                <img src="{{ url_for('static', filename='uploads/' + context['profile_pic']) }}"
+                    alt="Profile Picture"
+                    style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+            </div>
         </table>
     </section>
 
     <section class="admin_controls">
         <form method="post">
-            {{ admin_panel.warn_button(class="admin_button btn") }}
+            {{ admin_panel.warn_button(class="admin_button btn warn") }}
             {% if context['is_blocked'] == False %}
-                {{ admin_panel.block_button(class="admin_button btn") }}
+                {{ admin_panel.block_button(class="admin_button btn block") }}
             {% else %}
-                {{ admin_panel.block_button(value='UNBLOCK', class="admin_button btn") }}
+                {{ admin_panel.block_button(value='UNBLOCK', class="admin_button btn unblock") }}
             {% endif %}
-            {{ admin_panel.delete_button(class="admin_button btn") }}
+            {{ admin_panel.delete_button(class="admin_button btn delete") }}
         </form>
     
-        <div class="admin_button">
-            <a href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
-        </div>
+        
+        <a class="admin-link" href="{{ url_for('admin.admin_edit_profile', user_id=context['id']) }}" class="btn">Edit Profile</a>
         </section>
     
 

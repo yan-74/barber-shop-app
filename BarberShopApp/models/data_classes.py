@@ -34,7 +34,7 @@ class Appointment:
         
 # user class
 class User(UserMixin):
-    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked, num_of_warns):
+    def __init__(self, user_id, name, phone, email, pay_rate, address, password, description, access_lvl, user_role, is_blocked, num_of_warns, profile_pic=None):
         self.__user_id = user_id
         self.__name = name
         self.__phone = phone
@@ -47,6 +47,9 @@ class User(UserMixin):
         self.__user_role = user_role
         self.__is_blocked = is_blocked
         self.__num_of_warns = num_of_warns
+        self.__profile_pic = profile_pic
+
+
 
     def __str__(self):
         return f"ID: {self.__user_id}, Full Name: {self.__name}, Role: {self.__user_role}"
@@ -84,9 +87,14 @@ class User(UserMixin):
     
     def get_is_blocked(self):
         return self.__is_blocked
+    
 
     def get_num_of_warns(self):
         return self.__num_of_warns
+    
+    
+    def get_profile_pic(self):
+        return self.__profile_pic
 
     def set_name(self, name):
         self.__name = name
@@ -121,6 +129,8 @@ class User(UserMixin):
     def set_num_of_warns(self, num_of_warns):
         self.__num_of_warns = num_of_warns
 
+    def set_profile_pic(self, profile_pic):
+        self.__profile_pic = profile_pic
 
 
 class Log:

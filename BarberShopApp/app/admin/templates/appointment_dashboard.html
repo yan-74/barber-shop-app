@@ -4,7 +4,7 @@
 
 {% block root %} 
     <link href="{{ url_for('main.static', filename='styles/admin.css') }}" rel="stylesheet">
-    <h1> List of all Existing Appointments: </h1>
+    <h1 style="text-align:center;margin-top:25px"> List of all Existing Appointments </h1>
     <section class="admin-block">
         <table>
             {% for appointment in list_of_appointments %}
