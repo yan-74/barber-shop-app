@@ -279,6 +279,62 @@
             </ul>
         </section>
         
+        <section class="routes">
+            <h2 id="products">API routes || Get list of products</h2>
+            <p> This route retrieves a list of existing products.</p>
+            <div class="code">
+                <code> GET /api/products </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {        
+                        "product_id": 1
+                        "name": "All Soft Shampoo",
+                        "description": "Gratest shampoo",
+                        "price": 8.99,
+                        "quantity": 400
+                    },
+                    {        
+                        "product_id": 2
+                        "name": "All Soft Conditioner",
+                        "description": "Gratest conditioner",
+                        "price": 9.99,
+                        "quantity": 350
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: List of products successfully returned.</li>
+                <li>404: No products found.</li>
+            </ul>
+        </section>
+
+        <section class="routes">
+            <h2>API routes || Get information about a specific product </h2>
+            <p> This route retrieves information about a specific product. You must provide a positive integer value representing product_id.</p>
+            <div class="code">
+                <code> GET /api/products/product_id </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                   {        
+                        "product_id": 1
+                        "name": "All Soft Shampoo",
+                        "description": "Gratest shampoo",
+                        "price": 8.99,
+                        "quantity": 400
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: Product information successfully returned.</li>
+                <li> 404: Product not found.</li>
+            </ul>
+        </section>
 
     </body>
 </html>
