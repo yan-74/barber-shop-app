@@ -3,6 +3,7 @@
     <head> 
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
         <title> API Documentation </title>
         <style> 
             *{
@@ -86,6 +87,104 @@
                 justify-content: center;  
             }
 
+            #curl{
+                padding: 30px 40px;
+                max-width: 800px;
+                text-align: center;
+                margin: 0 auto;
+            }
+            #curl h2, h3{
+                font-size: 1.25rem;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            #curl p{
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            #curl pre{ 
+                margin-bottom: 1rem;
+                padding: 20px;
+                width: 100%;
+                font-size: 0.95rem;
+            }
+            
+            footer{
+                background-color: #141414;
+            }
+            #footer-wrapper {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                text-align: left;
+                flex-wrap: wrap;
+                gap: 40px;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 40px 20px;
+            }
+
+            #col-one, #col-two, #col-three {
+                min-width: 250px;
+                padding: 0 20px;
+            }
+
+            #footer-wrapper h2 {
+                color: #A78C52;
+                margin-bottom: 16px;
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            #footer-wrapper p,
+            #footer-wrapper li {
+                color: #B3B1AA;
+                font-size: 0.95rem;
+                margin: 6px 0;
+            }
+
+            #footer-wrapper a {
+                color: #D9BC80;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            #footer-wrapper a:hover {
+                color: #ffffff;
+            }
+
+            #footer-wrapper img {
+                max-width: 150px;
+                height: auto;
+                margin-top: 10px;
+            }
+
+            #copy-text {
+                font-size: 0.8rem;
+                color: #888;
+                text-align: center;
+                margin-top: 30px;
+                border-top: 1px solid #333;
+                padding-top: 20px;
+                padding-bottom: 15px;
+            }
+
+            #col-three ul {
+                display: flex;
+                gap: 15px;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                justify-content: space-around;
+                justify-items: flex-start;
+                size: 10px;
+            }
+
+            #col-three ul li a {
+                font-size: 1.5rem;
+                transition: color 0.3s ease, transform 0.3s ease;
+            }
         </style>
     </head>
     <body> 
@@ -94,7 +193,8 @@
                 <li> <a href="#auth"> Authentication </a></li>
                 <li> <a href="#user"> User </a></li> 
                 <li> <a href="#appointment"> Appointment </a></li>
-                <li> <a href="#products"> Products </a></li>    
+                <li> <a href="#products"> Products </a></li>
+                <li> <a href="#curl"> CURL Examples </a></li>    
             </ul>
         </nav>
         <main>
@@ -327,6 +427,77 @@
                 <li> 404: Product not found.</li>
             </ul>
         </section>
+
+        <section id="curl"> 
+            <h2> Examples of using CURL requests </h2>
+            <p> All examples assume that the API is running locally on <code>localhost:5069</code></p>
+            <p> Make sure you are using your current JWT_TOKEN.</p>    
+            <h3>Getting JWT TOKEN</h3>
+            <pre> 
+                curl -X POST http://localhost:5069/api/login \
+                -H "Content-Type: application/json" \
+                -d '{"email: youremail@email.com", "password: "your_password"}'
+            </pre>
+            
+            <h3> Get all users </h3>
+            <pre> 
+                curl -X GET http://localhost:5069/api/users \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific user by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/users/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>List all appointments</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/appointments \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific appointment by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/appointments/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>List all products</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/products \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific product by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/products/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+        </section>
         </main>
+        <footer> 
+            <div id="footer-wrapper">
+                <div id="col-one">
+                    <h2> CONTACT INFORMATION </h2>
+                    <p>  barbershop@gmail.com</p> 
+                    <p> +1(456)-234-2481</p>
+                    <p>  278 Sherbrooke St W, Montreal, Quebec H2X 1X9</p>    
+                </div>
+                <div id="col-two">
+                    <img src="{{ url_for('main.static', filename='images/logo.png') }}" alt="Barbershop Logo">
+                </div>
+                <div id="col-three"> 
+                    <h2> OUR SOCIALS </h2>
+                    <ul>                
+                        <li><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li> 
+                        <li><a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://pinterest.com" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p id="copy-text"> © Copyright 2025, The Stylish Barbershop Group, LLC. || All Rights Reserved </p>
+        </footer>
     </body>
 </html>
