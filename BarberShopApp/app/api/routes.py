@@ -1,11 +1,8 @@
-from flask import jsonify, request, render_template
-from flask_jwt_extended import jwt_required, get_jwt_identity, create_access_token
-from models.database import db
-from models.data_classes import User
-from app.api import api_bp
-from werkzeug.security import generate_password_hash
 from datetime import timedelta
-
+from flask import jsonify, request, render_template
+from flask_jwt_extended import jwt_required,create_access_token
+from models.database import db
+from app.api import api_bp
 
 # -- DOCS  --
 @api_bp.route('/docs', methods=["GET"])
@@ -85,6 +82,8 @@ def get_user(user_id):
             'num_of_warns': user.get_num_of_warns()
     }
     return jsonify(user_dict), 200
+
+
 
 # -- Appointments API --
 @api_bp.route('/appointments', methods=['GET'])
