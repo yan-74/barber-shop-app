@@ -3,21 +3,206 @@
     <head> 
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> API Docs </title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <title> API Documentation </title>
         <style> 
+            *{
+                margin: 0;
+                padding: 0;
+            }
             body{
                 background-color: #141414;
                 color: #ccc;
+                font-family: "Roboto";
+                
+            }
+            main{
+                padding-top: 100px;
+            }
+            nav{
+                background-color: #191919;
+                position:fixed;
+                z-index: 10000;
+                top: 0px;
+                width: 100%;
+                padding: 40px;
+            }
+            nav ul{
+                list-style: none;
+                display: flex;
+                justify-content: flex-start;
+                gap: 3rem;
+                
+            }
+            nav a {
+                text-decoration: none;
+                font-weight: bold;
+                margin-left: 20px;
+                color: white;
+            }
+            nav a:hover{
+                text-decoration: 2px underline;
+                color: #D9BC80;
+            }
+            section{
+                padding: 4rem;
+                text-align: center;
+                border-bottom: 1px solid #333;
+            }
+            code{ 
+                display: block; 
+                text-align: center;
+                margin: 1rem;   
+            }
+            ul{
+                text-align: left;
+                margin-top: 1rem;
+            }
+
+            h2{
+                padding-bottom: 40px;
+                padding-top: 60px;
+                color: #D9BC80;
+            }
+            pre{
+                text-align: left;
+                background-color: #222;
+                border-radius: 7px;
+                margin-bottom: 1rem;
+                width: 40%;
+            }
+
+            h3{
+                padding-bottom: 20px;
+            }
+            
+            h4{
+                text-align: left;
+                text-decoration: underline;
+            }
+
+            .request,
+            .response{
+                display: flex;
+                justify-content: center;  
+            }
+
+            #curl{
+                padding: 30px 40px;
+                max-width: 800px;
+                text-align: center;
+                margin: 0 auto;
+            }
+            #curl h2, h3{
+                font-size: 1.25rem;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            #curl p{
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            #curl pre{ 
+                margin-bottom: 1rem;
+                padding: 20px;
+                width: 100%;
+                font-size: 0.95rem;
+            }
+            
+            footer{
+                background-color: #141414;
+            }
+            #footer-wrapper {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                text-align: left;
+                flex-wrap: wrap;
+                gap: 40px;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 40px 20px;
+            }
+
+            #col-one, #col-two, #col-three {
+                min-width: 250px;
+                padding: 0 20px;
+            }
+
+            #footer-wrapper h2 {
+                color: #A78C52;
+                margin-bottom: 16px;
+                font-size: 1.2rem;
+                letter-spacing: 1px;
+            }
+
+            #footer-wrapper p,
+            #footer-wrapper li {
+                color: #B3B1AA;
+                font-size: 0.95rem;
+                margin: 6px 0;
+            }
+
+            #footer-wrapper a {
+                color: #D9BC80;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+
+            #footer-wrapper a:hover {
+                color: #ffffff;
+            }
+
+            #footer-wrapper img {
+                max-width: 150px;
+                height: auto;
+                margin-top: 10px;
+            }
+
+            #copy-text {
+                font-size: 0.8rem;
+                color: #888;
+                text-align: center;
+                margin-top: 30px;
+                border-top: 1px solid #333;
+                padding-top: 20px;
+                padding-bottom: 15px;
+            }
+
+            #col-three ul {
+                display: flex;
+                gap: 15px;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                justify-content: space-around;
+                justify-items: flex-start;
+                size: 10px;
+            }
+
+            #col-three ul li a {
+                font-size: 1.5rem;
+                transition: color 0.3s ease, transform 0.3s ease;
             }
         </style>
     </head>
     <body> 
+        <nav> 
+            <ul> 
+                <li> <a href="#auth"> Authentication </a></li>
+                <li> <a href="#user"> User </a></li> 
+                <li> <a href="#appointment"> Appointment </a></li>
+                <li> <a href="#products"> Products </a></li>
+                <li> <a href="#curl"> CURL Examples </a></li>    
+            </ul>
+        </nav>
+        <main>
         <section id="hero">
-            <h1> API for User and Appointment Management</h1>
-            <p> This API provides functionality for user and appointments management. </p>
-            <p> It supports operations such as creating, updating, deleting and retrieving user information, as well as information about appointments.</p>        
+            <h1> API for User, Products and Appointment</h1>
+            <p> This API allows you to receive general information about users, appointments and products. </p>
         </section>
-        <section class="routes"> 
+        <section id="auth"> 
             <h2> Authentication </h2>
             <p> All routes defined in API blueprint require a JWT token. </p>
             <p>Example for obtaining a token:</p>
@@ -42,10 +227,15 @@
                     }
                 </pre>
             </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: Access token returned successfully.</li>
+                <li> 401: Invalid credentials. </li>
+            </ul>
         </section>
 
-        <section class="routes">
-            <h2>API routes || User related || Get list of users </h2>
+        <section id="user">
+            <h2>API routes || Get list of users </h2>
             <p> This route retrieves a list of existing users.</p>
             <div class="code">
                 <code> GET /api/users </code>
@@ -89,7 +279,7 @@
         </section>
 
 
-        <section class="routes">
+        <section>
             <h2>API routes || Get information about a specific user </h2>
             <p> This route retrieves information about a specific user. You must provide a positive integer value representing user_id.</p>
             <div class="code">
@@ -119,106 +309,9 @@
                 <li> 404: User not found.</li>
             </ul>
         </section>
-        
-         <section class="routes">
-            <h2>API routes || Create new user </h2>
-            <p> Creates a new user. You must provide information for a user to be created.</p>
-            <div class="code">
-                <code> POST /api/users/ </code>
-            </div>
-            <h3> Request </h3>
-            <div class="request">
-                <pre> 
-                    {
-                        "name": "Jane Doe",
-                        "phone": "+1234233434",
-                        "address": "45 Random Street",
-                        "pay_rate": null,
-                        "email": "test@example.com",
-                        "description": "Some random description",
-                        "access_lvl": 3,
-                        "user_role": "client",
-                        "is_blocked": false,
-                        "num_of_warns": 0
-                    }
-                </pre>
-            </div>
-            <h4> Response codes</h4>
-            <ul>
-                <li>201: User successfully created.</li>
-                <li>400: Required fields missing.</li>
-                <li>409: Email or phone already exists.</li>
-                <li>500: Server error occurred.</li>
-            </ul>
-        </section>
-    
-            <section class="routes">
-            <h2>API routes || Update existing user </h2>
-            <p> Updates existing user. You must provide updated information.</p>
-            <div class="code">
-                <code> PUT /api/users/user_id </code>
-            </div>
-            <h3> Request </h3>
-            <div class="request">
-                <pre> 
-                    {
-                        "name": "Jane Doe Updated",
-                        "phone": "+1234233434",
-                        "address": "45 Random Street",
-                        "pay_rate": null,
-                        "email": "updated@example.com",
-                        "description": "new description",
-                        "access_lvl": 3,
-                        "password": "newsecurepassword"
-                        "user_role": "client",
-                        "is_blocked": false,
-                        "num_of_warns": 0
-                    }
-                </pre>
-            </div>
-            <h4> Response codes</h4>
-            <ul>
-                <li>200: User information successfully updated.</li>
-                <li>404: User not found.</li>
-                <li>403: You do not have permission to update this user.</li>
-            </ul>
-        </section>
 
-        <section class="routes">
-            <h2>API routes || Delete existing user </h2>
-            <p> Deletes existing user. You must provide a user id of the user you wish to delete.</p>
-            <div class="code">
-                <code> DELETE /api/users/user_id </code>
-            </div>
-            <h3> Request </h3>
-            <div class="request">
-                <pre> 
-                    {
-                        "name": "Jane Doe Updated",
-                        "phone": "+1234233434",
-                        "address": "45 Random Street",
-                        "pay_rate": null,
-                        "email": "updated@example.com",
-                        "description": "new description",
-                        "access_lvl": 3,
-                        "password": "newsecurepassword"
-                        "user_role": "client",
-                        "is_blocked": false,
-                        "num_of_warns": 0
-                    }
-                </pre>
-            </div>
-            <h4> Response codes</h4>
-            <ul>
-                <li>200: User successfully deleted.</li>
-                <li>404: User not found.</li>
-                <li>403: You do not have permission to delete this user.</li>
-            </ul>
-        </section>
-
-
-        <section class="routes">
-            <h2>API routes || Appointment related || Get list of appointments </h2>
+        <section id="appointment">
+            <h2>API routes || Get list of appointments </h2>
             <p> This route retrieves a list of existing appointments.</p>
             <div class="code">
                 <code> GET /api/appointments </code>
@@ -239,21 +332,19 @@
                         "client_id": 4,
                         "professional_id": 245,
                         "appointment_date": "2025-07-12",
-                        "time_slot": "15:00-16:00", !!CHECK IT 
+                        "time_slot": "15:00-16:00", 
                         "status": "pending"
                     }
                 </pre>
             </div>
             <h4> Response codes</h4>
             <ul>
-                <li>202: List of appointments successfully returned.</li>
+                <li>200: List of appointments successfully returned.</li>
                 <li>404: No appointments found.</li>
             </ul>
         </section>
 
-
-
-        <section class="routes">
+        <section>
             <h2>API routes || Get information about a specific appointment </h2>
             <p> This route retrieves information about a specific appointment. You must provide a positive integer value representing appointment_id.</p>
             <div class="code">
@@ -280,5 +371,133 @@
         </section>
         
 
+        <section id="products">
+            <h2>API routes || Get list of products</h2>
+            <p> This route retrieves a list of existing products.</p>
+            <div class="code">
+                <code> GET /api/products </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                    {        
+                        "product_id": 1
+                        "name": "All Soft Shampoo",
+                        "description": "Greatest shampoo",
+                        "price": 8.99,
+                        "quantity": 400
+                    },
+                    {        
+                        "product_id": 2
+                        "name": "All Soft Conditioner",
+                        "description": "Greatest conditioner",
+                        "price": 9.99,
+                        "quantity": 350
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: List of products successfully returned.</li>
+                <li>404: No products found.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>API routes || Get information about a specific product </h2>
+            <p> This route retrieves information about a specific product. You must provide a positive integer value representing product_id.</p>
+            <div class="code">
+                <code> GET /api/products/product_id </code>
+            </div>
+            <h3> Response </h3>
+            <div class="response">
+                <pre> 
+                   {        
+                        "product_id": 1
+                        "name": "All Soft Shampoo",
+                        "description": "Greatest shampoo",
+                        "price": 8.99,
+                        "quantity": 400
+                    }
+                </pre>
+            </div>
+            <h4> Response codes</h4>
+            <ul>
+                <li>200: Product information successfully returned.</li>
+                <li> 404: Product not found.</li>
+            </ul>
+        </section>
+
+        <section id="curl"> 
+            <h2> Examples of using CURL requests </h2>
+            <p> All examples assume that the API is running locally on <code>localhost:5069</code></p>
+            <p> Make sure you are using your current JWT_TOKEN.</p>    
+            <h3>Getting JWT TOKEN</h3>
+            <pre> 
+                curl -X POST http://localhost:5069/api/login \
+                -H "Content-Type: application/json" \
+                -d '{"email: youremail@email.com", "password: "your_password"}'
+            </pre>
+            
+            <h3> Get all users </h3>
+            <pre> 
+                curl -X GET http://localhost:5069/api/users \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific user by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/users/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>List all appointments</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/appointments \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific appointment by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/appointments/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>List all products</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/products \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+            <h3>Get a specific product by ID</h3>
+            <pre>
+                curl -X GET http://localhost:5069/api/products/1 \
+                -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </pre>
+
+        </section>
+        </main>
+        <footer> 
+            <div id="footer-wrapper">
+                <div id="col-one">
+                    <h2> CONTACT INFORMATION </h2>
+                    <p>  barbershop@gmail.com</p> 
+                    <p> +1(456)-234-2481</p>
+                    <p>  278 Sherbrooke St W, Montreal, Quebec H2X 1X9</p>    
+                </div>
+                <div id="col-two">
+                    <img src="{{ url_for('main.static', filename='images/logo.png') }}" alt="Barbershop Logo">
+                </div>
+                <div id="col-three"> 
+                    <h2> OUR SOCIALS </h2>
+                    <ul>                
+                        <li><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a></li> 
+                        <li><a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://pinterest.com" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p id="copy-text"> © Copyright 2025, The Stylish Barbershop Group, LLC. || All Rights Reserved </p>
+        </footer>
     </body>
 </html>
