@@ -1,23 +1,25 @@
-# Use an official Python runtime as a parent image
+# For more information, please refer to https://aka.ms/vscode-docker-python
 FROM python:3.9-slim
 
-# Set the working directory in the container
-WORKDIR /app
+EXPOSE 5000
 
-# Copy requirements file and install dependencies
+# Keeps Python from generating .pyc files in the container
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Turns off buffering for easier container logging
+ENV PYTHONUNBUFFERED=1
+
+# Install pip requirements
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install -r requirements.txt
 
-# Copy the rest of the app files
+WORKDIR /app
 COPY . /app
 
-# Expose the Flask app's port
-EXPOSE 5008
+# Creates a non-root user with an explicit UID and adds permission to access the /app folder
+# For more info, please refer to https://aka.ms/vscode-docker-python-configure-containers
+RUN adduser -u 5678 --disabled-password --gecos "" appuser && chown -R appuser /app
+USER appuser
 
-# Start the Flask app using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
-
-#environmental variables(optional)
-ENV FLASK_ENV=production
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+# During debugging, this entry point will be overridden. For more information, please refer to https://aka.ms/vscode-docker-python-debug
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "run:app"]
