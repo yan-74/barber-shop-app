@@ -6,8 +6,6 @@ services:
     container_name: 420project
     ports:
       - "5008:5000"
-    env_file:
-      - .env
     depends_on:
       - db
     restart: always
