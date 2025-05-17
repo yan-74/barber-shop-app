@@ -39,6 +39,7 @@
         {{ render_field(form.address) }}
     </div>
 
+    <!-- only professionals have pay rates-->
     {% if (user_to_edit and user_to_edit.get_user_role() == "Professional") or (not user_to_edit and current_user.get_user_role() == "Professional") %}
     <div class="form-group">
         {{ render_field(form.pay_rate) }}
