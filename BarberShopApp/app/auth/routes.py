@@ -44,7 +44,7 @@ def logout():
     flash('You have been logged out', 'success')
     return redirect(url_for('main.home'))
 
-
+# profile pic functionality. moves newly uploaded pfps to static/uploads. sets to 150x150.
 def handle_profile_pic_upload():
     file = request.files.get('profile_pic')
     if file and allowed_file(file.filename):
@@ -125,6 +125,7 @@ def redirect_on_login(user):
         case _: return redirect(url_for("main.home"))
 
 
+# a user's profile. editing these fields will edit info in DB
 @auth_bp.route('/profile', methods=['GET', 'POST'])
 @login_required
 def profile():

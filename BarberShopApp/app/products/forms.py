@@ -10,7 +10,7 @@ class ProductForm(FlaskForm):
     product_description = TextAreaField('Product Description', validators=[validators.DataRequired()])
     submit = SubmitField('Add Product')
 
-class EditProductForm(ProductForm):
+class EditProductForm(ProductForm): #Non required form fields so that you can just change one field at a time
     product_name = TelField('Product Name', validators=[validators.Optional()])
     product_price = DecimalField('Product Price', places=2, rounding=decimal.ROUND_HALF_UP, validators=[validators.Optional()])
     product_quantity = IntegerField('Product Quantity', validators=[validators.Optional()])

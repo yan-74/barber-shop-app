@@ -106,6 +106,7 @@ class Database:
                 return None
             return User(res[0], res[1], res[2], res[3], res[4], res[5], res[6], res[7], res[8], res[9], res[10], res[11], res[12])
 
+    # updates user info (profile)
     def update_user(self, user):
         try:
             qry = """
@@ -180,7 +181,7 @@ class Database:
                 return "email_exists"
             return "other_error"
         
-
+    # adds a new review to the site and DB
     def add_report(self, report):
         try:
             cursor = self.get_cursor()
@@ -202,6 +203,7 @@ class Database:
         except Exception as e:
             print(f"Error adding report: {e}")
 
+    # fetches all review from DB
     def get_reports(self):
         try:
             qry = """
@@ -227,6 +229,7 @@ class Database:
             print(f"Error fetching reports: {e}")
             return []
 
+    # gets a review by its ID
     def get_report(self, report_id):
         try:
             qry = """
@@ -442,7 +445,7 @@ class Database:
         except Exception as e:
             print(f"Error adding report: {e}")
 
-    def edit_product(self, new_name, new_price, new_description, new_quantity, product_id):
+    def edit_product(self, new_name, new_price, new_description, new_quantity, product_id): #Admin edits the products quantity, name, description and price 
         try:
             query = """
                 UPDATE products
@@ -459,7 +462,7 @@ class Database:
             print(f"Error updating product: {e}")
             return None
 
-    def buy_product(self, product_id):
+    def buy_product(self, product_id): #Buy a product, reduces its quantity by 1
         try:
             cursor = self.get_cursor()
 
@@ -528,7 +531,7 @@ class Database:
         cursor = self.get_cursor()
         cursor.execute(qry, (amt_of_warns, id))
     
-    def add_log(self, log):
+    def add_log(self, log): #Logs are for when a super admin does an action, logs the time and what the action was done on who and by who
         try:
             with self.__connection.cursor() as curr:
                 qry = "INSERT INTO logs (user_id, user_name, log_date, log_description, user_access_lvl) VALUES (%s, %s, %s, %s, %s);"
@@ -543,7 +546,7 @@ class Database:
         except Exception as e:
             print(f"Error adding log: {e}")
     
-    def get_logs(self):
+    def get_logs(self): #gets all logs for admins to view what has been done by the other admins 
         try:
             qry = "SELECT * FROM logs;"
             with self.__connection.cursor() as curr:
