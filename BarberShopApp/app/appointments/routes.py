@@ -22,6 +22,7 @@ def list_appointments():
     selected_prof_id = -1
     selected_date = None
 
+    #get values from form and render list_appointments again with new parameters
     if form.validate_on_submit():
         selected_prof_id = form.professional_id.data
         selected_date = form.appointment_date.data
@@ -48,6 +49,7 @@ def list_appointments():
     for app in appointments:
         client = db.get_user_by_id(app.client_id)
         professional = db.get_user_by_id(app.professional_id)
+        #make sure that appointment date cannot be in the past
         if app.appointment_date < date.today():
             app.status = False
         #Add attributes dynamically to appointment object
@@ -96,9 +98,9 @@ def create_appointment():
         try:
             new_appointment = Appointment(
                 client_id=current_user.get_id(), #gets client id from current_user
-                professional_id=form.professional_id.data,  #form currently is select field
+                professional_id=form.professional_id.data,  
                 appointment_date=form.appointment_date.data,
-                time_slot=form.time_slot.data, #not implemented
+                time_slot=form.time_slot.data, 
                 status=True #status of new appointment is set to open
             )
             db.add_appointment(new_appointment)
@@ -138,6 +140,7 @@ def appointment_detail(appointment_id):
         if appointment.status == False:
             can_make = True
 
+        #editing an appointment
         if edit_form.validate_on_submit():
             try:
                 status_value = edit_form.status.data == 'True'
@@ -152,6 +155,7 @@ def appointment_detail(appointment_id):
             except Exception as e:
                 flash(f"Error: {e}", 'danger')
 
+        #adding a review to an appointment
         if reports_form.validate_on_submit():
             try:
                 new_report = Report(
@@ -180,7 +184,7 @@ def appointment_detail(appointment_id):
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
         
-        
+#helper method for getting all professionals from db
 def get_professionals():
     professionals = []
     users = db.get_all_users()
