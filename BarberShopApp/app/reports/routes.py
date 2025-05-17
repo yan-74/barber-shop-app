@@ -10,7 +10,7 @@ from flask_login import login_required, current_user
 @reports_bp.route('/reports', methods=['GET', 'POST'])
 def list_reports():
     reports = db.get_reports()
-    return render_template('reports.html', reports=reports)
+    return render_template('Reports.html', reports=reports)
        
 
 @reports_bp.route('/reports/<int:report_id>', methods=['GET', 'POST'])
@@ -31,7 +31,7 @@ def report_detail(report_id):
             flash(f"Error: {e}", 'danger')
 
     if report:
-        return render_template('report.html', form=form, report=report)
+        return render_template('Report.html', form=form, report=report)
     else:
         flash("Review not found.", "error")
         return redirect(url_for('report.list_reports'))
@@ -47,4 +47,4 @@ def list_my_reports():
         if appointment and appointment.client_id == current_user.get_id():
             my_reports.append(report)
 
-    return render_template('reports.html', reports=my_reports)
+    return render_template('Reports.html', reports=my_reports)

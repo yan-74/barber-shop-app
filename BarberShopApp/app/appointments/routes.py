@@ -62,7 +62,7 @@ def list_appointments():
            (selected_date is None or app.appointment_date == selected_date):
             filtered_appointments.append(app)
 
-    return render_template('appointments.html', appointments=filtered_appointments, form=form, can_edit=False, current_user_id=current_user.get_id())
+    return render_template('Appointments.html', appointments=filtered_appointments, form=form, can_edit=False, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/my_appointments', methods=['GET', 'POST'])
 @login_required
@@ -81,7 +81,7 @@ def list_my_appointments():
         app.client_name = client.get_name()
         app.professional_name = professional.get_name()
     #set form as none since there is no need for filtering
-    return render_template('appointments.html', appointments=my_appointments, form=None, can_edit=True, current_user_id=current_user.get_id())
+    return render_template('Appointments.html', appointments=my_appointments, form=None, can_edit=True, current_user_id=current_user.get_id())
 
 @appointments_bp.route('/new_appointment', methods=['GET', 'POST'])
 @login_required
@@ -179,7 +179,7 @@ def appointment_detail(appointment_id):
             appointment_client = db.get_user_by_id(appointment.client_id)
             appointment_professional = db.get_user_by_id(appointment.professional_id)
 
-            return render_template('appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form, can_make=can_make)
+            return render_template('Appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form, can_make=can_make)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
