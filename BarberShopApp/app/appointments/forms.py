@@ -15,11 +15,10 @@ class AppointmentForm(FlaskForm):
     ], validators=[InputRequired()])
     professional_id = SelectField('Chosen Professional', coerce=int, validators=[DataRequired()])
     submit = SubmitField('Book Appointment')
-    # TO-DO: Create a custom validator to make sure that dates past current day are errors
 
 class EditAppointmentForm(AppointmentForm):
     '''Class that represents a form to edit a specific appointment'''
-    # HAVE TO RETYPE FORM FIELDS TO CHANGE TEXT OF SUBMIT BUTTON LOL
+    # HAVE TO RETYPE FORM FIELDS TO CHANGE TEXT OF SUBMIT BUTTON 
     appointment_date = DateField('Appointment Date', format='%Y-%m-%d', validators=[InputRequired()], render_kw={"min": date.today().strftime('%Y-%m-%d')})
     time_slot = SelectField('Time Slot', choices=[
         ('10:00-11:00', '10:00-11:00'), ('11:00-12:00', '11:00-12:00'), ('12:00-13:00', '12:00-13:00'), ('13:00-14:00', '13:00-14:00'),
@@ -30,6 +29,7 @@ class EditAppointmentForm(AppointmentForm):
     submit = SubmitField('Edit Appointment')
 
 class AppointmentFilterForm(FlaskForm):
+    '''Class that represents a form to filter for specific appointments'''
     professional_id = SelectField('Filter by Professional', coerce=int, validators=[Optional()])
     appointment_date = DateField('Filter by Date', format='%Y-%m-%d', validators=[Optional()])
     submit = SubmitField('Filter')

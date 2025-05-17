@@ -16,6 +16,7 @@ def user_dashboard():
 
     return render_template("user_dashboard.html", list_of_users=list_of_users)
 
+#dashboard for admin_appoint
 @admin_bp.route('/appointment_dashboard')
 @accesslvl_required(1)
 def appointment_dashboard():
@@ -84,7 +85,7 @@ def block_user(id):
         flash(f'User: {id} has been unblocked', 'success')
     return redirect(url_for('admin.user_details', id=id))
 
-
+#displays details for a single appointment
 @admin_bp.route('/appointment_details/<int:id>', methods=['GET', 'POST'])
 @accesslvl_required(1)
 def appointment_details(id):
@@ -114,7 +115,7 @@ def delete_report(id):
     flash(f'Report: {id} has been deleted')
     return redirect(url_for('admin.appointment_dashboard'))
 
-
+#displays details of a single report
 @admin_bp.route('/report_details/<int:id>', methods=['GET', 'POST'])
 @accesslvl_required(1)
 def report_details(id):
