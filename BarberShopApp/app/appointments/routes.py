@@ -179,7 +179,7 @@ def appointment_detail(appointment_id):
             appointment_client = db.get_user_by_id(appointment.client_id)
             appointment_professional = db.get_user_by_id(appointment.professional_id)
 
-            return render_template('./appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form, can_make=can_make)
+            return render_template('appointment.html', appointment=appointment, client=appointment_client, professional=appointment_professional, edit_form=edit_form, reports_form=reports_form, can_make=can_make)
         else:
             flash("Appointment not found.", "error")
             return redirect(url_for('appointment.list_appointments'))
