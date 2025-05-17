@@ -41,11 +41,11 @@ def edit_product(product_id):
 
     form = EditProductForm(obj=product)
 
-    if form.validate_on_submit():
+    if form.validate_on_submit(): # either takes whats in the form or whats already set so that you can change only what you want and not have to type everything
         try:
             db.edit_product(
                 form.product_name.data or product.name, 
-                form.product_price.data if form.product_price.data is not None else product.price, 
+                form.product_price.data if form.product_price.data is not None else product.price,  #Since ints and strings are different in how bools work, have to use if instead of or 
                 form.product_description.data or product.description, 
                 form.product_quantity.data if form.product_quantity.data is not None else product.quantity, 
                 product_id
@@ -59,7 +59,7 @@ def edit_product(product_id):
     return render_template('./product.html', form=form, product=product)
 
 @products_bp.route('/buy_now/<int:product_id>', methods=['GET', 'POST'])
-def buy_now(product_id):
+def buy_now(product_id): #reduces quantity by one and redirects to buy screen 
     try:
         result = db.buy_product(product_id)
         if result == False:

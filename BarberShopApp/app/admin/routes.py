@@ -164,7 +164,7 @@ def admin_edit_profile(user_id):
 
     return render_template('profile.html', form=form, user_to_edit=user_to_edit)
 
-def new_log(action):
+def new_log(action): #New log method invoked whenever a super admin does an action
     user_id = current_user.get_id()
     user_name = current_user.get_name()
     date = datetime.datetime.now()
@@ -176,7 +176,7 @@ def new_log(action):
 
 @admin_bp.route('/logs')
 @accesslvl_required(0)
-def logs():
+def logs(): #only certain admins can see the logs
     list_of_logs = db.get_logs()
     return render_template('logs.html', list_of_logs=list_of_logs)
 
